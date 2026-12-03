@@ -1,0 +1,75 @@
+
+<div class="notice notice-error hide-if-js"><p>The Site Health check requires JavaScript.</p></div>
+<div class="health-check-body health-check-status-tab hide-if-no-js">
+	<div class="site-status-all-clear hide">
+		<p class="icon">
+			<span class="dashicons dashicons-smiley" aria-hidden="true"></span>
+		</p>
+
+		<p class="encouragement">
+			Great job!		</p>
+
+		<p>
+			Everything is running smoothly here.		</p>
+	</div>
+
+	<div class="site-status-has-issues">
+		<h2>
+			Site Health Status		</h2>
+
+		<p>The site health check shows information about your WordPress configuration and items that may need your attention.</p>
+
+		<div class="site-health-issues-wrapper hidden" id="health-check-issues-critical">
+			<h3 class="site-health-issue-count-title">
+				<span class="issue-count">0</span> critical issues			</h3>
+
+			<p>Critical issues are items that may have a high impact on your site&#8217;s performance or security. Resolving these issues should be prioritized.</p>
+
+			<div id="health-check-site-status-critical" class="health-check-accordion issues"></div>
+		</div>
+
+		<div class="site-health-issues-wrapper hidden" id="health-check-issues-recommended">
+			<h3 class="site-health-issue-count-title">
+				<span class="issue-count">0</span> recommended improvements			</h3>
+
+			<p>Recommended items are considered beneficial to your site, although not as important to prioritize as a critical issue. They may include improvements in areas such as security, performance, and user experience.</p>
+
+			<div id="health-check-site-status-recommended" class="health-check-accordion issues"></div>
+		</div>
+	</div>
+
+	<div class="site-health-view-more">
+		<button type="button" class="button site-health-view-passed" aria-expanded="false" aria-controls="health-check-issues-good">
+			Passed tests			<span class="icon"></span>
+		</button>
+	</div>
+
+	<div class="site-health-issues-wrapper hidden" id="health-check-issues-good">
+		<h3 class="site-health-issue-count-title">
+			<span class="issue-count">0</span> items with no issues detected		</h3>
+
+		<div id="health-check-site-status-good" class="health-check-accordion issues"></div>
+	</div>
+</div>
+
+<script id="tmpl-health-check-issue" type="text/template">
+	<h4 class="health-check-accordion-heading">
+		<button aria-expanded="false" class="health-check-accordion-trigger" aria-controls="health-check-accordion-block-{{ data.test }}" type="button">
+			<span class="title">{{ data.label }}</span>
+			<# if ( data.badge ) { #>
+				<span class="badge {{ data.badge.color }}">{{ data.badge.label }}</span>
+			<# } #>
+			<span class="icon"></span>
+		</button>
+	</h4>
+	<div id="health-check-accordion-block-{{ data.test }}" class="health-check-accordion-panel" hidden="hidden">
+		{{{ data.description }}}
+		<# if ( data.actions ) { #>
+			<div class="actions">
+				{{{ data.actions }}}
+			</div>
+		<# } #>
+	</div>
+</script>
+
+	

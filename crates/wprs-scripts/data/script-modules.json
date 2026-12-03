@@ -1,0 +1,364 @@
+{
+    "reference_version": "7.1.4",
+    "modules": [
+        {
+            "id": "@wordpress/a11y",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/a11y/index.min.js",
+            "version": "f62f48906198ea8abc60",
+            "dependencies": [],
+            "in_footer": true,
+            "fetchpriority": "low"
+        },
+        {
+            "id": "@wordpress/abilities",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/abilities/index.min.js",
+            "version": "104b6117f4f3d5b94cc3",
+            "dependencies": [],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        },
+        {
+            "id": "@wordpress/block-editor/utils/fit-text-frontend",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/block-editor/utils/fit-text-frontend.min.js",
+            "version": "f465b12ad4eba72e96bb",
+            "dependencies": [
+                {
+                    "id": "@wordpress/interactivity",
+                    "import": "static"
+                }
+            ],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        },
+        {
+            "id": "@wordpress/block-library/accordion/view",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/block-library/accordion/view.min.js",
+            "version": "2bfb90e7aee6b5300a7c",
+            "dependencies": [
+                {
+                    "id": "@wordpress/interactivity",
+                    "import": "static"
+                }
+            ],
+            "in_footer": true,
+            "fetchpriority": "low"
+        },
+        {
+            "id": "@wordpress/block-library/file/view",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/block-library/file/view.min.js",
+            "version": "a9114a756e418400594c",
+            "dependencies": [
+                {
+                    "id": "@wordpress/interactivity",
+                    "import": "static"
+                }
+            ],
+            "in_footer": true,
+            "fetchpriority": "low"
+        },
+        {
+            "id": "@wordpress/block-library/form/view",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/block-library/form/view.min.js",
+            "version": "5542f8ad251fe43ef09e",
+            "dependencies": [],
+            "in_footer": true,
+            "fetchpriority": "low"
+        },
+        {
+            "id": "@wordpress/block-library/image/view",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/block-library/image/view.min.js",
+            "version": "25f29e3c6cc00370914b",
+            "dependencies": [
+                {
+                    "id": "@wordpress/interactivity",
+                    "import": "static"
+                }
+            ],
+            "in_footer": true,
+            "fetchpriority": "low"
+        },
+        {
+            "id": "@wordpress/block-library/navigation/view",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js",
+            "version": "1bf28ded04f9f188bdcb",
+            "dependencies": [
+                {
+                    "id": "@wordpress/interactivity",
+                    "import": "static"
+                }
+            ],
+            "in_footer": true,
+            "fetchpriority": "low"
+        },
+        {
+            "id": "@wordpress/block-library/playlist/view",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/block-library/playlist/view.min.js",
+            "version": "e921883a3f8a7b1ead70",
+            "dependencies": [
+                {
+                    "id": "@wordpress/interactivity",
+                    "import": "static"
+                }
+            ],
+            "in_footer": true,
+            "fetchpriority": "low"
+        },
+        {
+            "id": "@wordpress/block-library/query/view",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/block-library/query/view.min.js",
+            "version": "7a4ec5bfb61a7137cf4b",
+            "dependencies": [
+                {
+                    "id": "@wordpress/interactivity",
+                    "import": "static"
+                },
+                {
+                    "id": "@wordpress/interactivity-router",
+                    "import": "dynamic"
+                }
+            ],
+            "in_footer": true,
+            "fetchpriority": "low"
+        },
+        {
+            "id": "@wordpress/block-library/search/view",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/block-library/search/view.min.js",
+            "version": "38bd0e230eaffa354d2a",
+            "dependencies": [
+                {
+                    "id": "@wordpress/interactivity",
+                    "import": "static"
+                }
+            ],
+            "in_footer": true,
+            "fetchpriority": "low"
+        },
+        {
+            "id": "@wordpress/block-library/tabs/view",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/block-library/tabs/view.min.js",
+            "version": "cc1a34b1bee3c2e17bc4",
+            "dependencies": [
+                {
+                    "id": "@wordpress/interactivity",
+                    "import": "static"
+                }
+            ],
+            "in_footer": true,
+            "fetchpriority": "low"
+        },
+        {
+            "id": "@wordpress/boot",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/boot/index.min.js",
+            "version": "97d6c844a12f1615212a",
+            "dependencies": [
+                {
+                    "id": "@wordpress/a11y",
+                    "import": "static"
+                },
+                {
+                    "id": "@wordpress/lazy-editor",
+                    "import": "dynamic"
+                },
+                {
+                    "id": "@wordpress/route",
+                    "import": "static"
+                }
+            ],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        },
+        {
+            "id": "@wordpress/connectors",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/connectors/index.min.js",
+            "version": "8aa4346de9f4f9cbfaef",
+            "dependencies": [],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        },
+        {
+            "id": "@wordpress/content-types",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/content-types/index.min.js",
+            "version": "06bbdee380f4cf86dff0",
+            "dependencies": [
+                {
+                    "id": "@wordpress/a11y",
+                    "import": "static"
+                },
+                {
+                    "id": "@wordpress/route",
+                    "import": "static"
+                }
+            ],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        },
+        {
+            "id": "@wordpress/core-abilities",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/core-abilities/index.min.js",
+            "version": "012760fd849397dd0031",
+            "dependencies": [
+                {
+                    "id": "@wordpress/abilities",
+                    "import": "static"
+                }
+            ],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        },
+        {
+            "id": "@wordpress/dashboard-init",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/dashboard-init/index.min.js",
+            "version": "dfe923ac4bd0bd01b9aa",
+            "dependencies": [],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        },
+        {
+            "id": "@wordpress/edit-site-init",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/edit-site-init/index.min.js",
+            "version": "e2f82d3d1c3179d25626",
+            "dependencies": [
+                {
+                    "id": "@wordpress/boot",
+                    "import": "static"
+                }
+            ],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        },
+        {
+            "id": "@wordpress/interactivity",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/interactivity/index.min.js",
+            "version": "6a43cba92ed701f32cd9",
+            "dependencies": [],
+            "in_footer": true,
+            "fetchpriority": "low"
+        },
+        {
+            "id": "@wordpress/interactivity-router/full-page",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/interactivity-router/full-page.min.js",
+            "version": "5c07cd7a12ae073c5241",
+            "dependencies": [
+                {
+                    "id": "@wordpress/interactivity-router",
+                    "import": "dynamic"
+                }
+            ],
+            "in_footer": true,
+            "fetchpriority": "low"
+        },
+        {
+            "id": "@wordpress/interactivity-router",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/interactivity-router/index.min.js",
+            "version": "dea5032c2153d213c1ee",
+            "dependencies": [
+                {
+                    "id": "@wordpress/a11y",
+                    "import": "dynamic"
+                },
+                {
+                    "id": "@wordpress/interactivity",
+                    "import": "static"
+                }
+            ],
+            "in_footer": true,
+            "fetchpriority": "low"
+        },
+        {
+            "id": "@wordpress/latex-to-mathml",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/latex-to-mathml/index.min.js",
+            "version": "662cb0e7f68d2a21cd68",
+            "dependencies": [],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        },
+        {
+            "id": "@wordpress/latex-to-mathml/loader",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/latex-to-mathml/loader.min.js",
+            "version": "4f37456af539bd3d2351",
+            "dependencies": [
+                {
+                    "id": "@wordpress/latex-to-mathml",
+                    "import": "dynamic"
+                }
+            ],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        },
+        {
+            "id": "@wordpress/lazy-editor",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/lazy-editor/index.min.js",
+            "version": "f947bd8281443624c0d0",
+            "dependencies": [],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        },
+        {
+            "id": "@wordpress/route",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/route/index.min.js",
+            "version": "ef851c0f4dda0d1dd359",
+            "dependencies": [],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        },
+        {
+            "id": "@wordpress/video-conversion/loader",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/video-conversion/loader.min.js",
+            "version": "81a2ac6d5619086278fd",
+            "dependencies": [
+                {
+                    "id": "@wordpress/video-conversion/worker",
+                    "import": "dynamic"
+                }
+            ],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        },
+        {
+            "id": "@wordpress/video-conversion/worker",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/video-conversion/worker.min.js",
+            "version": "4d3627c45251ceb4f9a2",
+            "dependencies": [],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        },
+        {
+            "id": "@wordpress/vips/loader",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/vips/loader.min.js",
+            "version": "07c9acb45d3e5d81829a",
+            "dependencies": [
+                {
+                    "id": "@wordpress/vips/worker",
+                    "import": "dynamic"
+                }
+            ],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        },
+        {
+            "id": "@wordpress/vips/worker",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/vips/worker.min.js",
+            "version": "7e33cd8c4128731126e8",
+            "dependencies": [],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        },
+        {
+            "id": "@wordpress/workflow",
+            "src": "{{site_url}}/wp-includes/js/dist/script-modules/workflow/index.min.js",
+            "version": "9e09ede3195f2f51bc49",
+            "dependencies": [
+                {
+                    "id": "@wordpress/abilities",
+                    "import": "static"
+                },
+                {
+                    "id": "@wordpress/core-abilities",
+                    "import": "dynamic"
+                }
+            ],
+            "in_footer": false,
+            "fetchpriority": "auto"
+        }
+    ]
+}

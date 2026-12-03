@@ -1,0 +1,16 @@
+# Pinned public WordPress assets retain their upstream bytes and whitespace.
+wp-admin/js/** -text -whitespace
+wp-admin/css/** -text -whitespace
+wp-admin/images/** -text -whitespace
+wp-includes/js/** -text -whitespace
+wp-includes/css/** -text -whitespace
+wp-includes/images/** -text -whitespace
+wp-includes/fonts/** -text -whitespace
+wp-includes/blocks/** -text -whitespace
+wp-content/themes/twentytwentyfive/assets/** -text -whitespace
+wp-content/themes/twentytwentyfive/style.css -text -whitespace
+wp-content/themes/twentytwentyfive/screenshot.png -text -whitespace
+# Every agent updates its own section; keep both sides' lines on merge.
+docs/STATUS.md merge=union
+# The PHPMailer corpus compares attachment bytes across platforms.
+harness/fixtures/mailer-attachment text eol=lf

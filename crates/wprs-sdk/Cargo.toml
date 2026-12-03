@@ -1,0 +1,18 @@
+[package]
+name = "wprs-sdk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "WPRS plugin and theme authoring SDK (SPEC §9)"
+
+[dependencies]
+wprs-auth = { path = "../wprs-auth" }
+wprs-cache = { path = "../wprs-cache" }
+wprs-formatting = { path = "../wprs-formatting" }
+wprs-hooks = { path = "../wprs-hooks" }
+wprs-i18n = { path = "../wprs-i18n" }
+wprs-model = { path = "../wprs-model" }
+wprs-options = { path = "../wprs-options" }
+wprs-php = { path = "../wprs-php" }
+wprs-query = { path = "../wprs-query" }
+wprs-theme = { path = "../wprs-theme" }

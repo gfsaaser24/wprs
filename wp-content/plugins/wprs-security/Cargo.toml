@@ -1,0 +1,25 @@
+[package]
+name = "wprs-plugin-security"
+version = "1.0.0"
+edition.workspace = true
+license.workspace = true
+description = "Login URL hiding, XML-RPC disabling, brute-force lockout protection, user enumeration blocking, and security headers for WPRS."
+
+[package.metadata.wprs]
+name = "WPRS Security"
+version = "1.0.0"
+description = "Login URL hiding, XML-RPC disabling, brute-force lockout protection, user enumeration blocking, and security headers for WPRS."
+author = "WPRS Contributors"
+author_uri = "https://wordpress.org/"
+plugin_uri = "https://wordpress.org/"
+text_domain = "wprs-security"
+sdk_version = "1.0.0"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+wprs-formatting = { path = "../../../crates/wprs-formatting" }
+wprs-hooks = { path = "../../../crates/wprs-hooks" }
+wprs-options = { path = "../../../crates/wprs-options" }
+wprs-php = { path = "../../../crates/wprs-php" }
+wprs-sdk = { path = "../../../crates/wprs-sdk" }

@@ -1,0 +1,248 @@
+<div class="wrap">
+	<h1 class="wp-heading-inline">Add Themes</h1>
+
+	 <button type="button" class="upload-view-toggle page-title-action hide-if-no-js" aria-expanded="false">Upload Theme</button>
+	<hr class="wp-header-end">
+
+	<div class="notice error hide-if-js"><p>The Theme Installer screen requires JavaScript.</p></div>
+	<div class="upload-theme">
+	<p class="install-help">If you have a theme in a .zip format, you may install or update it by uploading it here.</p>
+<form method="post" enctype="multipart/form-data" class="wp-upload-form" action="{{admin}}update.php?action=upload-theme">
+	<input type="hidden" id="_wpnonce" name="_wpnonce" value="{{upload_nonce}}" />{{referer}}	<label class="screen-reader-text" for="themezip">
+		Theme zip file	</label>
+	<input type="file" id="themezip" name="themezip" accept=".zip" />
+	<input type="submit" name="install-theme-submit" id="install-theme-submit" class="button" value="Install Now"  /></form>
+		</div>
+
+	<h2 class="screen-reader-text hide-if-no-js">
+		Filter themes list	</h2>
+
+	<div class="wp-filter hide-if-no-js">
+		<div class="filter-count">
+			<span class="count theme-count"></span>
+		</div>
+
+		<ul class="filter-links">
+			<li><a href="#" data-sort="popular">Popular</a></li>
+			<li><a href="#" data-sort="new">Latest</a></li>
+			<li><a href="#" data-sort="block-themes">Block Themes</a></li>
+			<li><a href="#" data-sort="favorites">Favorites</a></li>
+		</ul>
+
+		<button type="button" class="button drawer-toggle" aria-expanded="false">Feature Filter</button>
+
+		<form class="search-form"><p class="search-box"></p></form>
+
+		<div class="favorites-form">
+						<p class="install-help">If you have marked themes as favorites on WordPress.org, you can browse them here.</p>
+
+			<p class="favorites-username">
+				<label for="wporg-username-input">Your WordPress.org username:</label>
+				<input type="hidden" id="wporg-username-nonce" name="_wpnonce" value="{{favorites_nonce}}" />
+				<input type="search" id="wporg-username-input" value="" />
+				<input type="button" class="button favorites-form-submit" value="Get Favorites" />
+			</p>
+		</div>
+
+		<div class="filter-drawer">
+			<div class="buttons">
+				<button type="button" class="apply-filters button">Apply Filters<span></span></button>
+				<button type="button" class="clear-filters button" aria-label="Clear current filters">Clear</button>
+			</div>
+		<fieldset class="filter-group"><legend>Subject</legend><div class="filter-group-feature"><input type="checkbox" id="filter-id-blog" value="blog" /> <label for="filter-id-blog">Blog</label><input type="checkbox" id="filter-id-e-commerce" value="e-commerce" /> <label for="filter-id-e-commerce">E-Commerce</label><input type="checkbox" id="filter-id-education" value="education" /> <label for="filter-id-education">Education</label><input type="checkbox" id="filter-id-entertainment" value="entertainment" /> <label for="filter-id-entertainment">Entertainment</label><input type="checkbox" id="filter-id-food-and-drink" value="food-and-drink" /> <label for="filter-id-food-and-drink">Food &amp; Drink</label><input type="checkbox" id="filter-id-holiday" value="holiday" /> <label for="filter-id-holiday">Holiday</label><input type="checkbox" id="filter-id-news" value="news" /> <label for="filter-id-news">News</label><input type="checkbox" id="filter-id-photography" value="photography" /> <label for="filter-id-photography">Photography</label><input type="checkbox" id="filter-id-portfolio" value="portfolio" /> <label for="filter-id-portfolio">Portfolio</label></div></fieldset><fieldset class="filter-group"><legend>Features</legend><div class="filter-group-feature"><input type="checkbox" id="filter-id-accessibility-ready" value="accessibility-ready" /> <label for="filter-id-accessibility-ready">Accessibility Ready</label><input type="checkbox" id="filter-id-block-patterns" value="block-patterns" /> <label for="filter-id-block-patterns">Block Editor Patterns</label><input type="checkbox" id="filter-id-block-styles" value="block-styles" /> <label for="filter-id-block-styles">Block Editor Styles</label><input type="checkbox" id="filter-id-custom-background" value="custom-background" /> <label for="filter-id-custom-background">Custom Background</label><input type="checkbox" id="filter-id-custom-colors" value="custom-colors" /> <label for="filter-id-custom-colors">Custom Colors</label><input type="checkbox" id="filter-id-custom-header" value="custom-header" /> <label for="filter-id-custom-header">Custom Header</label><input type="checkbox" id="filter-id-custom-logo" value="custom-logo" /> <label for="filter-id-custom-logo">Custom Logo</label><input type="checkbox" id="filter-id-editor-style" value="editor-style" /> <label for="filter-id-editor-style">Editor Style</label><input type="checkbox" id="filter-id-featured-image-header" value="featured-image-header" /> <label for="filter-id-featured-image-header">Featured Image Header</label><input type="checkbox" id="filter-id-featured-images" value="featured-images" /> <label for="filter-id-featured-images">Featured Images</label><input type="checkbox" id="filter-id-footer-widgets" value="footer-widgets" /> <label for="filter-id-footer-widgets">Footer Widgets</label><input type="checkbox" id="filter-id-full-site-editing" value="full-site-editing" /> <label for="filter-id-full-site-editing">Site Editor</label><input type="checkbox" id="filter-id-full-width-template" value="full-width-template" /> <label for="filter-id-full-width-template">Full Width Template</label><input type="checkbox" id="filter-id-post-formats" value="post-formats" /> <label for="filter-id-post-formats">Post Formats</label><input type="checkbox" id="filter-id-sticky-post" value="sticky-post" /> <label for="filter-id-sticky-post">Sticky Post</label><input type="checkbox" id="filter-id-style-variations" value="style-variations" /> <label for="filter-id-style-variations">Style Variations</label><input type="checkbox" id="filter-id-template-editing" value="template-editing" /> <label for="filter-id-template-editing">Template Editing</label><input type="checkbox" id="filter-id-theme-options" value="theme-options" /> <label for="filter-id-theme-options">Theme Options</label></div></fieldset><fieldset class="filter-group"><legend>Layout</legend><div class="filter-group-feature"><input type="checkbox" id="filter-id-grid-layout" value="grid-layout" /> <label for="filter-id-grid-layout">Grid Layout</label><input type="checkbox" id="filter-id-one-column" value="one-column" /> <label for="filter-id-one-column">One Column</label><input type="checkbox" id="filter-id-two-columns" value="two-columns" /> <label for="filter-id-two-columns">Two Columns</label><input type="checkbox" id="filter-id-three-columns" value="three-columns" /> <label for="filter-id-three-columns">Three Columns</label><input type="checkbox" id="filter-id-four-columns" value="four-columns" /> <label for="filter-id-four-columns">Four Columns</label><input type="checkbox" id="filter-id-left-sidebar" value="left-sidebar" /> <label for="filter-id-left-sidebar">Left Sidebar</label><input type="checkbox" id="filter-id-right-sidebar" value="right-sidebar" /> <label for="filter-id-right-sidebar">Right Sidebar</label><input type="checkbox" id="filter-id-wide-blocks" value="wide-blocks" /> <label for="filter-id-wide-blocks">Wide Blocks</label></div></fieldset>			<div class="buttons">
+				<button type="button" class="apply-filters button">Apply Filters<span></span></button>
+				<button type="button" class="clear-filters button" aria-label="Clear current filters">Clear</button>
+			</div>
+			<div class="filtered-by">
+				<span>Filtering by:</span>
+				<div class="tags"></div>
+				<button type="button" class="button-link edit-filters">Edit Filters</button>
+			</div>
+		</div>
+	</div>
+	<h2 class="screen-reader-text hide-if-no-js">
+		Themes list	</h2>
+	<div class="theme-browser content-filterable"></div>
+	<div class="theme-install-overlay wp-full-overlay expanded"></div>
+
+	<p class="no-themes">No themes found. Try a different search.</p>
+	<span class="spinner"></span>
+
+</div>
+
+<script id="tmpl-theme" type="text/template">
+	<# if ( data.screenshot_url ) { #>
+		<div class="theme-screenshot">
+			<img src="{{ data.screenshot_url }}?ver={{ data.version }}" alt="" />
+		</div>
+	<# } else { #>
+		<div class="theme-screenshot blank"></div>
+	<# } #>
+
+	<# if ( data.installed ) { #>
+		<div class="notice notice-success notice-alt"><p>Installed</p></div>	<# } #>
+
+	<# if ( ! data.compatible_wp || ! data.compatible_php ) { #>
+		<div class="notice notice-error notice-alt"><p>
+			<# if ( ! data.compatible_wp && ! data.compatible_php ) { #>
+				This theme does not work with your versions of WordPress and PHP. <a href="{{admin}}update-core.php">Please update WordPress</a>, and then <a href="https://wordpress.org/support/update-php/">learn more about updating PHP</a>.			<# } else if ( ! data.compatible_wp ) { #>
+				This theme does not work with your version of WordPress. <a href="{{admin}}update-core.php">Please update WordPress</a>.			<# } else if ( ! data.compatible_php ) { #>
+				This theme does not work with your version of PHP. <a href="https://wordpress.org/support/update-php/">Learn more about updating PHP</a>.			<# } #>
+		</p></div>
+	<# } #>
+
+	<span class="more-details">Details &amp; Preview</span>
+	<div class="theme-author">
+		By {{ data.author }}	</div>
+
+	<div class="theme-id-container">
+		<h3 class="theme-name">{{ data.name }}</h3>
+
+		<div class="theme-actions">
+			<# if ( data.installed ) { #>
+				<# if ( data.compatible_wp && data.compatible_php ) { #>
+										<# if ( data.activate_url ) { #>
+						<# if ( ! data.active ) { #>
+							<a class="button button-primary button-compact activate" href="{{ data.activate_url }}" aria-label="Activate {{ data.name }}">Activate</a>
+						<# } else { #>
+							<button class="button button-primary button-compact disabled">Activated</button>
+						<# } #>
+					<# } #>
+					<# if ( data.customize_url ) { #>
+						<# if ( ! data.active ) { #>
+							<# if ( ! data.block_theme ) { #>
+								<a class="button button-compact load-customize" href="{{ data.customize_url }}">Live Preview</a>
+							<# } #>
+						<# } else { #>
+							<a class="button button-compact load-customize" href="{{ data.customize_url }}">Customize</a>
+						<# } #>
+					<# } else { #>
+						<button class="button button-compact preview install-theme-preview">Preview</button>
+					<# } #>
+				<# } else { #>
+										<# if ( data.activate_url ) { #>
+						<a class="button button-primary button-compact disabled" aria-label="Cannot Activate {{ data.name }}">Cannot Activate</a>
+					<# } #>
+					<# if ( data.customize_url ) { #>
+						<a class="button button-compact disabled">Live Preview</a>
+					<# } else { #>
+						<button class="button button-compact disabled">Preview</button>
+					<# } #>
+				<# } #>
+			<# } else { #>
+				<# if ( data.compatible_wp && data.compatible_php ) { #>
+										<a class="button button-primary button-compact theme-install" data-name="{{ data.name }}" data-slug="{{ data.id }}" href="{{ data.install_url }}" aria-label="Install {{ data.name }}">Install</a>
+					<button class="button button-compact preview install-theme-preview">Preview</button>
+				<# } else { #>
+										<a class="button button-primary button-compact disabled" data-name="{{ data.name }}" aria-label="Cannot Install {{ data.name }}">Cannot Install</a>
+					<button class="button button-compact disabled">Preview</button>
+				<# } #>
+			<# } #>
+		</div>
+	</div>
+</script>
+
+<script id="tmpl-theme-preview" type="text/template">
+	<div class="wp-full-overlay-sidebar">
+		<div class="wp-full-overlay-header">
+			<button class="close-full-overlay"><span class="screen-reader-text">
+				Close			</span></button>
+			<button class="previous-theme"><span class="screen-reader-text">
+				Previous theme			</span></button>
+			<button class="next-theme"><span class="screen-reader-text">
+				Next theme			</span></button>
+			<# if ( data.installed ) { #>
+				<# if ( data.compatible_wp && data.compatible_php ) { #>
+										<# if ( ! data.active ) { #>
+						<a class="button button-primary activate" href="{{ data.activate_url }}" aria-label="Activate {{ data.name }}">Activate</a>
+					<# } else { #>
+						<button class="button button-primary disabled">Activated</button>
+					<# } #>
+				<# } else { #>
+					<a class="button button-primary disabled" >Cannot Activate</a>
+				<# } #>
+			<# } else { #>
+				<# if ( data.compatible_wp && data.compatible_php ) { #>
+					<a href="{{ data.install_url }}" class="button button-primary theme-install" data-name="{{ data.name }}" data-slug="{{ data.id }}">Install</a>
+				<# } else { #>
+					<a class="button button-primary disabled" >Cannot Install</a>
+				<# } #>
+			<# } #>
+		</div>
+		<div class="wp-full-overlay-sidebar-content">
+			<div class="install-theme-info">
+				<h3 class="theme-name">{{ data.name }}</h3>
+					<span class="theme-by">
+						By {{ data.author }}					</span>
+
+					<div class="theme-screenshot">
+						<img class="theme-screenshot" src="{{ data.screenshot_url }}?ver={{ data.version }}" alt="" />
+					</div>
+
+					<div class="theme-details">
+						<# if ( data.rating ) { #>
+							<div class="theme-rating">
+								{{{ data.stars }}}
+								<a class="num-ratings" href="{{ data.reviews_url }}">
+									({{ data.num_ratings }} ratings)								</a>
+							</div>
+						<# } else { #>
+							<span class="no-rating">This theme has not been rated yet.</span>
+						<# } #>
+
+						<div class="theme-version">
+							Version: {{ data.version }}						</div>
+
+						<# if ( ! data.compatible_wp || ! data.compatible_php ) { #>
+							<div class="notice notice-error notice-alt notice-large"><p>
+								<# if ( ! data.compatible_wp && ! data.compatible_php ) { #>
+									This theme does not work with your versions of WordPress and PHP. <a href="{{admin}}update-core.php">Please update WordPress</a>, and then <a href="https://wordpress.org/support/update-php/">learn more about updating PHP</a>.								<# } else if ( ! data.compatible_wp ) { #>
+									This theme does not work with your version of WordPress. <a href="{{admin}}update-core.php">Please update WordPress</a>.								<# } else if ( ! data.compatible_php ) { #>
+									This theme does not work with your version of PHP. <a href="https://wordpress.org/support/update-php/">Learn more about updating PHP</a>.								<# } #>
+							</p></div>
+						<# } #>
+
+						<div class="theme-description">{{{ data.description }}}</div>
+					</div>
+				</div>
+			</div>
+			<div class="wp-full-overlay-footer">
+				<button type="button" class="collapse-sidebar button" aria-expanded="true" aria-label="Collapse Sidebar">
+					<span class="collapse-sidebar-arrow" aria-hidden="true"></span>
+					<span class="collapse-sidebar-label">Collapse</span>
+				</button>
+			</div>
+		</div>
+		<div class="wp-full-overlay-main">
+		<iframe src="{{ data.preview_url }}" title="Preview"></iframe>
+	</div>
+</script>
+
+	<script id="tmpl-wp-updates-admin-notice" type="text/html">
+		<div <# if ( data.id ) { #>id="{{ data.id }}"<# } #> class="notice {{ data.className }}"><p>{{{ data.message }}}</p></div>
+	</script>
+	<script id="tmpl-wp-bulk-updates-admin-notice" type="text/html">
+		<div id="{{ data.id }}" class="{{ data.className }} notice <# if ( data.errorMessage ) { #>notice-error<# } else { #>notice-success<# } #>">
+			<p>
+				<# if ( data.successMessage ) { #>
+					{{{ data.successMessage }}}
+				<# } #>
+				<# if ( data.errorMessage ) { #>
+					<button class="button-link bulk-action-errors-collapsed" aria-expanded="false">
+						{{{ data.errorMessage }}}
+						<span class="screen-reader-text">
+							Show more details						</span>
+						<span class="toggle-indicator" aria-hidden="true"></span>
+					</button>
+				<# } #>
+			</p>
+			<# if ( data.errorMessages ) { #>
+				<ul class="bulk-action-errors hidden">
+					<# _.each( data.errorMessages, function( errorMessage ) { #>
+						<li>{{ errorMessage }}</li>
+					<# } ); #>
+				</ul>
+			<# } #>
+		</div>
+	</script>
+	

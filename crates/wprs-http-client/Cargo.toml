@@ -1,0 +1,19 @@
+[package]
+name = "wprs-http-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "WordPress WP_Http and wp_remote_* HTTP client API with SSRF validation"
+
+[dependencies]
+serde_json.workspace = true
+wprs-php = { path = "../wprs-php" }
+wprs-hooks = { path = "../wprs-hooks" }
+wprs-formatting = { path = "../wprs-formatting" }
+flate2 = "1"
+base64 = "0.22"
+httpdate = "1"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pki-types = "1"
+url = "2"
+webpki-roots = "1"

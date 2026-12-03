@@ -1,0 +1,20 @@
+[package]
+name = "wprs-feeds"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+wprs-php = { path = "../wprs-php" }
+wprs-db = { path = "../wprs-db" }
+wprs-hooks = { path = "../wprs-hooks" }
+wprs-options = { path = "../wprs-options" }
+wprs-formatting = { path = "../wprs-formatting" }
+wprs-blocks = { path = "../wprs-blocks" }
+wprs-html = { path = "../wprs-html" }
+wprs-query = { path = "../wprs-query" }
+wprs-model = { path = "../wprs-model" }
+wprs-media = { path = "../wprs-media" }
+wprs-i18n = { path = "../wprs-i18n" }
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+chrono-tz = "0.10"

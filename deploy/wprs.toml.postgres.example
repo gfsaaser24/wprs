@@ -1,0 +1,57 @@
+# WPRS PostgreSQL (Neon / Supabase / RDS) + S3/R2 or Vercel Blob config.
+#
+# Secrets can be left empty here and supplied via environment variables:
+#   DATABASE_URL (or POSTGRES_URL / WPRS_DATABASE_URL)
+#   R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY / R2_ENDPOINT / R2_BUCKET / R2_PUBLIC_URL
+#   (or AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY / S3_BUCKET / S3_ENDPOINT)
+#   (or BLOB_READ_WRITE_TOKEN for Vercel Blob)
+
+[database]
+driver = "postgres"
+# Leave `url` empty to read DATABASE_URL / POSTGRES_URL from the environment.
+# Example Neon URL:
+# url = "postgresql://neondb_owner:PASSWORD@ep-cool-host.us-east-2.aws.neon.tech/neondb?sslmode=require"
+prefix = "wp_"
+pool_max = 16
+timeout_seconds = 15
+
+# Remote uploads storage for stateless containers (Cloudflare R2, AWS S3, or Vercel Blob).
+# Set driver = "local" to store uploads on local disk instead.
+[storage]
+driver = "s3"
+# For Cloudflare R2:
+# region = "auto"
+# endpoint = "https://<account-id>.r2.cloudflarestorage.com"
+# bucket = "my-wp-uploads"
+# public_url = "https://media.example.com"
+#
+# For Vercel Blob, change driver to "vercel_blob" and set BLOB_READ_WRITE_TOKEN + public_url:
+# driver = "vercel_blob"
+# public_url = "https://<store-id>.public.blob.vercel-storage.com"
+
+[cache]
+shared = true
+max_entries = 25000
+ttl_secs = 300
+page_cache = true
+page_cache_max_entries = 2048
+page_cache_ttl_secs = 300
+
+[server]
+compression = true
+bundle_admin_scripts = true
+
+[mail]
+transport = "log"
+log_path = "/tmp/wprs-mail.jsonl"
+
+[wordpress]
+# Replace with 64-character random strings (`openssl rand -hex 32`).
+AUTH_KEY = "replace-with-64-char-random-secret-key-0000000000000000000000001"
+SECURE_AUTH_KEY = "replace-with-64-char-random-secret-key-0000000000000000000000002"
+LOGGED_IN_KEY = "replace-with-64-char-random-secret-key-0000000000000000000000003"
+NONCE_KEY = "replace-with-64-char-random-secret-key-0000000000000000000000004"
+AUTH_SALT = "replace-with-64-char-random-secret-key-0000000000000000000000005"
+SECURE_AUTH_SALT = "replace-with-64-char-random-secret-key-0000000000000000000000006"
+LOGGED_IN_SALT = "replace-with-64-char-random-secret-key-0000000000000000000000007"
+NONCE_SALT = "replace-with-64-char-random-secret-key-0000000000000000000000008"

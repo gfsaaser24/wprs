@@ -1,0 +1,285 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version override (e.g. v0.2.0; defaults to Cargo.toml version)'
+        required: false
+        default: ''
+      slim:
+        description: 'Strip .map and unminified duplicate JS/CSS assets'
+        type: boolean
+        default: true
+      draft:
+        description: 'Create the GitHub Release as a draft (manual dispatch only)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-gnu
+            os: ubuntu-latest
+          - target: aarch64-unknown-linux-gnu
+            os: ubuntu-24.04-arm
+          - target: aarch64-apple-darwin
+            os: macos-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-${{ matrix.target }}
+
+      - name: Resolve release version
+        id: meta
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            ver="${GITHUB_REF_NAME#v}"
+          elif [[ -n "${{ inputs.version }}" ]]; then
+            ver="${{ inputs.version }}"
+            ver="${ver#v}"
+          else
+            ver="$(awk '
+              /^\[workspace\.package\]/ { in_pkg=1; next }
+              /^\[/ { in_pkg=0 }
+              in_pkg && /^version[[:space:]]*=/ {
+                gsub(/.*=[[:space:]]*"/, "")
+                gsub(/".*/, "")
+                print
+                exit
+              }
+            ' Cargo.toml)"
+          fi
+          echo "version=${ver}" >> "${GITHUB_OUTPUT}"
+
+      - name: Build production wprs binary
+        env:
+          CARGO_INCREMENTAL: '0'
+        run: |
+          cargo build --release --no-default-features --locked \
+            --target "${{ matrix.target }}" \
+            -p wprs --bin wprs
+
+      - name: Package self-contained tarball
+        shell: bash
+        run: |
+          flags=(
+            --no-build
+            --target "${{ matrix.target }}"
+            --version "${{ steps.meta.outputs.version }}"
+            --out-dir dist
+          )
+          if [[ "${{ github.event_name != 'workflow_dispatch' || inputs.slim }}" == "true" ]]; then
+            flags+=(--slim)
+          fi
+          ./deploy/dist.sh "${flags[@]}"
+
+      - name: Upload release bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.target }}
+          path: |
+            dist/wprs-*.tar.gz
+            dist/wprs-*.tar.gz.sha256
+          if-no-files-found: error
+
+  docker:
+    name: Publish Container Image (GHCR)
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    if: github.ref_type == 'tag' || inputs.version != ''
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download prebuilt Linux bundles
+        uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*-linux-gnu
+          path: dist
+          merge-multiple: true
+
+      - name: Unpack prebuilt binaries for Docker multi-arch context
+        shell: bash
+        run: |
+          mkdir -p .docker-stage/amd64 .docker-stage/arm64
+          tar -xzf dist/wprs-*-linux-x86_64.tar.gz --strip-components=1 -C .docker-stage/amd64
+          tar -xzf dist/wprs-*-linux-aarch64.tar.gz --strip-components=1 -C .docker-stage/arm64
+          cat > Dockerfile.release <<'EOF'
+          FROM ubuntu:24.04
+          ARG TARGETARCH
+          ARG LITESTREAM_VERSION=0.5.19
+          ENV DEBIAN_FRONTEND=noninteractive
+          RUN apt-get update \
+              && apt-get install -y --no-install-recommends ca-certificates curl \
+              && rm -rf /var/lib/apt/lists/* \
+              && case "${TARGETARCH}" in \
+                   amd64) ls_arch="x86_64" ;; \
+                   arm64) ls_arch="arm64" ;; \
+                   *) exit 1 ;; \
+                 esac \
+              && curl -fsSL "https://github.com/benbjohnson/litestream/releases/download/v${LITESTREAM_VERSION}/litestream-${LITESTREAM_VERSION}-linux-${ls_arch}.tar.gz" \
+                 | tar -xz -C /usr/local/bin litestream \
+              && chmod 0755 /usr/local/bin/litestream \
+              && groupadd --system --gid 1001 wprs \
+              && useradd --system --uid 1001 --gid wprs --home-dir /srv/wprs --shell /usr/sbin/nologin wprs
+          WORKDIR /srv/wprs
+          COPY .docker-stage/${TARGETARCH}/bin/wprs /usr/local/bin/wprs
+          COPY deploy/entrypoint.sh /usr/local/bin/wprs-entrypoint.sh
+          COPY .docker-stage/${TARGETARCH}/assets/ /srv/wprs/
+          RUN chmod 0755 /usr/local/bin/wprs /usr/local/bin/wprs-entrypoint.sh \
+              && mkdir -p /srv/wprs/wp-content/uploads \
+                       /srv/wprs/wp-content/database \
+                       /srv/wprs/wp-content/languages \
+                       /srv/wprs/wp-content/cache \
+                       /var/log/wprs \
+              && chown -R wprs:wprs /srv/wprs/wp-content/uploads \
+                                    /srv/wprs/wp-content/database \
+                                    /srv/wprs/wp-content/languages \
+                                    /srv/wprs/wp-content/cache \
+                                    /var/log/wprs
+          USER wprs
+          EXPOSE 8080
+          HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=3 \
+              CMD curl -fsS http://127.0.0.1:${PORT:-8080}/__wprs/health >/dev/null || exit 1
+          ENTRYPOINT ["/usr/local/bin/wprs-entrypoint.sh"]
+          CMD []
+          EOF
+
+      - name: Resolve image tags
+        id: tags
+        shell: bash
+        run: |
+          raw="${GITHUB_REF_NAME}"
+          if [[ "${GITHUB_REF_TYPE}" != "tag" ]]; then
+            raw="${{ inputs.version }}"
+          fi
+          ver="${raw#v}"
+          repo="$(printf '%s' "${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')"
+          {
+            echo "tags=ghcr.io/${repo}:v${ver},ghcr.io/${repo}:latest"
+          } >> "${GITHUB_OUTPUT}"
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile.release
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.tags.outputs.tags }}
+
+  release:
+    name: Publish GitHub Release
+    needs: [build, docker]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all platform bundles
+        uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          path: dist
+          merge-multiple: true
+
+      - name: Generate combined SHA256SUMS.txt
+        shell: bash
+        run: |
+          cd dist
+          LC_ALL=C sort -k2 *.tar.gz.sha256 > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          ls -lh
+
+      - name: Upload combined checksums artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-all
+          path: dist/
+
+      - name: Create GitHub Release
+        if: github.ref_type == 'tag' || inputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_type == 'tag' && github.ref_name || inputs.version }}
+          IS_DRAFT: ${{ github.ref_type != 'tag' && inputs.draft }}
+        run: |
+          tag="${TAG_NAME}"
+          [[ "${tag}" == v* ]] || tag="v${tag}"
+
+          cat > /tmp/release-notes.md <<EOF
+          ## WPRS (${tag})
+
+          Native Rust rewrite of WordPress 7.1.4 with pluggable databases (MySQL, MariaDB, PostgreSQL/Neon, embedded SQLite), remote media uploads (S3/Cloudflare R2, Vercel Blob), built-in WPRS-CF and WPRS Security plugins, and zero-Docker production bundles for Linux (\`x86_64\`, \`aarch64\`) and macOS (\`arm64\`).
+
+          ### One-Command VPS Install (Embedded SQLite + Caddy HTTPS)
+
+          \`\`\`bash
+          curl -fsSL https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${tag}/deploy/install.sh \\
+            | sudo bash -s -- --version ${tag} --domain example.com --email you@example.com --sqlite --enable-caddy
+          \`\`\`
+
+          ### Container Image (GHCR)
+
+          \`\`\`bash
+          docker pull ghcr.io/${GITHUB_REPOSITORY,,}:${tag}
+          \`\`\`
+
+          ### Verify Checksums
+
+          \`\`\`bash
+          sha256sum -c SHA256SUMS.txt
+          \`\`\`
+
+          See [docs/DEPLOY.md](https://github.com/${GITHUB_REPOSITORY}/blob/${tag}/docs/DEPLOY.md) for Cloudflare Containers, Vercel, Docker, Caddy/Nginx, Multisite, and upgrade instructions.
+          EOF
+
+          extra_args=()
+          if [[ "${IS_DRAFT}" == "true" ]]; then
+            extra_args+=(--draft)
+          fi
+
+          if gh release view "${tag}" >/dev/null 2>&1; then
+            gh release upload "${tag}" dist/wprs-*.tar.gz dist/wprs-*.tar.gz.sha256 dist/SHA256SUMS.txt --clobber
+            gh release edit "${tag}" --notes-file /tmp/release-notes.md
+          else
+            gh release create "${tag}" \
+              dist/wprs-*.tar.gz dist/wprs-*.tar.gz.sha256 dist/SHA256SUMS.txt \
+              --title "WPRS ${tag}" \
+              --notes-file /tmp/release-notes.md \
+              --generate-notes \
+              "${extra_args[@]}"
+          fi

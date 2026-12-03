@@ -1,0 +1,94 @@
+# Production configuration template for WPRS.
+# Copy to /srv/wprs/wprs.toml (chmod 0600, owned by wprs:wprs).
+# Never commit a real wprs.toml containing database passwords or salts.
+#
+# Quick secret generation (run 8 times, or let deploy/install.sh generate them):
+#   openssl rand -hex 32
+
+[database]
+host = "127.0.0.1"
+port = 3306
+# socket = "/run/mysqld/mysqld.sock"
+name = "wprs"
+user = "wprs"
+password = "CHANGE_ME_STRONG_DB_PASSWORD"
+charset = "utf8mb4"
+collate = ""                       # wpdb selects utf8mb4_unicode_520_ci
+prefix = "wp_"
+pool_max = 16
+timeout_seconds = 10
+
+[wordpress]
+# Generate each key and salt independently using a CSPRNG (openssl rand -hex 32).
+# Empty secrets are rejected at startup.
+AUTH_KEY = "CHANGE_ME_64_HEX_CHARS"
+SECURE_AUTH_KEY = "CHANGE_ME_64_HEX_CHARS"
+LOGGED_IN_KEY = "CHANGE_ME_64_HEX_CHARS"
+NONCE_KEY = "CHANGE_ME_64_HEX_CHARS"
+AUTH_SALT = "CHANGE_ME_64_HEX_CHARS"
+SECURE_AUTH_SALT = "CHANGE_ME_64_HEX_CHARS"
+LOGGED_IN_SALT = "CHANGE_ME_64_HEX_CHARS"
+NONCE_SALT = "CHANGE_ME_64_HEX_CHARS"
+
+# Public site URLs (match your TLS reverse proxy domain).
+WP_HOME = "https://example.com"
+WP_SITEURL = "https://example.com"
+
+# Production security hardening.
+FORCE_SSL_ADMIN = true
+DISALLOW_FILE_EDIT = true
+DISALLOW_FILE_MODS = true
+WP_DEBUG = false
+WP_DEBUG_LOG = false
+WP_DEBUG_DISPLAY = false
+SCRIPT_DEBUG = false
+
+# Content lifecycle defaults.
+WP_POST_REVISIONS = 10
+EMPTY_TRASH_DAYS = 30
+
+# --- Multisite (uncomment after running `wprs install --multisite`) ---
+# MULTISITE = true
+# SUBDOMAIN_INSTALL = false        # true for *.example.com, false for /site/ paths
+# DOMAIN_CURRENT_SITE = "example.com"
+# PATH_CURRENT_SITE = "/"
+# SITE_ID_CURRENT_SITE = 1
+# BLOG_ID_CURRENT_SITE = 1
+
+# Process-wide object cache and full-page cache (SPEC §5.5).
+# Safe and recommended for single-writer production deployments;
+# automatic write-through invalidation keeps edits immediately visible.
+[cache]
+shared = true
+max_entries = 10000
+ttl_secs = 60
+page_cache = true
+page_cache_max_entries = 1000
+page_cache_ttl_secs = 60
+
+# HTTP server limits and pre-compressed Brotli/Gzip delivery (SPEC §10).
+[server]
+max_body_bytes = 16777216          # 16 MiB (keep in sync with nginx client_max_body_size)
+request_timeout_secs = 120
+compression = true
+bundle_admin_scripts = true        # fold wp-admin/Gutenberg JS tags into immutable Brotli bundles
+
+# Compiled classic themes to expose in Appearance -> Themes.
+# Bundled block themes (Twenty Twenty-Five, Twenty Twenty-Four, Twenty Twenty-Three)
+# are always available without listing them here.
+[themes]
+installed = ["twentytwentyone"]
+
+# Transactional email delivery (`wp_mail`).
+# Default "log" writes JSON lines (mode 0600) without sending network mail.
+# Switch to "smtp" or "sendmail" in production for password resets and alerts.
+[mail]
+transport = "log"                  # "log" | "smtp" | "sendmail"
+log_path = "/var/log/wprs/mail.log"
+# transport = "smtp"
+# host = "smtp.example.com"
+# port = 587                       # 587 for starttls, 465 for tls
+# username = "wordpress@example.com"
+# password = "CHANGE_ME_SMTP_PASSWORD"
+# tls = "starttls"                 # "starttls" | "opportunistic" | "tls" | "none"
+# timeout_seconds = 30

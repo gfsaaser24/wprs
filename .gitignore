@@ -1,0 +1,11 @@
+# Build artifacts and release bundles.
+/target/
+/dist/
+
+# Runtime configuration contains database passwords and authentication salts.
+/wprs.toml
+
+# Runtime mutable site content inside wp-content/.
+/wp-content/uploads/
+/wp-content/cache/
+/wp-content/languages/

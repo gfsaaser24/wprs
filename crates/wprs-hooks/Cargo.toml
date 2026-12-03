@@ -1,0 +1,10 @@
+[package]
+name = "wprs-hooks"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+indexmap = "2"
+serde_json.workspace = true
+wprs-php = { path = "../wprs-php" }

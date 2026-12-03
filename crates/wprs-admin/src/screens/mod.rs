@@ -1,0 +1,459 @@
+//! wp-admin entry: admin.php's bootstrap checks, auth_redirect() and the
+//! authenticated screens that are ported (wp-admin/admin.php,
+//! admin-header.php, menu.php, menu-header.php, admin-footer.php).
+mod about;
+pub(crate) mod admin_bar_block_templates_api;
+pub(crate) mod admin_deprecated_api;
+pub(crate) mod admin_screens_remaining_hooks_api;
+pub(crate) mod admin_template_post_hooks_api;
+pub(crate) mod ai_client_core_api;
+pub(crate) mod ai_client_providers_api;
+#[path = "admin_ajax.rs"]
+mod ajax;
+pub(crate) mod ajax_tax_media_hooks;
+mod anonymous;
+mod authorize_application;
+mod block_editor_settings;
+pub(crate) mod blocks_cron_editor_hooks_api;
+pub(crate) mod blocks_rest_revision_hooks_api;
+pub(crate) mod blocks_view_https_speculative_api;
+mod boot_pages;
+mod comment;
+#[path = "includes/ajax_actions/comments.rs"]
+mod comment_ajax;
+pub(crate) mod comment_hooks_api;
+#[path = "edit_comments/bulk.rs"]
+mod comments_bulk;
+#[path = "edit_comments/list.rs"]
+mod comments_list;
+pub(crate) mod compat_cache_api;
+pub(crate) mod core_abilities_ai_editor_recovery_token_conn_http_list_api;
+pub(crate) mod core_adminbar_ability_recovery_deps_api;
+pub(crate) mod core_final_remaining_classes_hooks_api;
+pub(crate) mod core_pointers_events_importer_cache_http_nav_phpass_hook_api;
+pub(crate) mod core_snoopy_lists_viewcfg_error_health_api;
+pub(crate) mod core_speculation_cache_http_fatal_debug_privacy_regex_interactivity_api;
+pub(crate) mod cron;
+pub(crate) mod cross_origin;
+#[path = "includes/custom_background.rs"]
+pub(crate) mod custom_background;
+#[path = "includes/custom_image_header.rs"]
+pub(crate) mod custom_header;
+pub(crate) mod customize;
+mod customize_ajax;
+pub(crate) mod customize_controls_api;
+pub(crate) mod customize_image;
+pub(crate) mod customize_manager_api;
+pub(crate) mod customize_nav_menus;
+pub(crate) mod customize_selective_refresh;
+pub(crate) mod customize_settings_api;
+pub(crate) mod customize_widgets_api;
+pub(crate) mod dashboard;
+pub(crate) mod dashboard_hooks_api;
+pub(crate) mod dashboard_screen_api;
+mod edit;
+mod edit_form_attachment;
+pub(crate) mod edit_form_blocks;
+mod editor;
+pub(crate) mod editor_hooks_api;
+mod export;
+pub(crate) mod feed_connectors_api;
+pub(crate) mod feed_formatting_hooks_api;
+pub(crate) mod feeds_adminbar_export_hooks_api;
+#[path = "includes/file/helpers.rs"]
+pub(crate) mod file_helpers;
+#[path = "includes/file/operations.rs"]
+pub(crate) mod file_ops;
+#[path = "includes/file_upload_upgrader.rs"]
+pub(crate) mod file_upload_upgrader;
+#[path = "includes/wp_filesystem_direct.rs"]
+pub(crate) mod filesystem_direct;
+pub(crate) mod filesystem_remote;
+pub(crate) mod final_single_hooks_api;
+pub(crate) mod final_small_files_functions_api;
+#[path = "options_general.rs"]
+mod general;
+pub(crate) mod general_template_hooks_api;
+pub(crate) mod getid3_modules_api;
+pub(crate) mod http_discovery_api;
+pub(crate) mod http_plugin_load_hooks_api;
+mod iframe_assets;
+#[path = "includes/image_edit.rs"]
+pub(crate) mod image_edit;
+#[path = "import.rs"]
+mod importers;
+pub(crate) mod includes_deprecated_part1_api;
+pub(crate) mod includes_deprecated_part2_api;
+pub(crate) mod l10n_classes_api;
+pub(crate) mod l10n_core_api;
+pub(crate) mod links;
+pub(crate) mod list_block_upgrader_hooks_api;
+#[path = "includes/wp_list_table/base.rs"]
+mod list_table;
+#[path = "includes/wp_list_table/api.rs"]
+pub(crate) mod list_table_api;
+pub(crate) mod list_table_subclasses_api;
+pub(crate) mod list_tables_diff_atom_api;
+pub(crate) mod load_noop_api;
+#[path = "media_new.rs"]
+pub(crate) mod media;
+pub(crate) mod media_ajax;
+mod media_enqueue;
+#[path = "includes/media/helpers.rs"]
+pub(crate) mod media_helpers;
+pub(crate) mod media_hooks_widgets;
+mod media_list;
+#[path = "includes/wp_media_list_table.rs"]
+pub(crate) mod media_list_table;
+pub(crate) mod media_ops;
+mod media_upload;
+pub mod menu;
+pub(crate) mod meta_boxes_tax_media;
+mod misc;
+#[path = "includes/misc/rewrite.rs"]
+pub(crate) mod misc_rewrite;
+pub(crate) mod misc_three_two_hooks_api;
+pub(crate) mod misc_two_one_hooks_api;
+pub(crate) mod ms_admin_and_list_tables_api;
+pub(crate) mod ms_deprecated_network_hooks_api;
+pub(crate) mod ms_functions_api;
+pub(crate) mod ms_site_network_blogs_load_constants_api;
+mod multisite_entries;
+pub(crate) mod multisite_ops;
+pub(crate) mod nav_menu_api;
+mod nav_menus;
+mod network_admin;
+pub(crate) mod option_meta_hooks_api;
+pub(crate) mod options;
+pub(crate) mod page;
+#[path = "options_permalink/screen.rs"]
+mod permalink;
+#[path = "options_permalink/template.rs"]
+mod permalink_template;
+pub(crate) mod pluggable_schema_misc_api;
+#[path = "includes/plugin.rs"]
+pub(crate) mod plugin_api;
+mod plugin_install;
+mod plugins;
+pub(crate) mod pomo_api;
+#[path = "includes/ajax_actions/posts.rs"]
+pub(crate) mod post_ajax;
+pub(crate) mod post_functions_hooks_api;
+pub(crate) mod post_metabox_plugin_template_api;
+#[path = "includes/wp_posts_list_table.rs"]
+pub(crate) mod posts_list_table_api;
+mod pre_admin;
+mod privacy;
+mod privacy_export;
+mod privacy_requests;
+pub(crate) mod profile;
+pub(crate) mod psr_interfaces_api;
+pub(crate) mod rest_ajax_plugins_hooks_api;
+pub(crate) mod rest_plugins_apppass_fonts_api;
+pub(crate) mod rest_posts_rss_pop3_json_api;
+pub(crate) mod rest_remaining_controllers_api;
+pub(crate) mod rest_templates_styles_comments_users_api;
+mod revision;
+mod routes;
+#[path = "includes/wp_screen/state.rs"]
+pub(crate) mod screen;
+#[path = "includes/ajax_actions/screen.rs"]
+pub mod screen_ajax;
+pub(crate) mod screen_post_api;
+mod screens;
+pub(crate) mod script_pluggable_login_hooks_api;
+#[path = "options_reading.rs"]
+mod settings;
+pub(crate) mod signup_ajax_rss_install_api;
+pub(crate) mod simplepie_core_api;
+pub(crate) mod simplepie_extras_api;
+mod site_editor;
+mod site_health;
+#[path = "includes/wp_site_icon.rs"]
+pub(crate) mod site_icon;
+pub(crate) mod speculative_widgets_blocks_hooks_api;
+pub(crate) mod taxonomy_media_helpers;
+pub(crate) mod template_misc_api;
+#[path = "edit_tags.rs"]
+pub(crate) mod terms;
+#[path = "includes/wp_terms_list_table.rs"]
+pub(crate) mod terms_list_table;
+mod text_diff;
+pub(crate) mod text_diff_api;
+pub(crate) mod theme_api;
+mod theme_editor;
+mod theme_install;
+pub(crate) mod theme_switch;
+pub(crate) mod themes;
+pub(crate) mod upgrader_core_api;
+pub(crate) mod upgrader_skins_api;
+pub(crate) mod upgrader_skins_extra_api;
+pub(crate) mod user_fonts_dashboard_misc_api;
+pub(crate) mod widgets_wp_plugins_hooks_api;
+pub(crate) use themes::human_time_diff;
+pub(crate) mod update;
+mod update_core;
+#[path = "includes/ajax_actions/updates.rs"]
+pub(crate) mod updates_ajax;
+pub(crate) mod upload;
+pub(crate) mod user_ability_template_hooks_api;
+pub(crate) mod user_edit;
+mod users;
+#[path = "includes/ajax_actions/utility.rs"]
+pub(crate) mod utility_ajax;
+#[path = "includes/ajax_actions/widgets_menus.rs"]
+mod widgets_menus_ajax;
+#[path = "widgets.rs"]
+mod widgets_screen;
+mod wxr_import;
+
+use crate::Ctx;
+use wprs_feeds::Response;
+use wprs_hooks::HookContext;
+use wprs_php::Value;
+
+pub(crate) use screens::wp_version_check;
+pub use site_health::async_test as site_health_test;
+pub use site_health::directory_sizes as site_health_sizes;
+pub use site_health::wp_cron_scheduled_check as site_health_scheduled_check;
+pub use theme_switch::check_theme_switched;
+pub(crate) use themes::INSTALLED_CLASSIC_THEMES;
+
+pub(crate) type Result<T> = std::result::Result<T, String>;
+
+pub(crate) fn unsupported<T>(part: &str) -> Result<T> {
+    Err(format!("wp-admin behavior is not implemented: {part}"))
+}
+
+pub(crate) fn text(value: &[u8]) -> Value {
+    Value::String(value.to_vec())
+}
+
+pub(crate) fn require_unhooked(ctx: &mut Ctx, hook: &str) -> Result<()> {
+    // default-filters.php's list_cats wptexturize is applied by the screens
+    // that print category names; only other callbacks refuse.
+    if hook == "list_cats"
+        && ctx.hooks().callback_count(hook) == 1
+        && ctx
+            .hooks()
+            .has(hook, Some("wptexturize"), Some(10))
+            .to_bool()
+    {
+        return Ok(());
+    }
+    if ctx.hooks().has(hook, None, None).to_bool() {
+        return unsupported(&format!("{hook} callbacks"));
+    }
+    Ok(())
+}
+
+/// wp-admin/admin-ajax.php POST requests without auth cookies.
+pub fn ajax_logged_out_post(ctx: &mut Ctx, query: &str) -> Result<Response> {
+    ajax::serve(ctx, query)
+}
+
+pub fn serve(ctx: &mut Ctx, path: &str, query: &str) -> Result<Option<Response>> {
+    if let Some(response) = pre_admin::serve(ctx, path, query)? {
+        return Ok(Some(response));
+    }
+    let Some(screen) = routes::find(path) else {
+        return Ok(None);
+    };
+    // wp-settings.php: an active classic theme's functions.php,
+    // after_setup_theme, init and wp_loaded run before admin.php.
+    wprs_theme::classic::load_theme(ctx).map_err(|e| e.to_string())?;
+    wprs_theme::classic::init(ctx).map_err(|e| e.to_string())?;
+    if ctx.method != "GET" && !(ctx.method == "POST" && screen.post) {
+        return Ok(None);
+    }
+    if let Some(constant) = ctx.unported_login_constant {
+        return Err(format!("admin auth redirect with {constant}"));
+    }
+    // admin.php: nocache_headers(), then the database upgrade checks.
+    if wprs_options::get(ctx, "db_upgraded", None)
+        .map_err(|e| e.to_string())?
+        .to_bool()
+    {
+        return unsupported("admin bootstrap after a database upgrade");
+    }
+    if ctx.hooks().has("nocache_headers", None, None).to_bool() {
+        return unsupported("admin nocache_headers filter");
+    }
+    match wprs_options::get(ctx, "siteurl", None).map_err(|e| e.to_string())? {
+        Value::String(url) if url.starts_with(b"http://") || url.starts_with(b"https://") => (),
+        _ => return unsupported("admin redirect for non-HTTP(S) site URLs"),
+    };
+    // auth_redirect(): wp_validate_auth_cookie( '', '' ) reads SECURE_AUTH_COOKIE
+    // on HTTPS and AUTH_COOKIE over plain HTTP.
+    require_unhooked(ctx, "secure_auth_redirect")?;
+    require_unhooked(ctx, "auth_redirect_scheme")?;
+    let Some(user_id) = auth_cookie_user(ctx)? else {
+        return anonymous::redirect(ctx);
+    };
+    ctx.current_user = user_id;
+    // blocks/post-excerpt.php: `if ( is_admin() )` adds
+    // block_core_post_excerpt_excerpt_length (101) at PHP_INT_MAX.
+    ctx.hooks().add(
+        "excerpt_length",
+        "block_core_post_excerpt_excerpt_length",
+        i64::MAX,
+        wprs_hooks::Callback {
+            function: std::sync::Arc::new(|_: &mut Ctx, _: &[Value]| Value::Int(101)),
+            accepted_args: 1,
+        },
+    );
+    wprs_hooks::do_action(
+        ctx,
+        "auth_redirect",
+        &[Value::Int(
+            i64::try_from(user_id).map_err(|_| "user IDs past i64")?,
+        )],
+    );
+    if page::user_option(ctx, user_id, "use_ssl")?.to_bool() {
+        return unsupported("the use_ssl user option redirect");
+    }
+    (screen.handler)(ctx, screen.file, query).map(Some)
+}
+
+/// wp_validate_auth_cookie( '', '' ) in wp-admin: checks SECURE_AUTH_COOKIE
+/// on HTTPS (or HTTPS siteurl) and AUTH_COOKIE over plain HTTP.
+pub(crate) fn auth_cookie_user(ctx: &mut Ctx) -> Result<Option<u64>> {
+    require_unhooked(ctx, "determine_current_user")?;
+    let siteurl = page::option_bytes(ctx, "siteurl")?;
+    let names = wprs_auth::cookie::CookieNames::new(&siteurl);
+    let net_names = if ctx.is_multisite {
+        let net_url = multisite_ops::network_site_url(ctx, "");
+        let net_trimmed = net_url.trim_end_matches('/');
+        Some(wprs_auth::cookie::CookieNames::new(net_trimmed.as_bytes()))
+    } else {
+        None
+    };
+    let find_cookie = |ctx: &Ctx, cookie_name: &str, net_cookie: Option<&str>| -> Option<Vec<u8>> {
+        let direct = ctx
+            .cookies
+            .iter()
+            .find(|(n, _)| n == cookie_name.as_bytes())
+            .map(|(_, v)| v.clone())
+            .filter(|v| !v.is_empty());
+        if direct.is_some() {
+            return direct;
+        }
+        net_cookie.and_then(|net_name| {
+            ctx.cookies
+                .iter()
+                .find(|(n, _)| n == net_name.as_bytes())
+                .map(|(_, v)| v.clone())
+                .filter(|v| !v.is_empty())
+        })
+    };
+    let is_https = ctx.is_ssl() || ctx.force_ssl_admin() || siteurl.starts_with(b"https://");
+    if is_https
+        && let Some(cookie) = find_cookie(
+            ctx,
+            &names.secure_auth,
+            net_names.as_ref().map(|n| n.secure_auth.as_str()),
+        )
+        && let Some(uid) =
+            wprs_auth::cookie::wp_validate_auth_cookie(ctx, &cookie, "secure_auth", false)
+                .map_err(|e| e.to_string())?
+    {
+        return Ok(Some(uid));
+    }
+    match find_cookie(
+        ctx,
+        &names.auth,
+        net_names.as_ref().map(|n| n.auth.as_str()),
+    ) {
+        Some(cookie) => wprs_auth::cookie::wp_validate_auth_cookie(ctx, &cookie, "auth", false)
+            .map_err(|e| e.to_string()),
+        None => Ok(None),
+    }
+}
+
+/// wp-admin/admin-ajax.php for a request carrying an auth cookie.
+pub fn ajax(ctx: &mut Ctx, query: &str) -> Result<Response> {
+    // The heartbeat runs the whole admin-ajax.php flow in ajax.rs: it
+    // authenticates with the logged-in cookie too, within the grace hour.
+    if ajax::is_heartbeat(ctx, query) {
+        return ajax::serve(ctx, query);
+    }
+    if wprs_options::get(ctx, "db_upgraded", None)
+        .map_err(|e| e.to_string())?
+        .to_bool()
+    {
+        return unsupported("admin-ajax.php after a database upgrade");
+    }
+    match wprs_options::get(ctx, "siteurl", None).map_err(|e| e.to_string())? {
+        Value::String(url) if url.starts_with(b"http://") || url.starts_with(b"https://") => (),
+        _ => return unsupported("admin-ajax.php for non-HTTP(S) site URLs"),
+    };
+    let Some(user_id) = auth_cookie_user(ctx)? else {
+        return unsupported("admin-ajax.php with an invalid auth cookie");
+    };
+    ctx.current_user = user_id;
+    // The media actions (query-attachments, save-attachment); every other
+    // action goes to the term actions.
+    if let Some(response) = screen_ajax::serve(ctx, query)? {
+        return Ok(response);
+    }
+    if let Some(response) = utility_ajax::serve(ctx, query)? {
+        return Ok(response);
+    }
+    if let Some(response) = updates_ajax::serve(ctx, query)? {
+        return Ok(response);
+    }
+    if let Some(response) = comment_ajax::serve(ctx, query)? {
+        return Ok(response);
+    }
+    if let Some(response) = post_ajax::serve(ctx, query)? {
+        return Ok(response);
+    }
+    if let Some(response) = widgets_menus_ajax::serve(ctx, query)? {
+        return Ok(response);
+    }
+    if let Some(response) = media_ajax::serve(ctx, query)? {
+        return Ok(response);
+    }
+    if let Some(response) = image_edit::serve(ctx, query)? {
+        return Ok(response);
+    }
+    if let Some(response) = customize_ajax::serve(ctx, query)? {
+        return Ok(response);
+    }
+    terms::ajax(ctx, query)
+}
+
+/// Resolve the WordPress `wp-content` directory on disk for `root`.
+pub(crate) fn content_dir(root: &std::path::Path) -> std::path::PathBuf {
+    let direct = root.join("wp-content");
+    if direct.is_dir() {
+        return direct;
+    }
+    let assets = root.join("assets").join("wp-content");
+    if assets.is_dir() { assets } else { direct }
+}
+
+/// Resolve a subdirectory under `wp-content` (such as `"themes"`, `"plugins"`,
+/// or `"uploads"`).
+pub(crate) fn content_subdir(root: &std::path::Path, sub: &str) -> std::path::PathBuf {
+    let direct = root.join("wp-content").join(sub);
+    if direct.is_dir() {
+        return direct;
+    }
+    let assets = root.join("assets").join("wp-content").join(sub);
+    if assets.is_dir() { assets } else { direct }
+}
+
+/// Resolve a specific theme directory (`wp-content/themes/<slug>`).
+pub(crate) fn theme_dir(root: &std::path::Path, slug: &str) -> std::path::PathBuf {
+    let direct = root.join("wp-content").join("themes").join(slug);
+    if direct.is_dir() {
+        return direct;
+    }
+    let assets = root
+        .join("assets")
+        .join("wp-content")
+        .join("themes")
+        .join(slug);
+    if assets.is_dir() { assets } else { direct }
+}

@@ -1,0 +1,8 @@
+[package]
+name = "wprs-i18n"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "WPRS i18n/l10n runtime: GNU gettext .mo parsing, plural forms, WP_Locale, and cached domain catalogs"
+
+[dependencies]

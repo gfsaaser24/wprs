@@ -1,0 +1,89 @@
+# Runtime replacement for wp-config.php. Copy to wprs.toml and fill in your
+# database credentials and auth salts. Do not commit wprs.toml.
+# For production VPS defaults (page cache, compression, security headers), see
+# deploy/wprs.toml.prod.example.
+[database]
+host = "127.0.0.1"
+port = 3306
+# socket = "/path/to/mysql.sock"
+name = "wprs"
+user = "wprs"
+password = ""
+charset = "utf8mb4"
+collate = ""                 # wpdb selects utf8mb4_unicode_520_ci.
+prefix = "wp_"
+pool_max = 16
+timeout_seconds = 10
+
+# Original WordPress constant names. Absent values are left to the reference
+# defaults of their owning subsystem. These settings are parsed and retained;
+# their consumers are implemented as the relevant subsystems are ported.
+[wordpress]
+# Generate each key and salt independently from your operating system's secure
+# random source. Empty keys are rejected; setup will generate these automatically
+# once the fresh installer is implemented.
+AUTH_KEY = ""
+SECURE_AUTH_KEY = ""
+LOGGED_IN_KEY = ""
+NONCE_KEY = ""
+AUTH_SALT = ""
+SECURE_AUTH_SALT = ""
+LOGGED_IN_SALT = ""
+NONCE_SALT = ""
+# WP_HOME = "https://example.test"
+# WP_SITEURL = "https://example.test"
+# WP_DEBUG = false
+# WP_DEBUG_LOG = false              # Also accepts a log filename.
+# WP_DEBUG_DISPLAY = true
+# SCRIPT_DEBUG = false
+# WP_CONTENT_DIR = "/srv/wprs/wp-content"
+# WP_CONTENT_URL = "https://example.test/wp-content"
+# UPLOADS = "wp-content/uploads"
+# FORCE_SSL_ADMIN = true
+# COOKIEHASH = ""
+# AUTH_COOKIE = "wordpress_example"
+# SECURE_AUTH_COOKIE = "wordpress_sec_example"
+# LOGGED_IN_COOKIE = "wordpress_logged_in_example"
+# TEST_COOKIE = "wordpress_test_cookie"
+# COOKIEPATH = "/"
+# SITECOOKIEPATH = "/"
+# ADMIN_COOKIE_PATH = "/wp-admin"
+# PLUGINS_COOKIE_PATH = "/wp-content/plugins"
+# COOKIE_DOMAIN = ""
+# DISALLOW_FILE_EDIT = true
+# DISALLOW_FILE_MODS = true
+# DISALLOW_UNFILTERED_HTML = false
+# WP_POST_REVISIONS = true          # Or a revision count.
+# AUTOSAVE_INTERVAL = 60
+# EMPTY_TRASH_DAYS = 30
+# WP_MEMORY_LIMIT = "40M"           # Accepted; not applied to Rust memory.
+# DISABLE_WP_CRON = false
+# ALTERNATE_WP_CRON = false
+# WP_CRON_LOCK_TIMEOUT = 60
+# Multisite is deferred. MULTISITE=true is refused before connecting/listening.
+# Without MULTISITE, defining SUBDOMAIN_INSTALL, VHOST or SUNRISE enables
+# multisite in WordPress even if false; wprs refuses those configurations too.
+# MULTISITE=false explicitly overrides these legacy activation switches.
+# MULTISITE = false
+# WP_ALLOW_MULTISITE = false
+# WP_INSTALLING_NETWORK = false     # Truthy network-install activation is refused.
+# SUBDOMAIN_INSTALL = false
+# DOMAIN_CURRENT_SITE = "example.test"
+# PATH_CURRENT_SITE = "/"
+# SITE_ID_CURRENT_SITE = 1
+# BLOG_ID_CURRENT_SITE = 1
+# SUNRISE = false
+# NOBLOGREDIRECT = "https://example.test"
+
+# wp_mail delivery. Without this section, messages are only written to a log
+# file (nothing is sent). Never commit real credentials.
+[mail]
+transport = "log"                   # "log" | "smtp" | "sendmail"
+# log_path = "wprs-mail.log"        # log: relative to this file's directory.
+# host = "smtp.example.test"        # smtp
+# port = 587                        # smtp: default 587, or 465 with tls = "tls"
+# username = "mailer"               # smtp: set with password, or neither
+# password = ""                     # smtp: never logged
+# tls = "starttls"                  # smtp: "starttls" | "opportunistic" | "tls" | "none"
+# sendmail_path = "/usr/sbin/sendmail"  # sendmail: run as `<path> -i -t`
+# timeout_seconds = 30

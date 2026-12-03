@@ -1,0 +1,11 @@
+[package]
+name = "wprs-options"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+wprs-php = { path = "../wprs-php" }
+wprs-hooks = { path = "../wprs-hooks" }
+wprs-cache = { path = "../wprs-cache" }
+wprs-formatting = { path = "../wprs-formatting" }

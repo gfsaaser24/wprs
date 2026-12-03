@@ -1,0 +1,2483 @@
+{
+    "reference_version": "7.1.4",
+    "themes": {
+        "twentytwentyfive": [
+            {
+                "file": "banner-about-book.php",
+                "pattern": {
+                    "title": "Banner with book description",
+                    "slug": "twentytwentyfive/banner-about-book",
+                    "description": "Banner with book description and accompanying image for promotion.",
+                    "categories": [
+                        "banner"
+                    ],
+                    "name": "twentytwentyfive/banner-about-book"
+                }
+            },
+            {
+                "file": "banner-cover-big-heading.php",
+                "pattern": {
+                    "title": "Cover with big heading",
+                    "slug": "twentytwentyfive/banner-cover-big-heading",
+                    "description": "A full-width cover section with a large background image and an oversized heading.",
+                    "categories": [
+                        "banner",
+                        "about",
+                        "featured"
+                    ],
+                    "name": "twentytwentyfive/banner-cover-big-heading"
+                }
+            },
+            {
+                "file": "banner-intro-image.php",
+                "pattern": {
+                    "title": "Short heading and paragraph and image on the left",
+                    "slug": "twentytwentyfive/banner-intro-image",
+                    "description": "A Intro pattern with Short heading, paragraph and image on the left.",
+                    "categories": [
+                        "banner",
+                        "featured"
+                    ],
+                    "name": "twentytwentyfive/banner-intro-image"
+                }
+            },
+            {
+                "file": "banner-intro.php",
+                "pattern": {
+                    "title": "Intro with left-aligned description",
+                    "slug": "twentytwentyfive/banner-intro",
+                    "description": "A large left-aligned heading with a brand name emphasized in bold.",
+                    "categories": [
+                        "banner"
+                    ],
+                    "name": "twentytwentyfive/banner-intro"
+                }
+            },
+            {
+                "file": "banner-poster.php",
+                "pattern": {
+                    "title": "Poster-like section",
+                    "slug": "twentytwentyfive/banner-poster",
+                    "description": "A section that can be used as a banner or a landing page to announce an event.",
+                    "categories": [
+                        "banner",
+                        "media"
+                    ],
+                    "name": "twentytwentyfive/banner-poster"
+                }
+            },
+            {
+                "file": "banner-with-description-and-images-grid.php",
+                "pattern": {
+                    "title": "Banner with description and images grid",
+                    "slug": "twentytwentyfive/banner-description-images-grid",
+                    "description": "A banner with a short paragraph, and two images displayed in a grid layout.",
+                    "categories": [
+                        "banner",
+                        "featured"
+                    ],
+                    "name": "twentytwentyfive/banner-description-images-grid"
+                }
+            },
+            {
+                "file": "binding-format.php",
+                "pattern": {
+                    "title": "Post format name",
+                    "slug": "twentytwentyfive/binding-format",
+                    "description": "Prints the name of the post format with the help of the Block Bindings API.",
+                    "categories": [
+                        "twentytwentyfive_post-format"
+                    ],
+                    "name": "twentytwentyfive/binding-format"
+                }
+            },
+            {
+                "file": "comments.php",
+                "pattern": {
+                    "title": "Comments",
+                    "slug": "twentytwentyfive/comments",
+                    "description": "Comments area with comments list, pagination, and comment form.",
+                    "categories": [
+                        "text"
+                    ],
+                    "blockTypes": [
+                        "core/comments"
+                    ],
+                    "name": "twentytwentyfive/comments"
+                }
+            },
+            {
+                "file": "contact-centered-social-link.php",
+                "pattern": {
+                    "title": "Centered link and social links",
+                    "slug": "twentytwentyfive/contact-centered-social-link",
+                    "description": "Centered contact section with a prominent message and social media links.",
+                    "categories": [
+                        "contact"
+                    ],
+                    "keywords": [
+                        "contact",
+                        "faq",
+                        "questions"
+                    ],
+                    "name": "twentytwentyfive/contact-centered-social-link"
+                }
+            },
+            {
+                "file": "contact-info-locations.php",
+                "pattern": {
+                    "title": "Contact, info and locations",
+                    "slug": "twentytwentyfive/contact-info-locations",
+                    "description": "Contact section with social media links, email, and multiple location details.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "contact"
+                    ],
+                    "keywords": [
+                        "contact",
+                        "location"
+                    ],
+                    "name": "twentytwentyfive/contact-info-locations"
+                }
+            },
+            {
+                "file": "contact-location-and-link.php",
+                "pattern": {
+                    "title": "Contact location and link",
+                    "slug": "twentytwentyfive/contact-location-and-link",
+                    "description": "Contact section with a location address, a directions link, and an image of the location.",
+                    "categories": [
+                        "contact",
+                        "featured"
+                    ],
+                    "name": "twentytwentyfive/contact-location-and-link"
+                }
+            },
+            {
+                "file": "cta-book-links.php",
+                "pattern": {
+                    "title": "Call to action with book links",
+                    "slug": "twentytwentyfive/cta-book-links",
+                    "description": "A call to action section with links to get the book in different websites.",
+                    "categories": [
+                        "call-to-action"
+                    ],
+                    "name": "twentytwentyfive/cta-book-links"
+                }
+            },
+            {
+                "file": "cta-book-locations.php",
+                "pattern": {
+                    "title": "Call to action with locations",
+                    "slug": "twentytwentyfive/cta-book-locations",
+                    "description": "A call to action section with links to get the book in the most popular locations.",
+                    "categories": [
+                        "call-to-action"
+                    ],
+                    "name": "twentytwentyfive/cta-book-locations"
+                }
+            },
+            {
+                "file": "cta-centered-heading.php",
+                "pattern": {
+                    "title": "Centered heading",
+                    "slug": "twentytwentyfive/cta-centered-heading",
+                    "description": "A hero with a centered heading, paragraph and button.",
+                    "categories": [
+                        "call-to-action"
+                    ],
+                    "name": "twentytwentyfive/cta-centered-heading"
+                }
+            },
+            {
+                "file": "cta-events-list.php",
+                "pattern": {
+                    "title": "Events list",
+                    "slug": "twentytwentyfive/cta-events-list",
+                    "description": "A list of events with call to action.",
+                    "categories": [
+                        "call-to-action"
+                    ],
+                    "name": "twentytwentyfive/cta-events-list"
+                }
+            },
+            {
+                "file": "cta-grid-products-link.php",
+                "pattern": {
+                    "title": "Call to action with grid layout with products and link",
+                    "slug": "twentytwentyfive/cta-grid-products-link",
+                    "description": "A call to action featuring product images.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "call-to-action",
+                        "featured"
+                    ],
+                    "name": "twentytwentyfive/cta-grid-products-link"
+                }
+            },
+            {
+                "file": "cta-heading-search.php",
+                "pattern": {
+                    "title": "Heading and search form",
+                    "slug": "twentytwentyfive/cta-heading-search",
+                    "description": "Large heading with a search form for quick navigation.",
+                    "categories": [
+                        "call-to-action"
+                    ],
+                    "name": "twentytwentyfive/cta-heading-search"
+                }
+            },
+            {
+                "file": "cta-newsletter.php",
+                "pattern": {
+                    "title": "Newsletter sign-up",
+                    "slug": "twentytwentyfive/cta-newsletter",
+                    "description": "",
+                    "categories": [
+                        "call-to-action"
+                    ],
+                    "keywords": [
+                        "call-to-action",
+                        "newsletter"
+                    ],
+                    "name": "twentytwentyfive/cta-newsletter"
+                }
+            },
+            {
+                "file": "event-3-col.php",
+                "pattern": {
+                    "title": "Events, 3 columns with event images and titles",
+                    "slug": "twentytwentyfive/event-3-col",
+                    "description": "A header with title and text and three columns that show 3 events with their images and titles.",
+                    "categories": [
+                        "banner"
+                    ],
+                    "keywords": [
+                        "events",
+                        "columns",
+                        "images"
+                    ],
+                    "name": "twentytwentyfive/event-3-col"
+                }
+            },
+            {
+                "file": "event-rsvp.php",
+                "pattern": {
+                    "title": "Event RSVP",
+                    "slug": "twentytwentyfive/event-rsvp",
+                    "description": "RSVP for an upcoming event with a cover image and event details.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "call-to-action"
+                    ],
+                    "keywords": [
+                        "call-to-action",
+                        "rsvp",
+                        "event"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "name": "twentytwentyfive/event-rsvp"
+                }
+            },
+            {
+                "file": "event-schedule.php",
+                "pattern": {
+                    "title": "Event schedule",
+                    "slug": "twentytwentyfive/event-schedule",
+                    "description": "A section with specified dates and times for an event.",
+                    "categories": [
+                        "about"
+                    ],
+                    "keywords": [
+                        "events",
+                        "agenda",
+                        "schedule",
+                        "lectures"
+                    ],
+                    "name": "twentytwentyfive/event-schedule"
+                }
+            },
+            {
+                "file": "footer-centered.php",
+                "pattern": {
+                    "title": "Centered footer",
+                    "slug": "twentytwentyfive/footer-centered",
+                    "description": "Footer with centered site title and tagline.",
+                    "categories": [
+                        "footer"
+                    ],
+                    "blockTypes": [
+                        "core/template-part/footer"
+                    ],
+                    "name": "twentytwentyfive/footer-centered"
+                }
+            },
+            {
+                "file": "footer-columns.php",
+                "pattern": {
+                    "title": "Footer with columns",
+                    "slug": "twentytwentyfive/footer-columns",
+                    "description": "Footer columns with title, tagline and links.",
+                    "categories": [
+                        "footer"
+                    ],
+                    "blockTypes": [
+                        "core/template-part/footer"
+                    ],
+                    "name": "twentytwentyfive/footer-columns"
+                }
+            },
+            {
+                "file": "footer-newsletter.php",
+                "pattern": {
+                    "title": "Footer with newsletter signup",
+                    "slug": "twentytwentyfive/footer-newsletter",
+                    "description": "Footer with large site title and newsletter signup.",
+                    "categories": [
+                        "footer"
+                    ],
+                    "blockTypes": [
+                        "core/template-part/footer"
+                    ],
+                    "name": "twentytwentyfive/footer-newsletter"
+                }
+            },
+            {
+                "file": "footer-social.php",
+                "pattern": {
+                    "title": "Centered footer with social links",
+                    "slug": "twentytwentyfive/footer-social",
+                    "description": "Footer with centered site title and social links.",
+                    "categories": [
+                        "footer"
+                    ],
+                    "blockTypes": [
+                        "core/template-part/footer"
+                    ],
+                    "name": "twentytwentyfive/footer-social"
+                }
+            },
+            {
+                "file": "footer.php",
+                "pattern": {
+                    "title": "Footer",
+                    "slug": "twentytwentyfive/footer",
+                    "description": "Footer columns with logo, title, tagline and links.",
+                    "categories": [
+                        "footer"
+                    ],
+                    "blockTypes": [
+                        "core/template-part/footer"
+                    ],
+                    "name": "twentytwentyfive/footer"
+                }
+            },
+            {
+                "file": "format-audio.php",
+                "pattern": {
+                    "title": "Audio format",
+                    "slug": "twentytwentyfive/format-audio",
+                    "description": "An audio post format with an image, title, audio player, and description.",
+                    "categories": [
+                        "twentytwentyfive_post-format"
+                    ],
+                    "name": "twentytwentyfive/format-audio"
+                }
+            },
+            {
+                "file": "format-link.php",
+                "pattern": {
+                    "title": "Link format",
+                    "slug": "twentytwentyfive/format-link",
+                    "description": "A link post format with a description and an emphasized link for key content.",
+                    "categories": [
+                        "twentytwentyfive_post-format"
+                    ],
+                    "name": "twentytwentyfive/format-link"
+                }
+            },
+            {
+                "file": "grid-videos.php",
+                "pattern": {
+                    "title": "Grid with videos",
+                    "slug": "twentytwentyfive/grid-videos",
+                    "description": "A grid with videos.",
+                    "categories": [
+                        "about"
+                    ],
+                    "name": "twentytwentyfive/grid-videos"
+                }
+            },
+            {
+                "file": "grid-with-categories.php",
+                "pattern": {
+                    "title": "Grid with categories",
+                    "slug": "twentytwentyfive/grid-with-categories",
+                    "description": "A grid section with different categories.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "banner"
+                    ],
+                    "name": "twentytwentyfive/grid-with-categories"
+                }
+            },
+            {
+                "file": "header-centered.php",
+                "pattern": {
+                    "title": "Centered site header",
+                    "slug": "twentytwentyfive/header-centered",
+                    "description": "Site header with centered site title and navigation.",
+                    "categories": [
+                        "header"
+                    ],
+                    "blockTypes": [
+                        "core/template-part/header"
+                    ],
+                    "name": "twentytwentyfive/header-centered"
+                }
+            },
+            {
+                "file": "header-columns.php",
+                "pattern": {
+                    "title": "Header with columns",
+                    "slug": "twentytwentyfive/header-columns",
+                    "description": "Site header with site title and navigation in columns.",
+                    "categories": [
+                        "header"
+                    ],
+                    "blockTypes": [
+                        "core/template-part/header"
+                    ],
+                    "name": "twentytwentyfive/header-columns"
+                }
+            },
+            {
+                "file": "header-large-title.php",
+                "pattern": {
+                    "title": "Header with large title",
+                    "slug": "twentytwentyfive/header-large-title",
+                    "description": "Site header with large site title and right-aligned navigation.",
+                    "categories": [
+                        "header"
+                    ],
+                    "blockTypes": [
+                        "core/template-part/header"
+                    ],
+                    "name": "twentytwentyfive/header-large-title"
+                }
+            },
+            {
+                "file": "header.php",
+                "pattern": {
+                    "title": "Header",
+                    "slug": "twentytwentyfive/header",
+                    "description": "Site header with site title and navigation.",
+                    "categories": [
+                        "header"
+                    ],
+                    "blockTypes": [
+                        "core/template-part/header"
+                    ],
+                    "name": "twentytwentyfive/header"
+                }
+            },
+            {
+                "file": "heading-and-paragraph-with-image.php",
+                "pattern": {
+                    "title": "Heading and paragraph with image on the right",
+                    "slug": "twentytwentyfive/heading-and-paragraph-with-image",
+                    "description": "A two-column section with a heading and paragraph on the left, and an image on the right.",
+                    "categories": [
+                        "about"
+                    ],
+                    "name": "twentytwentyfive/heading-and-paragraph-with-image"
+                }
+            },
+            {
+                "file": "hero-book.php",
+                "pattern": {
+                    "title": "Hero book",
+                    "slug": "twentytwentyfive/hero-book",
+                    "description": "A hero section for the book with a description and pre-order link.",
+                    "categories": [
+                        "banner"
+                    ],
+                    "keywords": [
+                        "podcast",
+                        "hero",
+                        "stories"
+                    ],
+                    "name": "twentytwentyfive/hero-book"
+                }
+            },
+            {
+                "file": "hero-full-width-image.php",
+                "pattern": {
+                    "title": "Hero, full width image",
+                    "slug": "twentytwentyfive/hero-full-width-image",
+                    "description": "A hero with a full width image, heading, short paragraph and button.",
+                    "categories": [
+                        "banner"
+                    ],
+                    "name": "twentytwentyfive/hero-full-width-image"
+                }
+            },
+            {
+                "file": "hero-overlapped-book-cover-with-links.php",
+                "pattern": {
+                    "title": "Hero, overlapped book cover with links",
+                    "slug": "twentytwentyfive/hero-overlapped-book-cover-with-links",
+                    "description": "A hero with an overlapped book cover and links.",
+                    "categories": [
+                        "banner"
+                    ],
+                    "name": "twentytwentyfive/hero-overlapped-book-cover-with-links"
+                }
+            },
+            {
+                "file": "hero-podcast.php",
+                "pattern": {
+                    "title": "Hero podcast",
+                    "slug": "twentytwentyfive/hero-podcast",
+                    "description": "",
+                    "categories": [
+                        "banner"
+                    ],
+                    "keywords": [
+                        "podcast",
+                        "hero",
+                        "stories"
+                    ],
+                    "name": "twentytwentyfive/hero-podcast"
+                }
+            },
+            {
+                "file": "hidden-404.php",
+                "pattern": {
+                    "title": "404",
+                    "slug": "twentytwentyfive/hidden-404",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentyfive/hidden-404"
+                }
+            },
+            {
+                "file": "hidden-blog-heading.php",
+                "pattern": {
+                    "title": "Hidden blog heading",
+                    "slug": "twentytwentyfive/hidden-blog-heading",
+                    "description": "Hidden heading for the home page and index template.",
+                    "inserter": false,
+                    "name": "twentytwentyfive/hidden-blog-heading"
+                }
+            },
+            {
+                "file": "hidden-search.php",
+                "pattern": {
+                    "title": "Search",
+                    "slug": "twentytwentyfive/hidden-search",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentyfive/hidden-search"
+                }
+            },
+            {
+                "file": "hidden-sidebar.php",
+                "pattern": {
+                    "title": "Sidebar",
+                    "slug": "twentytwentyfive/hidden-sidebar",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentyfive/hidden-sidebar"
+                }
+            },
+            {
+                "file": "hidden-written-by.php",
+                "pattern": {
+                    "title": "Written by",
+                    "slug": "twentytwentyfive/hidden-written-by",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentyfive/hidden-written-by"
+                }
+            },
+            {
+                "file": "logos.php",
+                "pattern": {
+                    "title": "Logos",
+                    "slug": "twentytwentyfive/logos",
+                    "description": "Showcasing the podcast's clients with a heading and a series of client logos.",
+                    "categories": [
+                        "banner"
+                    ],
+                    "name": "twentytwentyfive/logos"
+                }
+            },
+            {
+                "file": "media-instagram-grid.php",
+                "pattern": {
+                    "title": "Instagram grid",
+                    "slug": "twentytwentyfive/media-instagram-grid",
+                    "description": "A grid section with photos and a link to an Instagram profile.",
+                    "viewportWidth": 1440,
+                    "categories": [
+                        "media",
+                        "gallery",
+                        "featured"
+                    ],
+                    "name": "twentytwentyfive/media-instagram-grid"
+                }
+            },
+            {
+                "file": "more-posts.php",
+                "pattern": {
+                    "title": "More posts",
+                    "slug": "twentytwentyfive/more-posts",
+                    "description": "Displays a list of posts with title and date.",
+                    "categories": [
+                        "query"
+                    ],
+                    "blockTypes": [
+                        "core/query"
+                    ],
+                    "name": "twentytwentyfive/more-posts"
+                }
+            },
+            {
+                "file": "overlapped-images.php",
+                "pattern": {
+                    "title": "Overlapping images and paragraph on right",
+                    "slug": "twentytwentyfive/overlapped-images",
+                    "description": "A section with overlapping images, and a description.",
+                    "categories": [
+                        "about",
+                        "featured"
+                    ],
+                    "name": "twentytwentyfive/overlapped-images"
+                }
+            },
+            {
+                "file": "page-business-home.php",
+                "pattern": {
+                    "title": "Business homepage",
+                    "slug": "twentytwentyfive/page-business-home",
+                    "description": "A business homepage pattern.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfive_page",
+                        "featured"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "postTypes": [
+                        "page",
+                        "wp_template"
+                    ],
+                    "name": "twentytwentyfive/page-business-home"
+                }
+            },
+            {
+                "file": "page-coming-soon.php",
+                "pattern": {
+                    "title": "Coming soon",
+                    "slug": "twentytwentyfive/page-coming-soon",
+                    "description": "A full-width cover banner that can be applied to a page or it can work as a single landing page.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfive_page",
+                        "featured"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "postTypes": [
+                        "page",
+                        "wp_template"
+                    ],
+                    "name": "twentytwentyfive/page-coming-soon"
+                }
+            },
+            {
+                "file": "page-cv-bio.php",
+                "pattern": {
+                    "title": "CV/bio",
+                    "slug": "twentytwentyfive/page-cv-bio",
+                    "description": "A pattern for a CV/Bio landing page.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfive_page",
+                        "about",
+                        "featured"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "name": "twentytwentyfive/page-cv-bio"
+                }
+            },
+            {
+                "file": "page-landing-book.php",
+                "pattern": {
+                    "title": "Landing page for book",
+                    "slug": "twentytwentyfive/page-landing-book",
+                    "description": "A landing page for the book with a hero section, pre-order links, locations, FAQs and newsletter signup.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfive_page",
+                        "featured"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "postTypes": [
+                        "page",
+                        "wp_template"
+                    ],
+                    "name": "twentytwentyfive/page-landing-book"
+                }
+            },
+            {
+                "file": "page-landing-event.php",
+                "pattern": {
+                    "title": "Landing page for event",
+                    "slug": "twentytwentyfive/page-landing-event",
+                    "description": "A landing page for the event with a hero section, description, FAQs and call to action.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfive_page",
+                        "featured"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "postTypes": [
+                        "page",
+                        "wp_template"
+                    ],
+                    "name": "twentytwentyfive/page-landing-event"
+                }
+            },
+            {
+                "file": "page-landing-podcast.php",
+                "pattern": {
+                    "title": "Landing page for podcast",
+                    "slug": "twentytwentyfive/page-landing-podcast",
+                    "description": "A landing page for the podcast with a hero section, description, logos, grid with videos and newsletter signup.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfive_page",
+                        "featured"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "postTypes": [
+                        "page",
+                        "wp_template"
+                    ],
+                    "name": "twentytwentyfive/page-landing-podcast"
+                }
+            },
+            {
+                "file": "page-link-in-bio-heading-paragraph-links-image.php",
+                "pattern": {
+                    "title": "Link in bio heading, paragraph, links and full-height image",
+                    "slug": "twentytwentyfive/page-link-in-bio-heading-paragraph-links-image",
+                    "description": "A link in bio landing page with a heading, paragraph, links and a full height image.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfive_page",
+                        "banner",
+                        "featured"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "name": "twentytwentyfive/page-link-in-bio-heading-paragraph-links-image"
+                }
+            },
+            {
+                "file": "page-link-in-bio-wide-margins.php",
+                "pattern": {
+                    "title": "Link in bio with profile, links and wide margins",
+                    "slug": "twentytwentyfive/page-link-in-bio-wide-margins",
+                    "description": "A link in bio landing page with social links, a profile photo and a brief description.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfive_page",
+                        "banner",
+                        "featured"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "name": "twentytwentyfive/page-link-in-bio-wide-margins"
+                }
+            },
+            {
+                "file": "page-link-in-bio-with-tight-margins.php",
+                "pattern": {
+                    "title": "Link in bio with tight margins",
+                    "slug": "twentytwentyfive/page-link-in-bio-with-tight-margins",
+                    "description": "A full-width, full-height link in bio section with an image, a paragraph and social links.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfive_page",
+                        "banner"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "postTypes": [
+                        "page",
+                        "wp_template"
+                    ],
+                    "name": "twentytwentyfive/page-link-in-bio-with-tight-margins"
+                }
+            },
+            {
+                "file": "page-portfolio-home.php",
+                "pattern": {
+                    "title": "Portfolio homepage",
+                    "slug": "twentytwentyfive/page-portfolio-home",
+                    "description": "A portfolio homepage pattern.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfive_page",
+                        "posts"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "postTypes": [
+                        "page",
+                        "wp_template"
+                    ],
+                    "name": "twentytwentyfive/page-portfolio-home"
+                }
+            },
+            {
+                "file": "page-shop-home.php",
+                "pattern": {
+                    "title": "Shop homepage",
+                    "slug": "twentytwentyfive/page-shop-home",
+                    "description": "A shop homepage pattern.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfive_page"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "postTypes": [
+                        "page",
+                        "wp_template"
+                    ],
+                    "name": "twentytwentyfive/page-shop-home"
+                }
+            },
+            {
+                "file": "post-navigation.php",
+                "pattern": {
+                    "title": "Post navigation",
+                    "slug": "twentytwentyfive/post-navigation",
+                    "description": "Next and previous post links.",
+                    "categories": [
+                        "text"
+                    ],
+                    "blockTypes": [
+                        "core/post-navigation-link"
+                    ],
+                    "name": "twentytwentyfive/post-navigation"
+                }
+            },
+            {
+                "file": "pricing-2-col.php",
+                "pattern": {
+                    "title": "Pricing, 2 columns",
+                    "slug": "twentytwentyfive/pricing-2-col",
+                    "description": "Pricing section with two columns, pricing plan, description, and call-to-action buttons.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "call-to-action"
+                    ],
+                    "name": "twentytwentyfive/pricing-2-col"
+                }
+            },
+            {
+                "file": "pricing-3-col.php",
+                "pattern": {
+                    "title": "Pricing, 3 columns",
+                    "slug": "twentytwentyfive/pricing-3-col",
+                    "description": "A three-column boxed pricing table designed to showcase services, descriptions, and pricing options.",
+                    "categories": [
+                        "call-to-action",
+                        "banner",
+                        "services"
+                    ],
+                    "name": "twentytwentyfive/pricing-3-col"
+                }
+            },
+            {
+                "file": "services-3-col.php",
+                "pattern": {
+                    "title": "Services, 3 columns",
+                    "slug": "twentytwentyfive/services-3-col",
+                    "description": "Three columns with images and text to showcase services.",
+                    "categories": [
+                        "call-to-action",
+                        "banner",
+                        "services"
+                    ],
+                    "name": "twentytwentyfive/services-3-col"
+                }
+            },
+            {
+                "file": "services-subscriber-only-section.php",
+                "pattern": {
+                    "title": "Services, subscriber only section",
+                    "slug": "twentytwentyfive/services-subscriber-only-section",
+                    "description": "A subscriber-only section highlighting exclusive services and offerings.",
+                    "categories": [
+                        "call-to-action",
+                        "services"
+                    ],
+                    "name": "twentytwentyfive/services-subscriber-only-section"
+                }
+            },
+            {
+                "file": "services-team-photos.php",
+                "pattern": {
+                    "title": "Services, team photos",
+                    "slug": "twentytwentyfive/services-team-photos",
+                    "description": "Display team photos in a services section with grid layout.",
+                    "categories": [
+                        "banner",
+                        "call-to-action",
+                        "featured"
+                    ],
+                    "name": "twentytwentyfive/services-team-photos"
+                }
+            },
+            {
+                "file": "template-404-vertical-header-blog.php",
+                "pattern": {
+                    "title": "Right-aligned 404",
+                    "slug": "twentytwentyfive/template-404-vertical-header-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "templateTypes": [
+                        "404"
+                    ],
+                    "name": "twentytwentyfive/template-404-vertical-header-blog"
+                }
+            },
+            {
+                "file": "template-archive-news-blog.php",
+                "pattern": {
+                    "title": "News blog archive",
+                    "slug": "twentytwentyfive/template-archive-news-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "archive"
+                    ],
+                    "name": "twentytwentyfive/template-archive-news-blog"
+                }
+            },
+            {
+                "file": "template-archive-photo-blog.php",
+                "pattern": {
+                    "title": "Photo blog archive",
+                    "slug": "twentytwentyfive/template-archive-photo-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "archive"
+                    ],
+                    "name": "twentytwentyfive/template-archive-photo-blog"
+                }
+            },
+            {
+                "file": "template-archive-text-blog.php",
+                "pattern": {
+                    "title": "Text blog archive",
+                    "slug": "twentytwentyfive/template-archive-text-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "archive"
+                    ],
+                    "name": "twentytwentyfive/template-archive-text-blog"
+                }
+            },
+            {
+                "file": "template-archive-vertical-header-blog.php",
+                "pattern": {
+                    "title": "Right-aligned archive",
+                    "slug": "twentytwentyfive/template-archive-vertical-header-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "archive"
+                    ],
+                    "name": "twentytwentyfive/template-archive-vertical-header-blog"
+                }
+            },
+            {
+                "file": "template-home-news-blog.php",
+                "pattern": {
+                    "title": "News blog home",
+                    "slug": "twentytwentyfive/template-home-news-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "front-page",
+                        "index",
+                        "home"
+                    ],
+                    "name": "twentytwentyfive/template-home-news-blog"
+                }
+            },
+            {
+                "file": "template-home-photo-blog.php",
+                "pattern": {
+                    "title": "Photo blog home",
+                    "slug": "twentytwentyfive/template-home-photo-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "front-page",
+                        "index",
+                        "home"
+                    ],
+                    "name": "twentytwentyfive/template-home-photo-blog"
+                }
+            },
+            {
+                "file": "template-home-posts-grid-news-blog.php",
+                "pattern": {
+                    "title": "News blog with featured posts grid",
+                    "slug": "twentytwentyfive/template-home-posts-grid-news-blog",
+                    "description": "",
+                    "inserter": false,
+                    "templateTypes": [
+                        "front-page",
+                        "index",
+                        "home"
+                    ],
+                    "name": "twentytwentyfive/template-home-posts-grid-news-blog"
+                }
+            },
+            {
+                "file": "template-home-text-blog.php",
+                "pattern": {
+                    "title": "Text blog home",
+                    "slug": "twentytwentyfive/template-home-text-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "front-page",
+                        "home"
+                    ],
+                    "name": "twentytwentyfive/template-home-text-blog"
+                }
+            },
+            {
+                "file": "template-home-vertical-header-blog.php",
+                "pattern": {
+                    "title": "Right-aligned home",
+                    "slug": "twentytwentyfive/template-home-vertical-header-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "front-page",
+                        "index",
+                        "home"
+                    ],
+                    "name": "twentytwentyfive/template-home-vertical-header-blog"
+                }
+            },
+            {
+                "file": "template-home-with-sidebar-news-blog.php",
+                "pattern": {
+                    "title": "News blog with sidebar",
+                    "slug": "twentytwentyfive/template-home-with-sidebar-news-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "front-page",
+                        "index",
+                        "home"
+                    ],
+                    "name": "twentytwentyfive/template-home-with-sidebar-news-blog"
+                }
+            },
+            {
+                "file": "template-page-photo-blog.php",
+                "pattern": {
+                    "title": "Photo blog page",
+                    "slug": "twentytwentyfive/template-page-photo-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "templateTypes": [
+                        "page"
+                    ],
+                    "name": "twentytwentyfive/template-page-photo-blog"
+                }
+            },
+            {
+                "file": "template-page-vertical-header-blog.php",
+                "pattern": {
+                    "title": "Right-aligned page",
+                    "slug": "twentytwentyfive/template-page-vertical-header-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "templateTypes": [
+                        "page"
+                    ],
+                    "name": "twentytwentyfive/template-page-vertical-header-blog"
+                }
+            },
+            {
+                "file": "template-query-loop-news-blog.php",
+                "pattern": {
+                    "title": "News blog query loop",
+                    "slug": "twentytwentyfive/template-query-loop-news-blog",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentyfive/template-query-loop-news-blog"
+                }
+            },
+            {
+                "file": "template-query-loop-photo-blog.php",
+                "pattern": {
+                    "title": "Photo blog posts",
+                    "slug": "twentytwentyfive/template-query-loop-photo-blog",
+                    "description": "A list of posts, 3 columns, with only featured images.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "query"
+                    ],
+                    "blockTypes": [
+                        "core/query"
+                    ],
+                    "name": "twentytwentyfive/template-query-loop-photo-blog"
+                }
+            },
+            {
+                "file": "template-query-loop-text-blog.php",
+                "pattern": {
+                    "title": "Text blog query loop",
+                    "slug": "twentytwentyfive/template-query-loop-text-blog",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentyfive/template-query-loop-text-blog"
+                }
+            },
+            {
+                "file": "template-query-loop-vertical-header-blog.php",
+                "pattern": {
+                    "title": "Right-aligned query loop",
+                    "slug": "twentytwentyfive/template-query-loop-vertical-header-blog",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentyfive/template-query-loop-vertical-header-blog"
+                }
+            },
+            {
+                "file": "template-query-loop.php",
+                "pattern": {
+                    "title": "List of posts, 1 column",
+                    "slug": "twentytwentyfive/template-query-loop",
+                    "description": "A list of posts, 1 column, with featured image and post date.",
+                    "categories": [
+                        "query"
+                    ],
+                    "blockTypes": [
+                        "core/query"
+                    ],
+                    "name": "twentytwentyfive/template-query-loop"
+                }
+            },
+            {
+                "file": "template-search-news-blog.php",
+                "pattern": {
+                    "title": "News blog search results",
+                    "slug": "twentytwentyfive/template-search-news-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "search"
+                    ],
+                    "name": "twentytwentyfive/template-search-news-blog"
+                }
+            },
+            {
+                "file": "template-search-photo-blog.php",
+                "pattern": {
+                    "title": "Photo blog search results",
+                    "slug": "twentytwentyfive/template-search-photo-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "search"
+                    ],
+                    "name": "twentytwentyfive/template-search-photo-blog"
+                }
+            },
+            {
+                "file": "template-search-text-blog.php",
+                "pattern": {
+                    "title": "Text blog search results",
+                    "slug": "twentytwentyfive/template-search-text-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "search"
+                    ],
+                    "name": "twentytwentyfive/template-search-text-blog"
+                }
+            },
+            {
+                "file": "template-search-vertical-header-blog.php",
+                "pattern": {
+                    "title": "Right-aligned blog, search",
+                    "slug": "twentytwentyfive/template-search-vertical-header-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "search"
+                    ],
+                    "name": "twentytwentyfive/template-search-vertical-header-blog"
+                }
+            },
+            {
+                "file": "template-single-left-aligned-content.php",
+                "pattern": {
+                    "title": "Post with left-aligned content",
+                    "slug": "twentytwentyfive/post-with-left-aligned-content",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "posts",
+                        "single"
+                    ],
+                    "name": "twentytwentyfive/post-with-left-aligned-content"
+                }
+            },
+            {
+                "file": "template-single-news-blog.php",
+                "pattern": {
+                    "title": "News blog single post with sidebar",
+                    "slug": "twentytwentyfive/template-single-news-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "posts",
+                        "single"
+                    ],
+                    "name": "twentytwentyfive/template-single-news-blog"
+                }
+            },
+            {
+                "file": "template-single-offset.php",
+                "pattern": {
+                    "title": "Offset post without featured image",
+                    "slug": "twentytwentyfive/template-single-offset",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "posts",
+                        "single"
+                    ],
+                    "name": "twentytwentyfive/template-single-offset"
+                }
+            },
+            {
+                "file": "template-single-photo-blog.php",
+                "pattern": {
+                    "title": "Photo blog single post",
+                    "slug": "twentytwentyfive/template-single-photo-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "posts",
+                        "single"
+                    ],
+                    "name": "twentytwentyfive/template-single-photo-blog"
+                }
+            },
+            {
+                "file": "template-single-text-blog.php",
+                "pattern": {
+                    "title": "Text blog single post",
+                    "slug": "twentytwentyfive/template-single-text-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "posts",
+                        "single"
+                    ],
+                    "name": "twentytwentyfive/template-single-text-blog"
+                }
+            },
+            {
+                "file": "template-single-vertical-header-blog.php",
+                "pattern": {
+                    "title": "Right-aligned single post",
+                    "slug": "twentytwentyfive/template-single-vertical-header-blog",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "posts",
+                        "single"
+                    ],
+                    "name": "twentytwentyfive/template-single-vertical-header-blog"
+                }
+            },
+            {
+                "file": "testimonials-2-col.php",
+                "pattern": {
+                    "title": "2 columns with avatar",
+                    "slug": "twentytwentyfive/testimonials-2-col",
+                    "description": "Two columns with testimonials and avatars.",
+                    "categories": [
+                        "testimonials"
+                    ],
+                    "keywords": [
+                        "testimonial"
+                    ],
+                    "name": "twentytwentyfive/testimonials-2-col"
+                }
+            },
+            {
+                "file": "testimonials-6-col.php",
+                "pattern": {
+                    "title": "3 column layout with 6 testimonials",
+                    "slug": "twentytwentyfive/testimonials-6-col",
+                    "description": "A section with three columns and two rows, each containing a testimonial and citation.",
+                    "categories": [
+                        "testimonials"
+                    ],
+                    "keywords": [
+                        "testimonial"
+                    ],
+                    "name": "twentytwentyfive/testimonials-6-col"
+                }
+            },
+            {
+                "file": "testimonials-large.php",
+                "pattern": {
+                    "title": "Review with large image on right",
+                    "slug": "twentytwentyfive/testimonials-large",
+                    "description": "A testimonial with a large image on the right.",
+                    "categories": [
+                        "testimonials"
+                    ],
+                    "keywords": [
+                        "testimonial"
+                    ],
+                    "name": "twentytwentyfive/testimonials-large"
+                }
+            },
+            {
+                "file": "text-faqs.php",
+                "pattern": {
+                    "title": "FAQs",
+                    "slug": "twentytwentyfive/text-faqs",
+                    "description": "A FAQs section with a FAQ heading and list of questions and answers.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "text",
+                        "about"
+                    ],
+                    "keywords": [
+                        "faq",
+                        "about",
+                        "frequently",
+                        "asked",
+                        "questions"
+                    ],
+                    "name": "twentytwentyfive/text-faqs"
+                }
+            },
+            {
+                "file": "vertical-header.php",
+                "pattern": {
+                    "title": "Vertical site header",
+                    "slug": "twentytwentyfive/vertical-header",
+                    "description": "Vertical site header with site title and navigation.",
+                    "viewportWidth": 300,
+                    "categories": [
+                        "header"
+                    ],
+                    "blockTypes": [
+                        "core/template-part/vertical-header"
+                    ],
+                    "name": "twentytwentyfive/vertical-header"
+                }
+            }
+        ],
+        "twentytwentyfour": [
+            {
+                "file": "banner-hero.php",
+                "pattern": {
+                    "title": "Hero",
+                    "slug": "twentytwentyfour/banner-hero",
+                    "description": "A hero section with a title, a paragraph, a CTA button, and an image.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "banner",
+                        "call-to-action",
+                        "featured"
+                    ],
+                    "name": "twentytwentyfour/banner-hero"
+                }
+            },
+            {
+                "file": "banner-project-description.php",
+                "pattern": {
+                    "title": "Project description",
+                    "slug": "twentytwentyfour/banner-project-description",
+                    "description": "Project description section with title, paragraph, and an image.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "featured",
+                        "banner",
+                        "about",
+                        "portfolio"
+                    ],
+                    "name": "twentytwentyfour/banner-project-description"
+                }
+            },
+            {
+                "file": "cta-content-image-on-right.php",
+                "pattern": {
+                    "title": "Call to action with image on right",
+                    "slug": "twentytwentyfour/cta-content-image-on-right",
+                    "description": "A title, paragraph, two CTA buttons, and an image for a general CTA section.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "call-to-action",
+                        "banner"
+                    ],
+                    "name": "twentytwentyfour/cta-content-image-on-right"
+                }
+            },
+            {
+                "file": "cta-pricing.php",
+                "pattern": {
+                    "title": "Pricing",
+                    "slug": "twentytwentyfour/cta-pricing",
+                    "description": "A pricing section with a title, a paragraph and three pricing levels.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "call-to-action",
+                        "services"
+                    ],
+                    "name": "twentytwentyfour/cta-pricing"
+                }
+            },
+            {
+                "file": "cta-rsvp.php",
+                "pattern": {
+                    "title": "RSVP",
+                    "slug": "twentytwentyfour/cta-rsvp",
+                    "description": "A large RSVP heading sideways, a description, and a CTA button.",
+                    "viewportWidth": 1100,
+                    "categories": [
+                        "call-to-action",
+                        "featured"
+                    ],
+                    "name": "twentytwentyfour/cta-rsvp"
+                }
+            },
+            {
+                "file": "cta-services-image-left.php",
+                "pattern": {
+                    "title": "Services call to action with image on left",
+                    "slug": "twentytwentyfour/cta-services-image-left",
+                    "description": "An image, title, paragraph and a CTA button to describe services.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "call-to-action",
+                        "banner",
+                        "featured",
+                        "services"
+                    ],
+                    "name": "twentytwentyfour/cta-services-image-left"
+                }
+            },
+            {
+                "file": "cta-subscribe-centered.php",
+                "pattern": {
+                    "title": "Centered call to action",
+                    "slug": "twentytwentyfour/cta-subscribe-centered",
+                    "description": "Subscribers CTA section with a title, a paragraph and a CTA button.",
+                    "categories": [
+                        "call-to-action"
+                    ],
+                    "keywords": [
+                        "newsletter",
+                        "subscribe",
+                        "button"
+                    ],
+                    "name": "twentytwentyfour/cta-subscribe-centered"
+                }
+            },
+            {
+                "file": "footer-centered-logo-nav.php",
+                "pattern": {
+                    "title": "Footer with centered logo and navigation",
+                    "slug": "twentytwentyfour/footer-centered-logo-nav",
+                    "description": "A footer section with a centered logo, navigation, and WordPress credits.",
+                    "categories": [
+                        "footer"
+                    ],
+                    "blockTypes": [
+                        "core/template-part/footer"
+                    ],
+                    "name": "twentytwentyfour/footer-centered-logo-nav"
+                }
+            },
+            {
+                "file": "footer-colophon-3-col.php",
+                "pattern": {
+                    "title": "Footer with colophon, 3 columns",
+                    "slug": "twentytwentyfour/footer-colophon-3-col",
+                    "description": "A footer section with a colophon and 3 columns.",
+                    "categories": [
+                        "footer"
+                    ],
+                    "blockTypes": [
+                        "core/template-part/footer"
+                    ],
+                    "name": "twentytwentyfour/footer-colophon-3-col"
+                }
+            },
+            {
+                "file": "footer.php",
+                "pattern": {
+                    "title": "Footer with colophon, 4 columns",
+                    "slug": "twentytwentyfour/footer",
+                    "description": "A footer section with a colophon and 4 columns.",
+                    "categories": [
+                        "footer"
+                    ],
+                    "blockTypes": [
+                        "core/template-part/footer"
+                    ],
+                    "name": "twentytwentyfour/footer"
+                }
+            },
+            {
+                "file": "gallery-full-screen-image.php",
+                "pattern": {
+                    "title": "Full screen image",
+                    "slug": "twentytwentyfour/gallery-full-screen-image",
+                    "description": "A cover image section that covers the entire width.",
+                    "categories": [
+                        "gallery",
+                        "portfolio"
+                    ],
+                    "name": "twentytwentyfour/gallery-full-screen-image"
+                }
+            },
+            {
+                "file": "gallery-offset-images-grid-2-col.php",
+                "pattern": {
+                    "title": "Offset gallery, 2 columns",
+                    "slug": "twentytwentyfour/gallery-offset-images-grid-2-col",
+                    "description": "A gallery section with 2 columns and offset images.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "gallery",
+                        "portfolio"
+                    ],
+                    "keywords": [
+                        "project",
+                        "images",
+                        "media",
+                        "masonry",
+                        "columns"
+                    ],
+                    "name": "twentytwentyfour/gallery-offset-images-grid-2-col"
+                }
+            },
+            {
+                "file": "gallery-offset-images-grid-3-col.php",
+                "pattern": {
+                    "title": "Offset gallery, 3 columns",
+                    "slug": "twentytwentyfour/gallery-offset-images-grid-3-col",
+                    "description": "A gallery section with 3 columns and offset images.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "gallery",
+                        "portfolio"
+                    ],
+                    "keywords": [
+                        "project",
+                        "images",
+                        "media",
+                        "masonry",
+                        "columns"
+                    ],
+                    "name": "twentytwentyfour/gallery-offset-images-grid-3-col"
+                }
+            },
+            {
+                "file": "gallery-offset-images-grid-4-col.php",
+                "pattern": {
+                    "title": "Offset gallery, 4 columns",
+                    "slug": "twentytwentyfour/gallery-offset-images-grid-4-col",
+                    "description": "A gallery section with 4 columns and offset images.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "gallery",
+                        "featured",
+                        "portfolio"
+                    ],
+                    "keywords": [
+                        "project",
+                        "images",
+                        "media",
+                        "masonry",
+                        "columns"
+                    ],
+                    "name": "twentytwentyfour/gallery-offset-images-grid-4-col"
+                }
+            },
+            {
+                "file": "gallery-project-layout.php",
+                "pattern": {
+                    "title": "Project layout",
+                    "slug": "twentytwentyfour/gallery-project-layout",
+                    "description": "A gallery section with a project layout with 2 images.",
+                    "viewportWidth": 1600,
+                    "categories": [
+                        "gallery",
+                        "featured",
+                        "portfolio"
+                    ],
+                    "name": "twentytwentyfour/gallery-project-layout"
+                }
+            },
+            {
+                "file": "hidden-404.php",
+                "pattern": {
+                    "title": "404",
+                    "slug": "twentytwentyfour/hidden-404",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentyfour/hidden-404"
+                }
+            },
+            {
+                "file": "hidden-comments.php",
+                "pattern": {
+                    "title": "Comments",
+                    "slug": "twentytwentyfour/hidden-comments",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentyfour/hidden-comments"
+                }
+            },
+            {
+                "file": "hidden-no-results.php",
+                "pattern": {
+                    "title": "No results",
+                    "slug": "twentytwentyfour/hidden-no-results",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentyfour/hidden-no-results"
+                }
+            },
+            {
+                "file": "hidden-portfolio-hero.php",
+                "pattern": {
+                    "title": "Portfolio hero",
+                    "slug": "twentytwentyfour/hidden-portfolio-hero",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentyfour/hidden-portfolio-hero"
+                }
+            },
+            {
+                "file": "hidden-post-meta.php",
+                "pattern": {
+                    "title": "Post meta",
+                    "slug": "twentytwentyfour/hidden-post-meta",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentyfour/hidden-post-meta"
+                }
+            },
+            {
+                "file": "hidden-post-navigation.php",
+                "pattern": {
+                    "title": "Post navigation",
+                    "slug": "twentytwentyfour/hidden-post-navigation",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentyfour/hidden-post-navigation"
+                }
+            },
+            {
+                "file": "hidden-posts-heading.php",
+                "pattern": {
+                    "title": "Posts heading",
+                    "slug": "twentytwentyfour/hidden-posts-heading",
+                    "description": "",
+                    "inserter": false,
+                    "categories": [
+                        "hidden"
+                    ],
+                    "name": "twentytwentyfour/hidden-posts-heading"
+                }
+            },
+            {
+                "file": "hidden-search.php",
+                "pattern": {
+                    "title": "Search",
+                    "slug": "twentytwentyfour/hidden-search",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentyfour/hidden-search"
+                }
+            },
+            {
+                "file": "hidden-sidebar.php",
+                "pattern": {
+                    "title": "Sidebar",
+                    "slug": "twentytwentyfour/hidden-sidebar",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentyfour/hidden-sidebar"
+                }
+            },
+            {
+                "file": "page-about-business.php",
+                "pattern": {
+                    "title": "About",
+                    "slug": "twentytwentyfour/page-about-business",
+                    "description": "A business about page with a hero section, a text section, a services section, a team section, a clients section, a FAQ section, and a CTA section.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfour_page"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "postTypes": [
+                        "page",
+                        "wp_template"
+                    ],
+                    "name": "twentytwentyfour/page-about-business"
+                }
+            },
+            {
+                "file": "page-home-blogging.php",
+                "pattern": {
+                    "title": "Blogging home",
+                    "slug": "twentytwentyfour/page-home-blogging",
+                    "description": "A blogging home page with a hero section, a text section, a blog section, and a CTA section.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfour_page"
+                    ],
+                    "keywords": [
+                        "page",
+                        "starter"
+                    ],
+                    "postTypes": [
+                        "page",
+                        "wp_template"
+                    ],
+                    "name": "twentytwentyfour/page-home-blogging"
+                }
+            },
+            {
+                "file": "page-home-business.php",
+                "pattern": {
+                    "title": "Business home",
+                    "slug": "twentytwentyfour/page-home-business",
+                    "description": "A business home page with a hero section, a text section, a services section, a team section, a clients section, a FAQ section, and a CTA section.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfour_page"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "postTypes": [
+                        "page",
+                        "wp_template"
+                    ],
+                    "name": "twentytwentyfour/page-home-business"
+                }
+            },
+            {
+                "file": "page-home-portfolio-gallery.php",
+                "pattern": {
+                    "title": "Portfolio home image gallery",
+                    "slug": "twentytwentyfour/page-home-gallery",
+                    "description": "A portfolio home page that features a gallery.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfour_page"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "postTypes": [
+                        "page",
+                        "wp_template"
+                    ],
+                    "name": "twentytwentyfour/page-home-gallery"
+                }
+            },
+            {
+                "file": "page-home-portfolio.php",
+                "pattern": {
+                    "title": "Portfolio home with post featured images",
+                    "slug": "twentytwentyfour/page-home-portfolio",
+                    "description": "A portfolio home page with a description and a 4-column post section with only feature images.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfour_page"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "postTypes": [
+                        "page",
+                        "wp_template"
+                    ],
+                    "name": "twentytwentyfour/page-home-portfolio"
+                }
+            },
+            {
+                "file": "page-newsletter-landing.php",
+                "pattern": {
+                    "title": "Newsletter landing",
+                    "slug": "twentytwentyfour/page-newsletter-landing",
+                    "description": "A block with a newsletter subscription CTA for a landing page.",
+                    "viewportWidth": 1100,
+                    "categories": [
+                        "call-to-action",
+                        "twentytwentyfour_page",
+                        "featured"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "postTypes": [
+                        "page",
+                        "wp_template"
+                    ],
+                    "name": "twentytwentyfour/page-newsletter-landing"
+                }
+            },
+            {
+                "file": "page-portfolio-overview.php",
+                "pattern": {
+                    "title": "Portfolio project overview",
+                    "slug": "twentytwentyfour/page-portfolio-overview",
+                    "description": "A full portfolio page with a section for project description, project details, a full screen image, and a gallery section with two images.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "twentytwentyfour_page",
+                        "featured"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "postTypes": [
+                        "page",
+                        "wp_template"
+                    ],
+                    "name": "twentytwentyfour/page-portfolio-overview"
+                }
+            },
+            {
+                "file": "page-rsvp-landing.php",
+                "pattern": {
+                    "title": "RSVP landing",
+                    "slug": "twentytwentyfour/page-rsvp-landing",
+                    "description": "A large RSVP heading sideways, a description, and a CTA button.",
+                    "viewportWidth": 1100,
+                    "categories": [
+                        "twentytwentyfour_page"
+                    ],
+                    "keywords": [
+                        "starter"
+                    ],
+                    "blockTypes": [
+                        "core/post-content"
+                    ],
+                    "postTypes": [
+                        "page",
+                        "wp_template"
+                    ],
+                    "name": "twentytwentyfour/page-rsvp-landing"
+                }
+            },
+            {
+                "file": "posts-1-col.php",
+                "pattern": {
+                    "title": "List of posts, 1 column",
+                    "slug": "twentytwentyfour/posts-1-col",
+                    "description": "A list of posts, 1 column.",
+                    "categories": [
+                        "query"
+                    ],
+                    "blockTypes": [
+                        "core/query"
+                    ],
+                    "name": "twentytwentyfour/posts-1-col"
+                }
+            },
+            {
+                "file": "posts-3-col.php",
+                "pattern": {
+                    "title": "List of posts, 3 columns",
+                    "slug": "twentytwentyfour/posts-3-col",
+                    "description": "A list of posts, 3 columns.",
+                    "categories": [
+                        "query"
+                    ],
+                    "blockTypes": [
+                        "core/query"
+                    ],
+                    "name": "twentytwentyfour/posts-3-col"
+                }
+            },
+            {
+                "file": "posts-grid-2-col.php",
+                "pattern": {
+                    "title": "Grid of posts featuring the first post, 2 columns",
+                    "slug": "twentytwentyfour/posts-grid-2-col",
+                    "description": "A grid of posts featuring the first post, 2 columns.",
+                    "categories": [
+                        "query"
+                    ],
+                    "blockTypes": [
+                        "core/query"
+                    ],
+                    "name": "twentytwentyfour/posts-grid-2-col"
+                }
+            },
+            {
+                "file": "posts-images-only-3-col.php",
+                "pattern": {
+                    "title": "Posts with featured images only, 3 columns",
+                    "slug": "twentytwentyfour/posts-images-only-3-col",
+                    "description": "A list of posts with featured images only, 3 columns.",
+                    "categories": [
+                        "query"
+                    ],
+                    "blockTypes": [
+                        "core/query"
+                    ],
+                    "name": "twentytwentyfour/posts-images-only-3-col"
+                }
+            },
+            {
+                "file": "posts-images-only-offset-4-col.php",
+                "pattern": {
+                    "title": "Offset posts with featured images only, 4 columns",
+                    "slug": "twentytwentyfour/posts-images-only-offset-4-col",
+                    "description": "A list of posts with featured images only, 4 columns.",
+                    "categories": [
+                        "posts"
+                    ],
+                    "name": "twentytwentyfour/posts-images-only-offset-4-col"
+                }
+            },
+            {
+                "file": "posts-list.php",
+                "pattern": {
+                    "title": "List of posts without images, 1 column",
+                    "slug": "twentytwentyfour/posts-list",
+                    "description": "A list of posts without images, 1 column.",
+                    "categories": [
+                        "query",
+                        "posts"
+                    ],
+                    "blockTypes": [
+                        "core/query"
+                    ],
+                    "name": "twentytwentyfour/posts-list"
+                }
+            },
+            {
+                "file": "team-4-col.php",
+                "pattern": {
+                    "title": "Team members, 4 columns",
+                    "slug": "twentytwentyfour/team-4-col",
+                    "description": "A team section, with a heading, a paragraph, and 4 columns for team members.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "team",
+                        "about"
+                    ],
+                    "name": "twentytwentyfour/team-4-col"
+                }
+            },
+            {
+                "file": "template-archive-blogging.php",
+                "pattern": {
+                    "title": "Blogging archive template",
+                    "slug": "twentytwentyfour/template-archive-blogging",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "archive",
+                        "category",
+                        "tag",
+                        "author",
+                        "date"
+                    ],
+                    "name": "twentytwentyfour/template-archive-blogging"
+                }
+            },
+            {
+                "file": "template-archive-portfolio.php",
+                "pattern": {
+                    "title": "Portfolio archive template",
+                    "slug": "twentytwentyfour/template-archive-portfolio",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "archive"
+                    ],
+                    "name": "twentytwentyfour/template-archive-portfolio"
+                }
+            },
+            {
+                "file": "template-home-blogging.php",
+                "pattern": {
+                    "title": "Blogging home template",
+                    "slug": "twentytwentyfour/template-home-blogging",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "front-page",
+                        "index",
+                        "home"
+                    ],
+                    "name": "twentytwentyfour/template-home-blogging"
+                }
+            },
+            {
+                "file": "template-home-business.php",
+                "pattern": {
+                    "title": "Business home template",
+                    "slug": "twentytwentyfour/template-home-business",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "front-page",
+                        "home"
+                    ],
+                    "name": "twentytwentyfour/template-home-business"
+                }
+            },
+            {
+                "file": "template-home-portfolio.php",
+                "pattern": {
+                    "title": "Portfolio home template with post featured images",
+                    "slug": "twentytwentyfour/template-home-portfolio",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "front-page",
+                        "home"
+                    ],
+                    "name": "twentytwentyfour/template-home-portfolio"
+                }
+            },
+            {
+                "file": "template-index-blogging.php",
+                "pattern": {
+                    "title": "Blogging index template",
+                    "slug": "twentytwentyfour/template-index-blogging",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "index",
+                        "home"
+                    ],
+                    "name": "twentytwentyfour/template-index-blogging"
+                }
+            },
+            {
+                "file": "template-index-portfolio.php",
+                "pattern": {
+                    "title": "Portfolio index template",
+                    "slug": "twentytwentyfour/template-index-portfolio",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "index"
+                    ],
+                    "name": "twentytwentyfour/template-index-portfolio"
+                }
+            },
+            {
+                "file": "template-search-blogging.php",
+                "pattern": {
+                    "title": "Blogging search template",
+                    "slug": "twentytwentyfour/template-search-blogging",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "search"
+                    ],
+                    "name": "twentytwentyfour/template-search-blogging"
+                }
+            },
+            {
+                "file": "template-search-portfolio.php",
+                "pattern": {
+                    "title": "Portfolio search template",
+                    "slug": "twentytwentyfour/template-search-portfolio",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "search"
+                    ],
+                    "name": "twentytwentyfour/template-search-portfolio"
+                }
+            },
+            {
+                "file": "template-single-portfolio.php",
+                "pattern": {
+                    "title": "Portfolio single post template",
+                    "slug": "twentytwentyfour/template-single-portfolio",
+                    "description": "",
+                    "viewportWidth": 1400,
+                    "inserter": false,
+                    "templateTypes": [
+                        "posts",
+                        "single"
+                    ],
+                    "name": "twentytwentyfour/template-single-portfolio"
+                }
+            },
+            {
+                "file": "testimonial-centered.php",
+                "pattern": {
+                    "title": "Centered testimonial",
+                    "slug": "twentytwentyfour/testimonial-centered",
+                    "description": "A centered testimonial section with an avatar, name, and job title.",
+                    "viewportWidth": 1300,
+                    "categories": [
+                        "testimonials",
+                        "text"
+                    ],
+                    "keywords": [
+                        "quote",
+                        "review",
+                        "about"
+                    ],
+                    "name": "twentytwentyfour/testimonial-centered"
+                }
+            },
+            {
+                "file": "text-alternating-images.php",
+                "pattern": {
+                    "title": "Text with alternating images",
+                    "slug": "twentytwentyfour/text-alternating-images",
+                    "description": "A text section, then a two-column section with text in one column and an image in the other.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "text",
+                        "about"
+                    ],
+                    "name": "twentytwentyfour/text-alternating-images"
+                }
+            },
+            {
+                "file": "text-centered-statement-small.php",
+                "pattern": {
+                    "title": "Centered statement, small",
+                    "slug": "twentytwentyfour/text-centered-statement-small",
+                    "description": "A centered italic text statement with compact padding.",
+                    "viewportWidth": 1200,
+                    "categories": [
+                        "text",
+                        "about"
+                    ],
+                    "keywords": [
+                        "mission",
+                        "introduction"
+                    ],
+                    "name": "twentytwentyfour/text-centered-statement-small"
+                }
+            },
+            {
+                "file": "text-centered-statement.php",
+                "pattern": {
+                    "title": "Centered statement",
+                    "slug": "twentytwentyfour/text-centered-statement",
+                    "description": "A centered text statement with a large amount of padding on all sides.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "text",
+                        "about",
+                        "featured"
+                    ],
+                    "keywords": [
+                        "mission",
+                        "introduction"
+                    ],
+                    "name": "twentytwentyfour/text-centered-statement"
+                }
+            },
+            {
+                "file": "text-faq.php",
+                "pattern": {
+                    "title": "FAQ",
+                    "slug": "twentytwentyfour/text-faq",
+                    "description": "A FAQ section with a large FAQ heading and a group of questions and answers.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "text",
+                        "about",
+                        "featured"
+                    ],
+                    "keywords": [
+                        "faq",
+                        "about",
+                        "frequently",
+                        "asked"
+                    ],
+                    "name": "twentytwentyfour/text-faq"
+                }
+            },
+            {
+                "file": "text-feature-grid-3-col.php",
+                "pattern": {
+                    "title": "Feature grid, 3 columns",
+                    "slug": "twentytwentyfour/text-feature-grid-3-col",
+                    "description": "A feature grid of 2 rows and 3 columns with headings and text.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "text",
+                        "about"
+                    ],
+                    "name": "twentytwentyfour/text-feature-grid-3-col"
+                }
+            },
+            {
+                "file": "text-project-details.php",
+                "pattern": {
+                    "title": "Project details",
+                    "slug": "twentytwentyfour/text-project-details",
+                    "description": "A text-only section for project details.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "text",
+                        "portfolio"
+                    ],
+                    "name": "twentytwentyfour/text-project-details"
+                }
+            },
+            {
+                "file": "text-title-left-image-right.php",
+                "pattern": {
+                    "title": "Title text and button on left with image on right",
+                    "slug": "twentytwentyfour/text-title-left-image-right",
+                    "description": "A title, a paragraph and a CTA button on the left with an image on the right.",
+                    "viewportWidth": 1400,
+                    "categories": [
+                        "banner",
+                        "about",
+                        "featured"
+                    ],
+                    "name": "twentytwentyfour/text-title-left-image-right"
+                }
+            }
+        ],
+        "twentytwentythree": [
+            {
+                "file": "call-to-action.php",
+                "pattern": {
+                    "title": "Call to action",
+                    "slug": "twentytwentythree/cta",
+                    "description": "Left-aligned text with a CTA button and a separator.",
+                    "categories": [
+                        "featured"
+                    ],
+                    "keywords": [
+                        "Call",
+                        "to",
+                        "action"
+                    ],
+                    "blockTypes": [
+                        "core/buttons"
+                    ],
+                    "name": "twentytwentythree/cta"
+                }
+            },
+            {
+                "file": "footer-default.php",
+                "pattern": {
+                    "title": "Default Footer",
+                    "slug": "twentytwentythree/footer-default",
+                    "description": "Footer with site title and powered by WordPress.",
+                    "categories": [
+                        "footer"
+                    ],
+                    "blockTypes": [
+                        "core/template-part/footer"
+                    ],
+                    "name": "twentytwentythree/footer-default"
+                }
+            },
+            {
+                "file": "hidden-404.php",
+                "pattern": {
+                    "title": "Hidden 404",
+                    "slug": "twentytwentythree/hidden-404",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentythree/hidden-404"
+                }
+            },
+            {
+                "file": "hidden-comments.php",
+                "pattern": {
+                    "title": "Hidden Comments",
+                    "slug": "twentytwentythree/hidden-comments",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentythree/hidden-comments"
+                }
+            },
+            {
+                "file": "hidden-heading.php",
+                "pattern": {
+                    "title": "Hidden Heading for Homepage",
+                    "slug": "twentytwentythree/hidden-heading",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentythree/hidden-heading"
+                }
+            },
+            {
+                "file": "hidden-no-results.php",
+                "pattern": {
+                    "title": "Hidden No Results Content",
+                    "slug": "twentytwentythree/hidden-no-results-content",
+                    "description": "",
+                    "inserter": false,
+                    "name": "twentytwentythree/hidden-no-results-content"
+                }
+            },
+            {
+                "file": "post-meta.php",
+                "pattern": {
+                    "title": "Post Meta",
+                    "slug": "twentytwentythree/post-meta",
+                    "description": "Post meta information with separator on the top.",
+                    "categories": [
+                        "query"
+                    ],
+                    "keywords": [
+                        "post",
+                        "meta"
+                    ],
+                    "blockTypes": [
+                        "core/template-part/post-meta"
+                    ],
+                    "name": "twentytwentythree/post-meta"
+                }
+            }
+        ]
+    }
+}

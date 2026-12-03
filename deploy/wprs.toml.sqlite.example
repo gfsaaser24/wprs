@@ -1,0 +1,43 @@
+# WPRS single-file SQLite configuration.
+# No MySQL or PostgreSQL server required.
+#
+# Quick start:
+#   wprs install --config wprs.toml --url http://127.0.0.1:8080 \
+#     --title "My Site" --admin-user admin --admin-email you@example.com
+#   wprs serve --config wprs.toml --listen 127.0.0.1:8080
+
+[database]
+driver = "sqlite"
+# Relative paths resolve against the directory containing this wprs.toml file.
+path = "wp-content/database/site.sqlite"
+prefix = "wp_"
+pool_max = 16
+timeout_seconds = 10
+
+[cache]
+shared = true
+max_entries = 25000
+ttl_secs = 300
+page_cache = true
+page_cache_max_entries = 2048
+page_cache_ttl_secs = 300
+
+[server]
+compression = true
+bundle_admin_scripts = true
+
+[mail]
+transport = "log"
+log_path = "mail.jsonl"
+
+[wordpress]
+# Replace these with 64-character random strings before going to production
+# (for example: `openssl rand -hex 32`).
+AUTH_KEY = "replace-with-64-char-random-secret-key-0000000000000000000000001"
+SECURE_AUTH_KEY = "replace-with-64-char-random-secret-key-0000000000000000000000002"
+LOGGED_IN_KEY = "replace-with-64-char-random-secret-key-0000000000000000000000003"
+NONCE_KEY = "replace-with-64-char-random-secret-key-0000000000000000000000004"
+AUTH_SALT = "replace-with-64-char-random-secret-key-0000000000000000000000005"
+SECURE_AUTH_SALT = "replace-with-64-char-random-secret-key-0000000000000000000000006"
+LOGGED_IN_SALT = "replace-with-64-char-random-secret-key-0000000000000000000000007"
+NONCE_SALT = "replace-with-64-char-random-secret-key-0000000000000000000000008"

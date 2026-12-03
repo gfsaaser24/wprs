@@ -1,0 +1,29 @@
+[package]
+name = "wprs-theme"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+wprs-php = { path = "../wprs-php" }
+wprs-hooks = { path = "../wprs-hooks" }
+wprs-options = { path = "../wprs-options" }
+wprs-query = { path = "../wprs-query" }
+wprs-model = { path = "../wprs-model" }
+wprs-feeds = { path = "../wprs-feeds" }
+wprs-media = { path = "../wprs-media" }
+wprs-i18n = { path = "../wprs-i18n" }
+wprs-blocks = { path = "../wprs-blocks" }
+wprs-formatting = { path = "../wprs-formatting" }
+wprs-html = { path = "../wprs-html" }
+wprs-db = { path = "../wprs-db" }
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+chrono-tz = "0.10"
+md-5 = "0.10"
+sha2 = "0.10"
+wprs-scripts = { path = "../wprs-scripts" }
+regex = "1"
+getrandom = "0.3"
+wprs-theme-macros = { path = "../wprs-theme-macros" }

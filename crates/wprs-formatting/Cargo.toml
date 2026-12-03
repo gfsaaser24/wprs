@@ -1,0 +1,17 @@
+[package]
+name = "wprs-formatting"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+chrono-tz = "0.10"
+wprs-php = { path = "../wprs-php" }
+wprs-hooks = { path = "../wprs-hooks" }
+
+wprs-html = { path = "../wprs-html" }
+wprs-blocks = { path = "../wprs-blocks" }
+serde_json.workspace = true
+stacker = "0.1"
+unicode-normalization = "0.1"

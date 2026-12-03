@@ -1,0 +1,168 @@
+		<form method="get">
+		<table style="display: none"><tbody id="inlineedit">
+					<tr id="inline-edit" class="inline-edit-row inline-edit-row-page quick-edit-row quick-edit-row-page inline-edit-wp_block" style="display: none">
+			<td colspan="{colspan}" class="colspanchange">
+			<div class="inline-edit-wrapper" role="region" aria-labelledby="quick-edit-legend">
+			<fieldset class="inline-edit-col-left">
+				<legend class="inline-edit-legend" id="quick-edit-legend">Quick Edit</legend>
+				<div class="inline-edit-col">
+
+				
+					
+						<label>
+							<span class="title">Title</span>
+							<span class="input-text-wrap"><input type="text" name="post_title" class="ptitle" value="" /></span>
+						</label>
+
+						
+					
+				
+									<fieldset class="inline-edit-date">
+						<legend><span class="title">Date</span></legend>
+						{touch_time}					</fieldset>
+					<br class="clear" />
+				
+				
+				
+{if PUBLISH}					<div class="inline-edit-group wp-clearfix">
+						<label class="alignleft">
+							<span class="title">Password</span>
+							<span class="input-text-wrap"><input type="text" name="post_password" class="inline-edit-password-input ltr" value="" /></span>
+						</label>
+
+						<span class="alignleft inline-edit-or">
+							&ndash;OR&ndash;						</span>
+						<label class="alignleft inline-edit-private">
+							<input type="checkbox" name="keep_private" value="private" />
+							<span class="checkbox-title">Private</span>
+						</label>
+					</div>
+{/if PUBLISH}
+				
+				</div>
+			</fieldset>
+
+			
+			<fieldset class="inline-edit-col-right">
+				<div class="inline-edit-col">
+
+				
+				
+				
+				
+					
+																				<div class="inline-edit-tags-wrap">
+							<label class="inline-edit-tags">
+								<span class="title">Pattern Categories</span>
+								<textarea data-wp-taxonomy="wp_pattern_category" cols="22" rows="1" name="tax_input[wp_pattern_category]" class="tax_input_wp_pattern_category" aria-describedby="inline-edit-wp_pattern_category-desc"></textarea>
+							</label>
+							<p class="howto" id="inline-edit-wp_pattern_category-desc">Separate pattern categories with commas</p>
+							</div>
+						
+					
+				
+				
+					<div class="inline-edit-group wp-clearfix">
+
+						<label class="inline-edit-status alignleft">
+							<span class="title">Status</span>
+							<select name="_status">
+																	{if PUBLISH}<option value="publish">Published</option>
+																		<option value="future">Scheduled</option>
+																		{/if PUBLISH}<option value="pending">Pending Review</option>
+																		<option value="draft">Draft</option>
+																</select>
+						</label>
+
+						
+					</div>
+
+				
+				</div>
+			</fieldset>
+
+			
+			<div class="submit inline-edit-save">
+									<input type="hidden" id="_inline_edit" name="_inline_edit" value="{nonce}" />					<button type="button" class="button button-primary save">Update</button>
+				
+				<button type="button" class="button cancel">Cancel</button>
+
+									<span class="spinner"></span>
+				
+				<input type="hidden" name="post_view" value="list" />
+				<input type="hidden" name="screen" value="edit-wp_block" />
+									<input type="hidden" name="post_author" value="" />
+				
+				<div class="notice notice-error notice-alt inline hidden"><p class="error"></p></div>			</div>
+		</div> <!-- end of .inline-edit-wrapper -->
+
+			</td></tr>
+
+						<tr id="bulk-edit" class="inline-edit-row inline-edit-row-page bulk-edit-row bulk-edit-row-page bulk-edit-wp_block" style="display: none">
+			<td colspan="{colspan}" class="colspanchange">
+			<div class="inline-edit-wrapper" role="region" aria-labelledby="bulk-edit-legend">
+			<fieldset class="inline-edit-col-left">
+				<legend class="inline-edit-legend" id="bulk-edit-legend">Bulk Edit</legend>
+				<div class="inline-edit-col">
+
+				
+					
+						<div id="bulk-title-div">
+							<div id="bulk-titles"></div>
+						</div>
+
+					
+				
+				
+				
+				
+				</div>
+			</fieldset>
+
+			
+			<fieldset class="inline-edit-col-right">
+				<div class="inline-edit-col">
+
+				
+				
+				
+				
+				
+					<div class="inline-edit-group wp-clearfix">
+
+						<label class="inline-edit-status alignleft">
+							<span class="title">Status</span>
+							<select name="_status">
+																	<option value="-1">&mdash; No Change &mdash;</option>
+																		{if PUBLISH}<option value="publish">Published</option>
+																		<option value="future">Scheduled</option>
+																		<option value="private">Private</option>
+																		{/if PUBLISH}<option value="pending">Pending Review</option>
+																		<option value="draft">Draft</option>
+																</select>
+						</label>
+
+						
+					</div>
+
+				
+				</div>
+			</fieldset>
+
+			
+			<div class="submit inline-edit-save">
+									<input type="submit" name="bulk_edit" id="bulk_edit" class="button button-primary" value="Update"  />				
+				<button type="button" class="button cancel">Cancel</button>
+
+				
+				<input type="hidden" name="post_view" value="list" />
+				<input type="hidden" name="screen" value="edit-wp_block" />
+				
+				<div class="notice notice-error notice-alt inline hidden"><p class="error"></p></div>			</div>
+		</div> <!-- end of .inline-edit-wrapper -->
+
+			</td></tr>
+
+					</tbody></table>
+		</form>
+		

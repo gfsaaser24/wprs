@@ -1,0 +1,420 @@
+[
+    [
+        "align-wide",
+        {
+            "description": "Whether theme opts in to wide alignment CSS class.",
+            "show_in_rest": true
+        }
+    ],
+    [
+        "automatic-feed-links",
+        {
+            "description": "Whether posts and comments RSS feed links are added to head.",
+            "show_in_rest": true
+        }
+    ],
+    [
+        "block-templates",
+        {
+            "description": "Whether a theme uses block-based templates.",
+            "show_in_rest": true
+        }
+    ],
+    [
+        "block-template-parts",
+        {
+            "description": "Whether a theme uses block-based template parts.",
+            "show_in_rest": true
+        }
+    ],
+    [
+        "custom-background",
+        {
+            "description": "Custom background if defined by the theme.",
+            "type": "object",
+            "show_in_rest": {
+                "schema": {
+                    "properties": {
+                        "default-image": {
+                            "type": "string",
+                            "format": "uri"
+                        },
+                        "default-preset": {
+                            "type": "string",
+                            "enum": [
+                                "default",
+                                "fill",
+                                "fit",
+                                "repeat",
+                                "custom"
+                            ]
+                        },
+                        "default-position-x": {
+                            "type": "string",
+                            "enum": [
+                                "left",
+                                "center",
+                                "right"
+                            ]
+                        },
+                        "default-position-y": {
+                            "type": "string",
+                            "enum": [
+                                "left",
+                                "center",
+                                "right"
+                            ]
+                        },
+                        "default-size": {
+                            "type": "string",
+                            "enum": [
+                                "auto",
+                                "contain",
+                                "cover"
+                            ]
+                        },
+                        "default-repeat": {
+                            "type": "string",
+                            "enum": [
+                                "repeat-x",
+                                "repeat-y",
+                                "repeat",
+                                "no-repeat"
+                            ]
+                        },
+                        "default-attachment": {
+                            "type": "string",
+                            "enum": [
+                                "scroll",
+                                "fixed"
+                            ]
+                        },
+                        "default-color": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    [
+        "custom-header",
+        {
+            "description": "Custom header if defined by the theme.",
+            "type": "object",
+            "show_in_rest": {
+                "schema": {
+                    "properties": {
+                        "default-image": {
+                            "type": "string",
+                            "format": "uri"
+                        },
+                        "random-default": {
+                            "type": "boolean"
+                        },
+                        "width": {
+                            "type": "integer"
+                        },
+                        "height": {
+                            "type": "integer"
+                        },
+                        "flex-height": {
+                            "type": "boolean"
+                        },
+                        "flex-width": {
+                            "type": "boolean"
+                        },
+                        "default-text-color": {
+                            "type": "string"
+                        },
+                        "header-text": {
+                            "type": "boolean"
+                        },
+                        "uploads": {
+                            "type": "boolean"
+                        },
+                        "video": {
+                            "type": "boolean"
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    [
+        "custom-logo",
+        {
+            "type": "object",
+            "description": "Custom logo if defined by the theme.",
+            "show_in_rest": {
+                "schema": {
+                    "properties": {
+                        "width": {
+                            "type": "integer"
+                        },
+                        "height": {
+                            "type": "integer"
+                        },
+                        "flex-width": {
+                            "type": "boolean"
+                        },
+                        "flex-height": {
+                            "type": "boolean"
+                        },
+                        "header-text": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "unlink-homepage-logo": {
+                            "type": "boolean"
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    [
+        "customize-selective-refresh-widgets",
+        {
+            "description": "Whether the theme enables Selective Refresh for Widgets being managed with the Customizer.",
+            "show_in_rest": true
+        }
+    ],
+    [
+        "dark-editor-style",
+        {
+            "description": "Whether theme opts in to the dark editor style UI.",
+            "show_in_rest": true
+        }
+    ],
+    [
+        "disable-custom-colors",
+        {
+            "description": "Whether the theme disables custom colors.",
+            "show_in_rest": true
+        }
+    ],
+    [
+        "disable-custom-font-sizes",
+        {
+            "description": "Whether the theme disables custom font sizes.",
+            "show_in_rest": true
+        }
+    ],
+    [
+        "disable-custom-gradients",
+        {
+            "description": "Whether the theme disables custom gradients.",
+            "show_in_rest": true
+        }
+    ],
+    [
+        "disable-layout-styles",
+        {
+            "description": "Whether the theme disables generated layout styles.",
+            "show_in_rest": true
+        }
+    ],
+    [
+        "editor-color-palette",
+        {
+            "type": "array",
+            "description": "Custom color palette if defined by the theme.",
+            "show_in_rest": {
+                "schema": {
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string"
+                            },
+                            "slug": {
+                                "type": "string"
+                            },
+                            "color": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    [
+        "editor-font-sizes",
+        {
+            "type": "array",
+            "description": "Custom font sizes if defined by the theme.",
+            "show_in_rest": {
+                "schema": {
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string"
+                            },
+                            "size": {
+                                "type": "number"
+                            },
+                            "slug": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    [
+        "editor-gradient-presets",
+        {
+            "type": "array",
+            "description": "Custom gradient presets if defined by the theme.",
+            "show_in_rest": {
+                "schema": {
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string"
+                            },
+                            "gradient": {
+                                "type": "string"
+                            },
+                            "slug": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    [
+        "editor-spacing-sizes",
+        {
+            "type": "array",
+            "description": "Custom spacing sizes if defined by the theme.",
+            "show_in_rest": {
+                "schema": {
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string"
+                            },
+                            "size": {
+                                "type": "string"
+                            },
+                            "slug": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    [
+        "editor-styles",
+        {
+            "description": "Whether theme opts in to the editor styles CSS wrapper.",
+            "show_in_rest": true
+        }
+    ],
+    [
+        "html5",
+        {
+            "type": "array",
+            "description": "Allows use of HTML5 markup for search forms, comment forms, comment lists, gallery, and caption.",
+            "show_in_rest": {
+                "schema": {
+                    "items": {
+                        "type": "string",
+                        "enum": [
+                            "search-form",
+                            "comment-form",
+                            "comment-list",
+                            "gallery",
+                            "caption",
+                            "script",
+                            "style"
+                        ]
+                    }
+                }
+            }
+        }
+    ],
+    [
+        "post-formats",
+        {
+            "type": "array",
+            "description": "Post formats supported.",
+            "show_in_rest": {
+                "name": "formats",
+                "schema": {
+                    "items": {
+                        "type": "string",
+                        "enum": {
+                            "standard": "standard",
+                            "aside": "aside",
+                            "chat": "chat",
+                            "gallery": "gallery",
+                            "link": "link",
+                            "image": "image",
+                            "quote": "quote",
+                            "status": "status",
+                            "video": "video",
+                            "audio": "audio"
+                        }
+                    },
+                    "default": [
+                        "standard"
+                    ]
+                },
+                "prepare_callback": "<callable>"
+            }
+        }
+    ],
+    [
+        "post-thumbnails",
+        {
+            "type": "array",
+            "description": "The post types that support thumbnails or true if all post types are supported.",
+            "show_in_rest": {
+                "type": [
+                    "boolean",
+                    "array"
+                ],
+                "schema": {
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    ],
+    [
+        "responsive-embeds",
+        {
+            "description": "Whether the theme supports responsive embedded content.",
+            "show_in_rest": true
+        }
+    ],
+    [
+        "title-tag",
+        {
+            "description": "Whether the theme can manage the document title tag.",
+            "show_in_rest": true
+        }
+    ],
+    [
+        "wp-block-styles",
+        {
+            "description": "Whether theme opts in to default WordPress block styles for viewing.",
+            "show_in_rest": true
+        }
+    ]
+]

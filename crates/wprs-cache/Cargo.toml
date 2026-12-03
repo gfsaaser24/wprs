@@ -1,0 +1,17 @@
+[package]
+name = "wprs-cache"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+brotli = { version = "8", default-features = false, features = ["std"] }
+bytes = "1"
+flate2 = "1"
+foldhash = "0.2"
+hashbrown = { version = "0.17", default-features = false, features = ["inline-more"] }
+tokio = { version = "1", features = ["sync"] }
+wprs-php = { path = "../wprs-php" }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }

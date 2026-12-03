@@ -1,0 +1,17 @@
+.git
+.github
+target
+dist
+harness
+reference
+docs
+node_modules
+**/node_modules
+**/.wrangler
+wprs.toml
+.env
+.env.*
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.DS_Store

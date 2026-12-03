@@ -1,0 +1,64 @@
+# Hardened systemd unit for WPRS (wprs) — SPEC §9.5 & §9.7.
+# Install to /etc/systemd/system/wprs.service, then:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now wprs
+
+[Unit]
+Description=WPRS (wprs) HTTP Server
+Documentation=https://github.com/cullenwebber/wprs
+After=network-online.target mysql.service mariadb.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wprs
+Group=wprs
+WorkingDirectory=/srv/wprs
+RuntimeDirectory=wprs
+RuntimeDirectoryMode=0750
+Environment=RUST_LOG=wprs=info
+
+ExecStart=/usr/local/bin/wprs serve \
+    --config /srv/wprs/wprs.toml \
+    --listen 127.0.0.1:8080 \
+    --root /srv/wprs \
+    --pid-file /run/wprs/wprs.pid
+
+ExecReload=/usr/local/bin/wprs restart \
+    --pid-file /run/wprs/wprs.pid \
+    --config /srv/wprs/wprs.toml \
+    --root /srv/wprs \
+    --listen 127.0.0.1:8080
+
+KillSignal=SIGTERM
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=3
+
+# Filesystem & privilege hardening (SPEC §9.7): write access is strictly
+# limited to uploads, languages, cache, logs and the runtime PID directory.
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0027
+
+ReadWritePaths=/srv/wprs/wp-content/uploads /srv/wprs/wp-content/languages /srv/wprs/wp-content/cache /var/log/wprs /run/wprs
+
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

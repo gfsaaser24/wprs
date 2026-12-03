@@ -1,0 +1,137 @@
+name: Deploy to Cloudflare Containers
+
+on:
+  workflow_dispatch:
+    inputs:
+      worker_name:
+        description: 'Optional Wrangler worker name override (defaults to wrangler.jsonc)'
+        required: false
+        default: ''
+      regions:
+        description: 'Optional comma-separated container regions (e.g. OC,APAC or WEUR,EEUR)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build & Deploy to Cloudflare Containers
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: cf-deploy-linux-x64
+
+      - name: Build wprs binary (fast cached release)
+        env:
+          CARGO_INCREMENTAL: '0'
+          CARGO_PROFILE_RELEASE_LTO: thin
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
+        run: |
+          cargo build --release --no-default-features --locked -p wprs --bin wprs
+          strip target/release/wprs
+
+      - name: Stage slim runtime image context
+        run: |
+          rm -rf .cf-stage
+          mkdir -p .cf-stage/srv
+          cp target/release/wprs .cf-stage/wprs
+          cp deploy/entrypoint.sh .cf-stage/entrypoint.sh
+          cp -R assets/. .cf-stage/srv/
+          mkdir -p .cf-stage/srv/wp-content
+          cp -R wp-content/. .cf-stage/srv/wp-content/
+          find .cf-stage/srv/wp-content \( -name 'Cargo.toml' -o -name 'Cargo.lock' -o -name '*.rs' \) -delete
+          find .cf-stage/srv/wp-content -type d \( -name 'src' -o -name 'target' -o -name 'tests' -o -name 'uploads' -o -name 'cache' -o -name 'languages' -o -name 'database' \) -prune -exec rm -rf {} +
+
+          cat > Dockerfile <<'EOF'
+          FROM ubuntu:24.04
+
+          ARG LITESTREAM_VERSION=0.5.19
+          ENV DEBIAN_FRONTEND=noninteractive
+
+          RUN apt-get update \
+              && apt-get install -y --no-install-recommends ca-certificates curl \
+              && rm -rf /var/lib/apt/lists/* \
+              && curl -fsSL "https://github.com/benbjohnson/litestream/releases/download/v${LITESTREAM_VERSION}/litestream-${LITESTREAM_VERSION}-linux-x86_64.tar.gz" \
+                 | tar -xz -C /usr/local/bin litestream \
+              && chmod 0755 /usr/local/bin/litestream \
+              && groupadd --system --gid 1001 wprs \
+              && useradd --system --uid 1001 --gid wprs --home-dir /srv/wprs --shell /usr/sbin/nologin wprs
+
+          WORKDIR /srv/wprs
+
+          COPY .cf-stage/wprs /usr/local/bin/wprs
+          COPY .cf-stage/entrypoint.sh /usr/local/bin/wprs-entrypoint.sh
+          COPY .cf-stage/srv/ /srv/wprs/
+
+          RUN chmod 0755 /usr/local/bin/wprs /usr/local/bin/wprs-entrypoint.sh \
+              && mkdir -p /srv/wprs/wp-content/uploads \
+                       /srv/wprs/wp-content/database \
+                       /srv/wprs/wp-content/languages \
+                       /srv/wprs/wp-content/cache \
+                       /var/log/wprs \
+              && chown -R wprs:wprs /srv/wprs/wp-content/uploads \
+                                    /srv/wprs/wp-content/database \
+                                    /srv/wprs/wp-content/languages \
+                                    /srv/wprs/wp-content/cache \
+                                    /var/log/wprs
+
+          USER wprs
+          EXPOSE 8080
+
+          HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=3 \
+              CMD curl -fsS http://127.0.0.1:${PORT:-8080}/__wprs/health >/dev/null || exit 1
+
+          ENTRYPOINT ["/usr/local/bin/wprs-entrypoint.sh"]
+          CMD []
+          EOF
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: deploy/cloudflare/package-lock.json
+
+      - name: Install Cloudflare worker dependencies
+        working-directory: deploy/cloudflare
+        run: npm install --no-audit --no-fund
+
+      - name: Type-check Cloudflare worker
+        working-directory: deploy/cloudflare
+        run: npx tsc --noEmit
+
+      - name: Deploy container + worker via Wrangler
+        working-directory: deploy/cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [[ -z "${CLOUDFLARE_API_TOKEN}" || -z "${CLOUDFLARE_ACCOUNT_ID}" ]]; then
+            echo "Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in repository Actions secrets first." >&2
+            exit 1
+          fi
+          if [[ -n "${{ inputs.regions }}" ]]; then
+            node -e '
+              const fs = require("fs");
+              const regions = process.argv[1].split(",").map((s) => s.trim()).filter(Boolean);
+              const raw = fs.readFileSync("wrangler.jsonc", "utf8").replace(/^\s*\/\/.*$/gm, "");
+              const cfg = JSON.parse(raw);
+              if (cfg.containers && cfg.containers[0] && regions.length > 0) {
+                cfg.containers[0].constraints = { ...(cfg.containers[0].constraints || {}), regions };
+              }
+              fs.writeFileSync("wrangler.jsonc", JSON.stringify(cfg, null, 2) + "\n");
+            ' "${{ inputs.regions }}"
+          fi
+          extra=()
+          if [[ -n "${{ inputs.worker_name }}" ]]; then
+            extra+=(--name "${{ inputs.worker_name }}")
+          fi
+          npx wrangler deploy "${extra[@]}"

@@ -1,0 +1,32 @@
+# Caddy TLS reverse-proxy template for WPRS — SPEC §9.7.
+# Replace example.com with your site domain.
+# For subdomain Multisite, add a wildcard site block (`*.example.com`) with a DNS challenge.
+
+example.com {
+	encode zstd gzip
+
+	# Keep internal health endpoint private to loopback/monitors.
+	@internal_health path /__wprs/health
+	respond @internal_health 404
+
+	# Cache immutable/versioned static assets aggressively.
+	@static path /wp-includes/* /wp-admin/css/* /wp-admin/js/* /wp-admin/images/* /wp-content/themes/* /wp-content/plugins/*
+	header @static Cache-Control "public, max-age=31536000, immutable"
+
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	reverse_proxy 127.0.0.1:8080 {
+		header_up Host {http.request.host}
+		header_up X-Real-IP {http.request.remote.host}
+		header_up X-Forwarded-For {http.request.remote.host}
+		header_up X-Forwarded-Proto {http.request.scheme}
+
+		health_uri /__wprs/health
+		health_interval 15s
+		health_timeout 3s
+	}
+}

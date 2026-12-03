@@ -1,0 +1,222 @@
+[
+    {
+        "class": "WP_Widget_Pages",
+        "id_base": "pages",
+        "name": "Pages",
+        "option_name": "widget_pages",
+        "widget_options": {
+            "classname": "widget_pages",
+            "customize_selective_refresh": true,
+            "description": "A list of your site&#8217;s Pages.",
+            "show_instance_in_rest": true
+        }
+    },
+    {
+        "class": "WP_Widget_Calendar",
+        "id_base": "calendar",
+        "name": "Calendar",
+        "option_name": "widget_calendar",
+        "widget_options": {
+            "classname": "widget_calendar",
+            "customize_selective_refresh": true,
+            "description": "A calendar of your site’s posts.",
+            "show_instance_in_rest": true
+        }
+    },
+    {
+        "class": "WP_Widget_Archives",
+        "id_base": "archives",
+        "name": "Archives",
+        "option_name": "widget_archives",
+        "widget_options": {
+            "classname": "widget_archive",
+            "customize_selective_refresh": true,
+            "description": "A monthly archive of your site&#8217;s Posts.",
+            "show_instance_in_rest": true
+        }
+    },
+    {
+        "class": "WP_Widget_Media_Audio",
+        "id_base": "media_audio",
+        "name": "Audio",
+        "option_name": "widget_media_audio",
+        "widget_options": {
+            "classname": "widget_media_audio",
+            "customize_selective_refresh": true,
+            "description": "Displays an audio player.",
+            "show_instance_in_rest": true,
+            "mime_type": "audio"
+        }
+    },
+    {
+        "class": "WP_Widget_Media_Image",
+        "id_base": "media_image",
+        "name": "Image",
+        "option_name": "widget_media_image",
+        "widget_options": {
+            "classname": "widget_media_image",
+            "customize_selective_refresh": true,
+            "description": "Displays an image.",
+            "show_instance_in_rest": true,
+            "mime_type": "image"
+        }
+    },
+    {
+        "class": "WP_Widget_Media_Gallery",
+        "id_base": "media_gallery",
+        "name": "Gallery",
+        "option_name": "widget_media_gallery",
+        "widget_options": {
+            "classname": "widget_media_gallery",
+            "customize_selective_refresh": true,
+            "description": "Displays an image gallery.",
+            "show_instance_in_rest": true,
+            "mime_type": "image"
+        }
+    },
+    {
+        "class": "WP_Widget_Media_Video",
+        "id_base": "media_video",
+        "name": "Video",
+        "option_name": "widget_media_video",
+        "widget_options": {
+            "classname": "widget_media_video",
+            "customize_selective_refresh": true,
+            "description": "Displays a video from the media library or from YouTube, Vimeo, or another provider.",
+            "show_instance_in_rest": true,
+            "mime_type": "video"
+        }
+    },
+    {
+        "class": "WP_Widget_Meta",
+        "id_base": "meta",
+        "name": "Meta",
+        "option_name": "widget_meta",
+        "widget_options": {
+            "classname": "widget_meta",
+            "customize_selective_refresh": true,
+            "description": "Login, RSS, &amp; WordPress.org links.",
+            "show_instance_in_rest": true
+        }
+    },
+    {
+        "class": "WP_Widget_Search",
+        "id_base": "search",
+        "name": "Search",
+        "option_name": "widget_search",
+        "widget_options": {
+            "classname": "widget_search",
+            "customize_selective_refresh": true,
+            "description": "A search form for your site.",
+            "show_instance_in_rest": true
+        }
+    },
+    {
+        "class": "WP_Widget_Text",
+        "id_base": "text",
+        "name": "Text",
+        "option_name": "widget_text",
+        "widget_options": {
+            "classname": "widget_text",
+            "customize_selective_refresh": true,
+            "description": "Arbitrary text.",
+            "show_instance_in_rest": true
+        }
+    },
+    {
+        "class": "WP_Widget_Categories",
+        "id_base": "categories",
+        "name": "Categories",
+        "option_name": "widget_categories",
+        "widget_options": {
+            "classname": "widget_categories",
+            "customize_selective_refresh": true,
+            "description": "A list or dropdown of categories.",
+            "show_instance_in_rest": true
+        }
+    },
+    {
+        "class": "WP_Widget_Recent_Posts",
+        "id_base": "recent-posts",
+        "name": "Recent Posts",
+        "option_name": "widget_recent-posts",
+        "widget_options": {
+            "classname": "widget_recent_entries",
+            "customize_selective_refresh": true,
+            "description": "Your site&#8217;s most recent Posts.",
+            "show_instance_in_rest": true
+        }
+    },
+    {
+        "class": "WP_Widget_Recent_Comments",
+        "id_base": "recent-comments",
+        "name": "Recent Comments",
+        "option_name": "widget_recent-comments",
+        "widget_options": {
+            "classname": "widget_recent_comments",
+            "customize_selective_refresh": true,
+            "description": "Your site&#8217;s most recent comments.",
+            "show_instance_in_rest": true
+        }
+    },
+    {
+        "class": "WP_Widget_RSS",
+        "id_base": "rss",
+        "name": "RSS",
+        "option_name": "widget_rss",
+        "widget_options": {
+            "classname": "widget_rss",
+            "customize_selective_refresh": true,
+            "description": "Entries from any RSS or Atom feed.",
+            "show_instance_in_rest": true
+        }
+    },
+    {
+        "class": "WP_Widget_Tag_Cloud",
+        "id_base": "tag_cloud",
+        "name": "Tag Cloud",
+        "option_name": "widget_tag_cloud",
+        "widget_options": {
+            "classname": "widget_tag_cloud",
+            "customize_selective_refresh": true,
+            "description": "A cloud of your most used tags.",
+            "show_instance_in_rest": true
+        }
+    },
+    {
+        "class": "WP_Nav_Menu_Widget",
+        "id_base": "nav_menu",
+        "name": "Navigation Menu",
+        "option_name": "widget_nav_menu",
+        "widget_options": {
+            "classname": "widget_nav_menu",
+            "customize_selective_refresh": true,
+            "description": "Add a navigation menu to your sidebar.",
+            "show_instance_in_rest": true
+        }
+    },
+    {
+        "class": "WP_Widget_Custom_HTML",
+        "id_base": "custom_html",
+        "name": "Custom HTML",
+        "option_name": "widget_custom_html",
+        "widget_options": {
+            "classname": "widget_custom_html",
+            "customize_selective_refresh": true,
+            "description": "Arbitrary HTML code.",
+            "show_instance_in_rest": true
+        }
+    },
+    {
+        "class": "WP_Widget_Block",
+        "id_base": "block",
+        "name": "Block",
+        "option_name": "widget_block",
+        "widget_options": {
+            "classname": "widget_block",
+            "customize_selective_refresh": true,
+            "description": "A widget containing a block.",
+            "show_instance_in_rest": true
+        }
+    }
+]

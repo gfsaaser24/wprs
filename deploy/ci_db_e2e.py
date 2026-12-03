@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Live WordPress end-to-end smoke test for SQLite and PostgreSQL backends."""
+
+import argparse
+import http.client
+from http.cookies import SimpleCookie
+import json
+from pathlib import Path
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+from urllib.parse import urlencode
+
+
+def free_port():
+    with socket.socket() as s:
+        s.bind(('127.0.0.1', 0))
+        return s.getsockname()[1]
+
+
+def http_req(port, path, method='GET', body=b'', cookie='', headers=None):
+    conn = http.client.HTTPConnection('127.0.0.1', port, timeout=30)
+    hdrs = {'Host': f'127.0.0.1:{port}', 'Connection': 'close'}
+    if cookie:
+        hdrs['Cookie'] = cookie
+    if headers:
+        hdrs.update(headers)
+    conn.request(method, path, body=body if body else None, headers=hdrs)
+    resp = conn.getresponse()
+    data = resp.read()
+    raw_hdrs = resp.getheaders()
+    conn.close()
+    return resp.status, raw_hdrs, data
+
+
+def run_suite(root: Path, binary: Path, driver: str, postgres_url: str = ''):
+    td = Path(tempfile.mkdtemp(prefix=f'wprs-{driver}-e2e-'))
+    try:
+        port = free_port()
+        url = f'http://127.0.0.1:{port}'
+        cfg = td / 'wprs.toml'
+        if driver == 'sqlite':
+            db_block = '[database]\ndriver = "sqlite"\npath = "site.sqlite"\nprefix = "wp_"\n'
+            title = 'SQLite WordPress'
+        elif driver == 'postgres':
+            db_block = f'[database]\ndriver = "postgres"\nurl = "{postgres_url}"\nprefix = "wp_"\n'
+            title = 'Postgres WordPress'
+        else:
+            raise ValueError(f'Unsupported driver: {driver}')
+
+        cfg.write_text(f"""{db_block}
+[cache]
+shared = true
+page_cache = true
+
+[server]
+compression = true
+
+[mail]
+transport = "log"
+log_path = "mail.jsonl"
+
+[wordpress]
+AUTH_KEY = "{'a'*64}"
+SECURE_AUTH_KEY = "{'b'*64}"
+LOGGED_IN_KEY = "{'c'*64}"
+NONCE_KEY = "{'d'*64}"
+AUTH_SALT = "{'e'*64}"
+SECURE_AUTH_SALT = "{'f'*64}"
+LOGGED_IN_SALT = "{'1'*64}"
+NONCE_SALT = "{'2'*64}"
+""")
+
+        print(f'[{driver}] 1. Installing WordPress...', flush=True)
+        res = subprocess.run(
+            [
+                str(binary), 'install',
+                '--config', str(cfg),
+                '--url', url,
+                '--title', title,
+                '--admin-user', 'admin',
+                '--admin-password-stdin',
+                '--admin-email', 'admin@example.test',
+            ],
+            input='TestPass123!\n',
+            cwd=root,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        assert res.returncode == 0, f'[{driver}] install failed:\n{res.stdout}\n{res.stderr}'
+
+        print(f'[{driver}] 2. Checking WP-CLI and enabling pretty permalinks...', flush=True)
+        cli = subprocess.run(
+            [str(binary), 'wp', '--config', str(cfg), 'option', 'get', 'blogname'],
+            cwd=root, capture_output=True, text=True, timeout=30,
+        )
+        assert cli.returncode == 0 and title in cli.stdout, f'[{driver}] CLI failed: {cli.stdout} {cli.stderr}'
+        subprocess.run(
+            [str(binary), 'wp', '--config', str(cfg), 'option', 'update', 'permalink_structure', '/%postname%/'],
+            cwd=root, check=True, capture_output=True, text=True, timeout=30,
+        )
+        subprocess.run(
+            [str(binary), 'wp', '--config', str(cfg), 'rewrite', 'flush'],
+            cwd=root, check=True, capture_output=True, text=True, timeout=30,
+        )
+
+        print(f'[{driver}] 3. Serving WordPress on {url}...', flush=True)
+        log = (td / 'serve.log').open('w')
+        proc = subprocess.Popen(
+            [str(binary), 'serve', '--config', str(cfg), '--root', str(root), '--listen', f'127.0.0.1:{port}', '--workers', '4'],
+            cwd=root,
+            stdout=log,
+            stderr=log,
+        )
+        try:
+            t0 = time.time()
+            while True:
+                if proc.poll() is not None or time.time() - t0 > 25:
+                    raise RuntimeError(f'[{driver}] serve failed:\n{(td / "serve.log").read_text()}')
+                try:
+                    st, _, _ = http_req(port, '/__wprs/health')
+                    if st == 200:
+                        break
+                except OSError:
+                    time.sleep(0.05)
+
+            for path, expected, needle in [
+                ('/', 200, title.encode()),
+                ('/hello-world/', 200, b'Hello world'),
+                ('/category/uncategorized/', 200, b'Hello world'),
+                ('/?s=Hello', 200, b'Hello world'),
+                ('/feed/', 200, b'<rss'),
+                ('/wp-sitemap.xml', 200, b'<sitemapindex'),
+                ('/wp-json/wp/v2/posts', 200, b'Hello world'),
+                ('/wp-json/wp/v2/categories', 200, b'Uncategorized'),
+                ('/nonexistent-page-xyz/', 404, b''),
+            ]:
+                st, _, data = http_req(port, path)
+                assert st == expected, f'[{driver}] {path}: got {st}, expected {expected}\n{data[:300]}'
+                if needle:
+                    assert needle in data, f'[{driver}] {path}: missing {needle!r}'
+
+            st, hdrs, _ = http_req(port, '/wp-login.php')
+            assert st == 200
+            cookies = SimpleCookie()
+            for k, v in hdrs:
+                if k.lower() == 'set-cookie':
+                    cookies.load(v)
+            form = urlencode({
+                'log': 'admin',
+                'pwd': 'TestPass123!',
+                'redirect_to': f'{url}/wp-admin/',
+                'testcookie': '1',
+            }).encode()
+            st, hdrs, body = http_req(
+                port, '/wp-login.php', method='POST', body=form,
+                cookie='; '.join(f'{k}={v.value}' for k, v in cookies.items()),
+                headers={'Content-Type': 'application/x-www-form-urlencoded'},
+            )
+            assert st == 302, f'[{driver}] login failed: {st} {body[:300]}'
+            for k, v in hdrs:
+                if k.lower() == 'set-cookie':
+                    cookies.load(v)
+            auth_cookie = '; '.join(f'{k}={v.value}' for k, v in cookies.items() if v.value)
+
+            for path in [
+                '/wp-admin/',
+                '/wp-admin/edit.php',
+                '/wp-admin/post.php?post=1&action=edit',
+                '/wp-admin/edit-comments.php',
+                '/wp-admin/users.php',
+                '/wp-admin/options-general.php',
+                '/wp-admin/themes.php',
+                '/wp-admin/plugins.php',
+                '/wp-admin/site-health.php',
+            ]:
+                st, _, data = http_req(port, path, cookie=auth_cookie)
+                assert st == 200, f'[{driver}] admin {path}: got {st}\n{data[:300]}'
+
+            _, _, post_html = http_req(port, '/wp-admin/post.php?post=1&action=edit', cookie=auth_cookie)
+            api_pos = post_html.find(b'wpApiSettings')
+            assert api_pos != -1
+            pos = post_html.find(b'"nonce":"', api_pos)
+            assert pos != -1
+            end = post_html.find(b'"', pos + 9)
+            nonce = post_html[pos + 9:end].decode()
+
+            st, _, created = http_req(
+                port, '/wp-json/wp/v2/posts', method='POST',
+                body=json.dumps({'title': f'Created on {driver}', 'content': 'Live E2E post', 'status': 'publish'}).encode(),
+                cookie=auth_cookie,
+                headers={'Content-Type': 'application/json', 'X-WP-Nonce': nonce},
+            )
+            assert st == 201, f'[{driver}] REST create failed: {st} {created[:300]}'
+            new_id = json.loads(created)['id']
+
+            st, _, home_after = http_req(port, '/')
+            assert st == 200 and f'Created on {driver}'.encode() in home_after
+
+            st, _, updated = http_req(
+                port, f'/wp-json/wp/v2/posts/{new_id}', method='POST',
+                body=json.dumps({'title': f'Updated on {driver}'}).encode(),
+                cookie=auth_cookie,
+                headers={'Content-Type': 'application/json', 'X-WP-Nonce': nonce},
+            )
+            assert st == 200 and f'Updated on {driver}'.encode() in updated
+
+            st, _, _ = http_req(
+                port, f'/wp-json/wp/v2/posts/{new_id}?force=true', method='DELETE',
+                cookie=auth_cookie,
+                headers={'X-WP-Nonce': nonce},
+            )
+            assert st == 200
+            print(f'[{driver}] ALL LIVE WORDPRESS E2E CHECKS PASSED!', flush=True)
+        finally:
+            proc.terminate()
+            proc.wait(timeout=5)
+            log.close()
+    finally:
+        shutil.rmtree(td, ignore_errors=True)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--binary', required=True)
+    parser.add_argument('--driver', choices=['sqlite', 'postgres'], required=True)
+    parser.add_argument('--postgres-url', default='')
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    run_suite(root, Path(args.binary).resolve(), args.driver, args.postgres_url)
+
+
+if __name__ == '__main__':
+    main()

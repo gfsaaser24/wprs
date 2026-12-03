@@ -1,0 +1,730 @@
+{
+  "reference_version": "7.1.4",
+  "source": "wp-includes/load.php::is_multisite",
+  "cases": [
+    {
+      "id": "config:multisite:0000",
+      "constants": {},
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0001",
+      "constants": {
+        "MULTISITE": false
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0002",
+      "constants": {
+        "MULTISITE": true
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0003",
+      "constants": {
+        "MULTISITE": 0
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0004",
+      "constants": {
+        "MULTISITE": 1
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0005",
+      "constants": {
+        "MULTISITE": -1
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0006",
+      "constants": {
+        "MULTISITE": ""
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0007",
+      "constants": {
+        "MULTISITE": "0"
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0008",
+      "constants": {
+        "MULTISITE": "false"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0009",
+      "constants": {
+        "MULTISITE": "true"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0010",
+      "constants": {
+        "SUBDOMAIN_INSTALL": false
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0011",
+      "constants": {
+        "MULTISITE": false,
+        "SUBDOMAIN_INSTALL": false
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0012",
+      "constants": {
+        "MULTISITE": true,
+        "SUBDOMAIN_INSTALL": false
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0013",
+      "constants": {
+        "SUBDOMAIN_INSTALL": true
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0014",
+      "constants": {
+        "MULTISITE": false,
+        "SUBDOMAIN_INSTALL": true
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0015",
+      "constants": {
+        "MULTISITE": true,
+        "SUBDOMAIN_INSTALL": true
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0016",
+      "constants": {
+        "SUBDOMAIN_INSTALL": 0
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0017",
+      "constants": {
+        "MULTISITE": false,
+        "SUBDOMAIN_INSTALL": 0
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0018",
+      "constants": {
+        "MULTISITE": true,
+        "SUBDOMAIN_INSTALL": 0
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0019",
+      "constants": {
+        "SUBDOMAIN_INSTALL": 1
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0020",
+      "constants": {
+        "MULTISITE": false,
+        "SUBDOMAIN_INSTALL": 1
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0021",
+      "constants": {
+        "MULTISITE": true,
+        "SUBDOMAIN_INSTALL": 1
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0022",
+      "constants": {
+        "SUBDOMAIN_INSTALL": -1
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0023",
+      "constants": {
+        "MULTISITE": false,
+        "SUBDOMAIN_INSTALL": -1
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0024",
+      "constants": {
+        "MULTISITE": true,
+        "SUBDOMAIN_INSTALL": -1
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0025",
+      "constants": {
+        "SUBDOMAIN_INSTALL": ""
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0026",
+      "constants": {
+        "MULTISITE": false,
+        "SUBDOMAIN_INSTALL": ""
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0027",
+      "constants": {
+        "MULTISITE": true,
+        "SUBDOMAIN_INSTALL": ""
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0028",
+      "constants": {
+        "SUBDOMAIN_INSTALL": "0"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0029",
+      "constants": {
+        "MULTISITE": false,
+        "SUBDOMAIN_INSTALL": "0"
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0030",
+      "constants": {
+        "MULTISITE": true,
+        "SUBDOMAIN_INSTALL": "0"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0031",
+      "constants": {
+        "SUBDOMAIN_INSTALL": "false"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0032",
+      "constants": {
+        "MULTISITE": false,
+        "SUBDOMAIN_INSTALL": "false"
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0033",
+      "constants": {
+        "MULTISITE": true,
+        "SUBDOMAIN_INSTALL": "false"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0034",
+      "constants": {
+        "SUBDOMAIN_INSTALL": "true"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0035",
+      "constants": {
+        "MULTISITE": false,
+        "SUBDOMAIN_INSTALL": "true"
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0036",
+      "constants": {
+        "MULTISITE": true,
+        "SUBDOMAIN_INSTALL": "true"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0037",
+      "constants": {
+        "VHOST": false
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0038",
+      "constants": {
+        "MULTISITE": false,
+        "VHOST": false
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0039",
+      "constants": {
+        "MULTISITE": true,
+        "VHOST": false
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0040",
+      "constants": {
+        "VHOST": true
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0041",
+      "constants": {
+        "MULTISITE": false,
+        "VHOST": true
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0042",
+      "constants": {
+        "MULTISITE": true,
+        "VHOST": true
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0043",
+      "constants": {
+        "VHOST": 0
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0044",
+      "constants": {
+        "MULTISITE": false,
+        "VHOST": 0
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0045",
+      "constants": {
+        "MULTISITE": true,
+        "VHOST": 0
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0046",
+      "constants": {
+        "VHOST": 1
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0047",
+      "constants": {
+        "MULTISITE": false,
+        "VHOST": 1
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0048",
+      "constants": {
+        "MULTISITE": true,
+        "VHOST": 1
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0049",
+      "constants": {
+        "VHOST": -1
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0050",
+      "constants": {
+        "MULTISITE": false,
+        "VHOST": -1
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0051",
+      "constants": {
+        "MULTISITE": true,
+        "VHOST": -1
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0052",
+      "constants": {
+        "VHOST": ""
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0053",
+      "constants": {
+        "MULTISITE": false,
+        "VHOST": ""
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0054",
+      "constants": {
+        "MULTISITE": true,
+        "VHOST": ""
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0055",
+      "constants": {
+        "VHOST": "0"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0056",
+      "constants": {
+        "MULTISITE": false,
+        "VHOST": "0"
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0057",
+      "constants": {
+        "MULTISITE": true,
+        "VHOST": "0"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0058",
+      "constants": {
+        "VHOST": "false"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0059",
+      "constants": {
+        "MULTISITE": false,
+        "VHOST": "false"
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0060",
+      "constants": {
+        "MULTISITE": true,
+        "VHOST": "false"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0061",
+      "constants": {
+        "VHOST": "true"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0062",
+      "constants": {
+        "MULTISITE": false,
+        "VHOST": "true"
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0063",
+      "constants": {
+        "MULTISITE": true,
+        "VHOST": "true"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0064",
+      "constants": {
+        "SUNRISE": false
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0065",
+      "constants": {
+        "MULTISITE": false,
+        "SUNRISE": false
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0066",
+      "constants": {
+        "MULTISITE": true,
+        "SUNRISE": false
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0067",
+      "constants": {
+        "SUNRISE": true
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0068",
+      "constants": {
+        "MULTISITE": false,
+        "SUNRISE": true
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0069",
+      "constants": {
+        "MULTISITE": true,
+        "SUNRISE": true
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0070",
+      "constants": {
+        "SUNRISE": 0
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0071",
+      "constants": {
+        "MULTISITE": false,
+        "SUNRISE": 0
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0072",
+      "constants": {
+        "MULTISITE": true,
+        "SUNRISE": 0
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0073",
+      "constants": {
+        "SUNRISE": 1
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0074",
+      "constants": {
+        "MULTISITE": false,
+        "SUNRISE": 1
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0075",
+      "constants": {
+        "MULTISITE": true,
+        "SUNRISE": 1
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0076",
+      "constants": {
+        "SUNRISE": -1
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0077",
+      "constants": {
+        "MULTISITE": false,
+        "SUNRISE": -1
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0078",
+      "constants": {
+        "MULTISITE": true,
+        "SUNRISE": -1
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0079",
+      "constants": {
+        "SUNRISE": ""
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0080",
+      "constants": {
+        "MULTISITE": false,
+        "SUNRISE": ""
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0081",
+      "constants": {
+        "MULTISITE": true,
+        "SUNRISE": ""
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0082",
+      "constants": {
+        "SUNRISE": "0"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0083",
+      "constants": {
+        "MULTISITE": false,
+        "SUNRISE": "0"
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0084",
+      "constants": {
+        "MULTISITE": true,
+        "SUNRISE": "0"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0085",
+      "constants": {
+        "SUNRISE": "false"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0086",
+      "constants": {
+        "MULTISITE": false,
+        "SUNRISE": "false"
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0087",
+      "constants": {
+        "MULTISITE": true,
+        "SUNRISE": "false"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0088",
+      "constants": {
+        "SUNRISE": "true"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0089",
+      "constants": {
+        "MULTISITE": false,
+        "SUNRISE": "true"
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0090",
+      "constants": {
+        "MULTISITE": true,
+        "SUNRISE": "true"
+      },
+      "multisite": true
+    },
+    {
+      "id": "config:multisite:0091",
+      "constants": {
+        "WP_ALLOW_MULTISITE": true
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0092",
+      "constants": {
+        "DOMAIN_CURRENT_SITE": "example.test"
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0093",
+      "constants": {
+        "PATH_CURRENT_SITE": "/"
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0094",
+      "constants": {
+        "SITE_ID_CURRENT_SITE": 1
+      },
+      "multisite": false
+    },
+    {
+      "id": "config:multisite:0095",
+      "constants": {
+        "BLOG_ID_CURRENT_SITE": 1
+      },
+      "multisite": false
+    }
+  ]
+}

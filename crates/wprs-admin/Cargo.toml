@@ -1,0 +1,16 @@
+[package]
+name = "wprs-admin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+wprs-php = { path = "../wprs-php" }
+wprs-hooks = { path = "../wprs-hooks" }
+wprs-options = { path = "../wprs-options" }
+wprs-formatting = { path = "../wprs-formatting" }
+wprs-db = { path = "../wprs-db" }
+wprs-auth = { path = "../wprs-auth" }
+wprs-model = { path = "../wprs-model" }
+wprs-mail = { path = "../wprs-mail" }
+serde_json.workspace = true

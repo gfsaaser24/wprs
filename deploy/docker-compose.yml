@@ -1,0 +1,60 @@
+# Production Compose stack: wprs + MySQL 8.0 (SPEC §9.7).
+# Before running `docker compose -f deploy/docker-compose.yml up -d`:
+#   1. Copy `deploy/wprs.toml.prod.example` to `wprs.toml`, set database host = "mysql",
+#      strong credentials, and 8 unique 64-hex salts (`openssl rand -hex 32`).
+#   2. Keep `[cache] shared = true` and `page_cache = true` for production caching.
+#   3. Set MYSQL_ROOT_PASSWORD and MYSQL_PASSWORD in your environment or `.env`.
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_520_ci
+      - --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-wordpress}
+      MYSQL_USER: ${MYSQL_USER:-wprs}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  wprs:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "${WPRS_BIND_PORT:-127.0.0.1:8080}:8080"
+    environment:
+      RUST_LOG: ${RUST_LOG:-wprs=info}
+    volumes:
+      - ../wprs.toml:/srv/wprs/wprs.toml:ro
+      - wprs_uploads:/srv/wprs/wp-content/uploads
+      - wprs_languages:/srv/wprs/wp-content/languages
+      - wprs_cache:/srv/wprs/wp-content/cache
+      - wprs_logs:/var/log/wprs
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/__wprs/health"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  mysql_data:
+  wprs_uploads:
+  wprs_languages:
+  wprs_cache:
+  wprs_logs:

@@ -1,0 +1,33 @@
+[package]
+name = "wprs-rest"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+chrono-tz = "0.10"
+indexmap = "2"
+httpdate = "1"
+sha2 = "0.10"
+wprs-php = { path = "../wprs-php" }
+wprs-cache = { path = "../wprs-cache" }
+wprs-auth = { path = "../wprs-auth" }
+wprs-hooks = { path = "../wprs-hooks" }
+wprs-options = { path = "../wprs-options" }
+wprs-query = { path = "../wprs-query" }
+wprs-feeds = { path = "../wprs-feeds" }
+wprs-model = { path = "../wprs-model" }
+wprs-formatting = { path = "../wprs-formatting" }
+wprs-html = { path = "../wprs-html" }
+wprs-blocks = { path = "../wprs-blocks" }
+wprs-db = { path = "../wprs-db" }
+wprs-theme = { path = "../wprs-theme" }
+wprs-media = { path = "../wprs-media" }
+wprs-mail = { path = "../wprs-mail" }
+wprs-http-client = { path = "../wprs-http-client" }
+wprs-i18n = { path = "../wprs-i18n" }
+url = "2"
+tracing = "0.1"

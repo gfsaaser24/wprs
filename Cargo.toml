@@ -1,0 +1,86 @@
+[workspace]
+members = [
+    "crates/wprs",
+    "crates/wprs-admin",
+    "crates/wprs-auth",
+    "crates/wprs-blocks",
+    "crates/wprs-cache",
+    "crates/wprs-db",
+    "crates/wprs-feeds",
+    "crates/wprs-formatting",
+    "crates/wprs-hooks",
+    "crates/wprs-html",
+    "crates/wprs-http-client",
+    "crates/wprs-i18n",
+    "crates/wprs-mail",
+    "crates/wprs-media",
+    "crates/wprs-model",
+    "crates/wprs-options",
+    "crates/wprs-php",
+    "crates/wprs-query",
+    "crates/wprs-rest",
+    "crates/wprs-scripts",
+    "crates/wprs-sdk",
+    "crates/wprs-theme",
+    "crates/wprs-theme-macros",
+    "wp-content/plugins/wprs-cf",
+    "wp-content/plugins/wprs-security",
+    "wp-content/themes/twentytwentyone",
+]
+default-members = ["crates/wprs"]
+resolver = "3"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "GPL-2.0-or-later"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "unbounded_depth", "float_roundtrip", "arbitrary_precision"] }
+
+# Image decoding, resizing and encoding run on every image upload. Unoptimized
+# they take seconds per upload in development and test builds, which breaks
+# the same-second request pairs of the media parity suite.
+[profile.dev.package.image]
+opt-level = 3
+[profile.dev.package.zune-jpeg]
+opt-level = 3
+[profile.dev.package.zune-core]
+opt-level = 3
+[profile.dev.package.png]
+opt-level = 3
+[profile.dev.package.fdeflate]
+opt-level = 3
+[profile.dev.package.flate2]
+opt-level = 3
+[profile.dev.package.brotli]
+opt-level = 3
+[profile.dev.package.brotli-decompressor]
+opt-level = 3
+[profile.dev.package.miniz_oxide]
+opt-level = 3
+[profile.dev.package.adler2]
+opt-level = 3
+[profile.dev.package.simd-adler32]
+opt-level = 3
+[profile.dev.package.crc32fast]
+opt-level = 3
+[profile.dev.package.image-webp]
+opt-level = 3
+[profile.dev.package.gif]
+opt-level = 3
+[profile.dev.package.weezl]
+opt-level = 3
+[profile.dev.package.moxcms]
+opt-level = 3
+[profile.dev.package.pxfm]
+opt-level = 3
+[profile.dev.package.wprs-media]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "unwind"

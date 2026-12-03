@@ -1,0 +1,19 @@
+[package]
+name = "wprs-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+wprs-php = { path = "../wprs-php" }
+wprs-cache = { path = "../wprs-cache" }
+wprs-hooks = { path = "../wprs-hooks" }
+wprs-options = { path = "../wprs-options" }
+wprs-formatting = { path = "../wprs-formatting" }
+wprs-auth = { path = "../wprs-auth" }
+wprs-db = { path = "../wprs-db" }
+wprs-media = { path = "../wprs-media" }
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+chrono-tz = "0.10"
+serde_json.workspace = true
+base64 = "0.22"
