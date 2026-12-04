@@ -18,6 +18,9 @@ permissions:
 jobs:
   deploy:
     name: Build & Deploy to Cloudflare Containers
+    # This fork (gfsaaser24/wprs) must never deploy: the job only runs in the
+    # upstream repository.
+    if: github.repository == 'cullenwebber/wprs'
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
