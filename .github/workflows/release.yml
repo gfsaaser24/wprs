@@ -25,6 +25,9 @@ permissions:
 jobs:
   build:
     name: Build (${{ matrix.target }})
+    # This fork (gfsaaser24/wprs) must never publish releases or images:
+    # the job only runs in the upstream repository.
+    if: github.repository == 'cullenwebber/wprs'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -109,7 +112,8 @@ jobs:
     permissions:
       contents: read
       packages: write
-    if: github.ref_type == 'tag' || inputs.version != ''
+    # Upstream only, as for the build job above.
+    if: github.repository == 'cullenwebber/wprs' && (github.ref_type == 'tag' || inputs.version != '')
 
     steps:
       - uses: actions/checkout@v4
@@ -202,6 +206,8 @@ jobs:
   release:
     name: Publish GitHub Release
     needs: [build, docker]
+    # Upstream only, as for the build job above.
+    if: github.repository == 'cullenwebber/wprs'
     runs-on: ubuntu-latest
     permissions:
       contents: write
