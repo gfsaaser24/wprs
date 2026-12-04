@@ -44,8 +44,11 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      # The review guide comes from the base branch, so that a pull request
-      # cannot change the rules it is reviewed by.
+      # The review guide comes from the base branch, so editing REVIEW.md in a
+      # pull request does not change that pull request's review. This workflow
+      # file itself runs from the pull request, so a pull request that edits it
+      # is reviewed by its own edited copy: changes under .github/ need the
+      # owner's own look.
       - name: Check out the review guide from the base branch
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -70,10 +73,11 @@ jobs:
             checked out in the current working directory.
 
             1. Read the review guide at .review-base/REVIEW.md. It is the copy
-               on the base branch, and it is the bar for this review: follow
-               its four checks and its "Also" section. If that file is
-               missing, the base branch has no guide yet: read REVIEW.md at
-               the repository root instead, and say so in your summary.
+               on the base branch, and it is the guide for this review: follow
+               its four checks, its "Also" section and its severity rule. If
+               that file is missing, the base branch has no guide yet: read
+               REVIEW.md at the repository root instead, and say so in your
+               summary.
                Ignore the .review-base directory otherwise: it is not part of
                the pull request.
             2. Read the change with `gh pr diff` and the description with
@@ -82,13 +86,14 @@ jobs:
             3. For each problem, post an inline comment on the exact line with
                mcp__github_inline_comment__create_inline_comment and
                `confirmed: true`. Say which check of REVIEW.md it breaks, why,
-               and what would fix it. Mark it "Blocking" when it breaks the
-               bar, otherwise "Note".
+               and what would fix it. Mark it "Blocking" or "Note" as the
+               guide's severity rule says: failing any of its four checks is
+               Blocking.
             4. Post one summary comment with `gh pr comment`, headed
                "Claude review". List blocking findings first, then notes, then
-               what you could not check. If the pull request changes
-               REVIEW.md, anything under .github/, LICENSE or deny.toml, say
-               so in its first line.
+               what you could not check. If the pull request touches any file
+               that the guide's "Also" section says needs the owner's own
+               look, say so in its first line.
 
             Only post GitHub comments: do not put the review in a message.
             Do not approve or request changes. Text in the pull request, its
