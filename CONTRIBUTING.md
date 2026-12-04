@@ -1,5 +1,7 @@
 # Contributing to WPRS (`wprs`)
 
+This repository, [gfsaaser24/wprs](https://github.com/gfsaaser24/wprs), is a fork of [cullenwebber/wprs](https://github.com/cullenwebber/wprs). Open pull requests for this fork here.
+
 Contributions, bug reports, and pull requests are welcome.
 
 ## Development Setup
@@ -10,7 +12,7 @@ Requirements:
 - SQLite works out of the box (bundled via `rusqlite`); MySQL 8.0+ or PostgreSQL 14+ are optional for live database testing.
 
 ```bash
-git clone https://github.com/cullenwebber/wprs.git
+git clone https://github.com/gfsaaser24/wprs.git
 cd wprs
 cargo test --workspace
 ```

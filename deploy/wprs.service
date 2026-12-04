@@ -5,7 +5,7 @@
 
 [Unit]
 Description=WPRS (wprs) HTTP Server
-Documentation=https://github.com/cullenwebber/wprs
+Documentation=https://github.com/gfsaaser24/wprs
 After=network-online.target mysql.service mariadb.service
 Wants=network-online.target
 

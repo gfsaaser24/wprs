@@ -37,7 +37,7 @@ Options:
   --target <triple>   Rust target triple (e.g. x86_64-unknown-linux-gnu,
                       aarch64-unknown-linux-gnu, aarch64-apple-darwin)
   --binary <path>     Use a prebuilt wprs binary instead of running cargo build
-  --no-build          Skip cargo build (expects binary in target/[<target>/]release/wprs)
+  --no-build          Skip cargo build (expects the binary in cargo's target dir, target/[<target>/]release/wprs by default)
   --slim              Strip .map files and unminified .js/.css where a .min.* sibling
                       exists (~43% smaller assets, 100% of production assets kept)
   --out-dir <dir>     Output directory (default: ./dist)
@@ -227,10 +227,21 @@ TARBALL_PATH="${OUT_DIR}/${TARBALL_NAME}"
 CHECKSUM_PATH="${TARBALL_PATH}.sha256"
 
 if [[ -z "${BINARY_PATH}" ]]; then
+    # Where cargo writes its output: target/, unless CARGO_TARGET_DIR or a cargo
+    # config's build.target-dir moves it. Ask cargo, so a stale binary left in
+    # target/ is never packaged in place of the one just built.
+    TARGET_ROOT="${REPO_ROOT}/target"
+    if command -v cargo >/dev/null 2>&1; then
+        meta_target="$(cd "${REPO_ROOT}" && cargo metadata --format-version 1 --no-deps 2>/dev/null \
+            | sed -n 's/.*"target_directory":"\([^"]*\)".*/\1/p' | head -n 1)" || meta_target=""
+        if [[ -n "${meta_target}" ]]; then
+            TARGET_ROOT="${meta_target}"
+        fi
+    fi
     if [[ -n "${TARGET}" ]]; then
-        BINARY_PATH="${REPO_ROOT}/target/${TARGET}/release/wprs"
+        BINARY_PATH="${TARGET_ROOT}/${TARGET}/release/wprs"
     else
-        BINARY_PATH="${REPO_ROOT}/target/release/wprs"
+        BINARY_PATH="${TARGET_ROOT}/release/wprs"
     fi
 fi
 

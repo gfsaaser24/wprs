@@ -6,17 +6,30 @@
 # /srv/wprs/wprs.toml with 8 CSPRNG secrets, initializes the WordPress database,
 # installs & enables systemd (on Linux), and optionally configures Caddy HTTPS.
 #
+# Where the wprs binary comes from:
+#   - Run from a git checkout (the default): installs what that checkout
+#     builds. If the user running it owns the checkout and has cargo, it runs
+#     deploy/dist.sh first; under sudo it installs the bundle that the owner
+#     built with ./deploy/dist.sh --slim, if that is newer than the source.
+#   - --tarball <path>: installs a bundle built earlier with deploy/dist.sh.
+#   - --version <tag>, --repo <owner/repo>, or run outside a checkout (piped
+#     from curl): downloads a GitHub Release of this fork, gfsaaser24/wprs.
+#
 # Examples:
-#   sudo ./deploy/install.sh --tarball ./dist/wprs-0.1.0-linux-x86_64.tar.gz \
+#   sudo ./deploy/install.sh --domain example.com --db-pass 's3cr3t' --enable-caddy
+#   sudo ./deploy/install.sh --tarball ./dist/wprs-1.0.0-linux-x86_64.tar.gz \
 #       --domain example.com --db-pass 's3cr3t' --enable-caddy
-#   curl -fsSL https://raw.githubusercontent.com/cullenwebber/wprs/main/deploy/install.sh \
-#       | sudo bash -s -- --domain example.com --db-pass 's3cr3t' --enable-caddy
+#   curl -fsSL https://raw.githubusercontent.com/gfsaaser24/wprs/main/deploy/install.sh \
+#       | sudo bash -s -- --version v1.0.0 --domain example.com --db-pass 's3cr3t' --enable-caddy
 #   ./deploy/install.sh --dry-run --domain example.com --db-pass testpass
 
 set -euo pipefail
 
-REPO="${WPRS_REPO:-cullenwebber/wprs}"
+REPO="${WPRS_REPO:-gfsaaser24/wprs}"
+REPO_SET=0
+[[ -n "${WPRS_REPO:-}" ]] && REPO_SET=1
 VERSION="latest"
+VERSION_SET=0
 TARBALL=""
 CHECKSUM_FILE=""
 SKIP_CHECKSUM=0
@@ -63,11 +76,16 @@ Usage: deploy/install.sh [OPTIONS]
 Install and configure WPRS (wprs) on Linux or macOS without Docker.
 
 Source options:
+  (default)              From a git checkout: install what that checkout builds. If you own
+                         the checkout and have cargo, it builds it with deploy/dist.sh --slim.
+                         Otherwise (as under sudo) it installs dist/wprs-<version>-<os>-<arch>.tar.gz,
+                         which the checkout's owner builds first with ./deploy/dist.sh --slim.
+                         Outside a checkout: download a GitHub Release from --repo.
   --tarball <path>       Install from a local wprs-*.tar.gz release bundle
   --checksum <path>      SHA-256 checksum file for --tarball (auto-detected if <tarball>.sha256 exists)
   --skip-checksum        Skip SHA-256 verification for a local tarball
-  --version <ver>        GitHub Release tag to download (default: latest)
-  --repo <owner/repo>    GitHub repository for releases (default: cullenwebber/wprs)
+  --version <ver>        Download this GitHub Release tag instead of building (default: latest)
+  --repo <owner/repo>    GitHub repository for releases (default: gfsaaser24/wprs)
 
 Site & database options:
   --domain <host>        Public site domain (e.g. example.com)
@@ -223,11 +241,13 @@ while [[ $# -gt 0 ]]; do
         --version)
             [[ $# -ge 2 ]] || die "--version requires a value"
             VERSION="$2"
+            VERSION_SET=1
             shift 2
             ;;
         --repo)
             [[ $# -ge 2 ]] || die "--repo requires owner/repo"
             REPO="$2"
+            REPO_SET=1
             shift 2
             ;;
         --domain)
@@ -389,6 +409,26 @@ if [[ "${DB_DRIVER}" == "sqlite" && -z "${SQLITE_PATH}" ]]; then
     SQLITE_PATH="${INSTALL_DIR}/wp-content/database/site.sqlite"
 fi
 
+# Is this script running from a git checkout of the repository? (Not when it
+# is piped from curl: then BASH_SOURCE is empty.)
+SOURCE_ROOT=""
+if [[ -n "${BASH_SOURCE[0]:-}" && -f "${BASH_SOURCE[0]}" ]]; then
+    candidate_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+    if [[ -f "${candidate_root}/Cargo.toml" \
+        && -f "${candidate_root}/crates/wprs/Cargo.toml" \
+        && -f "${candidate_root}/deploy/dist.sh" ]]; then
+        SOURCE_ROOT="${candidate_root}"
+    fi
+fi
+
+if [[ -n "${TARBALL}" ]]; then
+    SOURCE_MODE="tarball"
+elif [[ -n "${SOURCE_ROOT}" && "${VERSION_SET}" -eq 0 && "${REPO_SET}" -eq 0 ]]; then
+    SOURCE_MODE="checkout"
+else
+    SOURCE_MODE="release"
+fi
+
 read -r OS_NAME ARCH_NAME <<<"$(detect_platform)"
 DISTRO="macos"
 if [[ "${OS_NAME}" == "linux" ]]; then
@@ -437,6 +477,11 @@ log "Platform:    ${OS_NAME}-${ARCH_NAME} (${DISTRO})"
 log "Site URL:    ${SITE_URL}"
 log "Install dir: ${INSTALL_DIR}"
 log "Binary path: ${BIN_DIR}/wprs"
+case "${SOURCE_MODE}" in
+    tarball)  log "Source:      local bundle ${TARBALL}" ;;
+    checkout) log "Source:      this checkout (${SOURCE_ROOT})" ;;
+    release)  log "Source:      GitHub Release ${VERSION} of ${REPO}" ;;
+esac
 if [[ "${DB_DRIVER}" == "sqlite" ]]; then
     log "Database:    sqlite (${SQLITE_PATH}, prefix: ${DB_PREFIX})"
 elif [[ "${DB_DRIVER}" == "postgres" ]]; then
@@ -459,7 +504,73 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# Point TARBALL at this checkout's bundle, dist/wprs-<version>-<os>-<arch>.tar.gz.
+# When the user running this script owns the checkout and has cargo, build the
+# bundle first with deploy/dist.sh. Otherwise (as under sudo, where cargo would
+# run as root in someone else's checkout) install the bundle that the checkout's
+# owner built with ./deploy/dist.sh --slim, if it is newer than the source.
+build_from_checkout() {
+    local cargo_ver bundle newer can_build=0
+    cargo_ver="$(awk '
+        /^\[workspace\.package\]/ { in_pkg=1; next }
+        /^\[/ { in_pkg=0 }
+        in_pkg && /^version[[:space:]]*=/ {
+            gsub(/.*=[[:space:]]*"/, "")
+            gsub(/".*/, "")
+            print
+            exit
+        }
+    ' "${SOURCE_ROOT}/Cargo.toml")"
+    [[ -n "${cargo_ver}" ]] || die "Could not read the workspace version from ${SOURCE_ROOT}/Cargo.toml"
+    bundle="${SOURCE_ROOT}/dist/wprs-${cargo_ver#v}-${OS_NAME}-${ARCH_NAME}.tar.gz"
+
+    if [[ -O "${SOURCE_ROOT}/Cargo.toml" ]] && command -v cargo >/dev/null 2>&1; then
+        can_build=1
+    fi
+
+    if [[ "${DRY_RUN}" -eq 1 ]]; then
+        if [[ "${can_build}" -eq 1 ]]; then
+            log "[dry-run] Would build this checkout (${SOURCE_ROOT}) with deploy/dist.sh --slim into ${bundle}"
+        else
+            log "[dry-run] Would install ${bundle}, built earlier by the checkout's owner with ./deploy/dist.sh --slim"
+            log "[dry-run]   (it builds here only when the user running it owns the checkout and has cargo on the PATH)"
+        fi
+        log "[dry-run] Would verify SHA-256 against ${bundle}.sha256"
+        return
+    fi
+
+    if [[ "${can_build}" -eq 1 ]]; then
+        log "Building wprs from this checkout (${SOURCE_ROOT}) with deploy/dist.sh --slim ..."
+        bash "${SOURCE_ROOT}/deploy/dist.sh" --slim \
+            || die "Building from source failed (see the cargo output above).
+    wprs needs a current stable Rust (it uses edition 2024); a distro's packaged cargo is often
+    too old, so install Rust with rustup.
+    Or build the bundle on another machine and pass --tarball <bundle> (see docs/DEPLOY.md)."
+    else
+        [[ -f "${bundle}" ]] || die "No bundle at ${bundle}.
+    This installer builds the checkout only when the user running it owns the checkout and has
+    cargo on the PATH, so that cargo never runs as root in someone else's checkout.
+    Build the bundle first as the checkout's owner:   ./deploy/dist.sh --slim
+    then run this installer again. Or pass --tarball <bundle>, or --version <tag> to download a release."
+        newer="$(find "${SOURCE_ROOT}/Cargo.toml" "${SOURCE_ROOT}/Cargo.lock" "${SOURCE_ROOT}/crates" \
+            "${SOURCE_ROOT}/wp-content" "${SOURCE_ROOT}/assets" -name target -prune -o \
+            -type f -newer "${bundle}" -print 2>/dev/null | head -n 1 || true)"
+        [[ -z "${newer}" ]] || die "The bundle ${bundle} is older than this checkout's source
+    (for example ${newer#"${SOURCE_ROOT}/"}). Rebuild it as the checkout's owner:   ./deploy/dist.sh --slim
+    then run this installer again. To install that bundle anyway, pass --tarball ${bundle}"
+        log "Installing the bundle built earlier from this checkout: ${bundle}"
+    fi
+
+    [[ -f "${bundle}" ]] || die "Expected bundle not found after build: ${bundle}"
+    TARBALL="${bundle}"
+}
+
 resolve_and_fetch_tarball() {
+    if [[ "${SOURCE_MODE}" == "checkout" ]]; then
+        build_from_checkout
+        [[ "${DRY_RUN}" -eq 1 ]] && return
+    fi
+
     if [[ -n "${TARBALL}" ]]; then
         if [[ "${DRY_RUN}" -eq 1 ]]; then
             log "[dry-run] Would install from local tarball: ${TARBALL}"
@@ -493,8 +604,10 @@ resolve_and_fetch_tarball() {
     if [[ "${release_tag}" == "latest" ]]; then
         log "Fetching latest release metadata from https://api.github.com/repos/${REPO}/releases/latest ..."
         release_tag="$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" \
-            | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
-        [[ -n "${release_tag}" ]] || die "Could not determine latest release tag from GitHub (${REPO})"
+            | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)" || release_tag=""
+        [[ -n "${release_tag}" ]] || die "No published GitHub Release found in ${REPO}.
+    To install from source instead: git clone https://github.com/${REPO}.git, then run
+    ./deploy/dist.sh --slim and sudo ./deploy/install.sh ... from that checkout (see docs/DEPLOY.md)."
     fi
 
     local ver_no_v="${release_tag#v}"
@@ -505,7 +618,8 @@ resolve_and_fetch_tarball() {
     local sums_path="${WORK_DIR}/SHA256SUMS.txt"
 
     log "Downloading ${base_url}/${asset_name} ..."
-    curl -fL --retry 3 --retry-delay 2 -o "${TARBALL}" "${base_url}/${asset_name}"
+    curl -fL --retry 3 --retry-delay 2 -o "${TARBALL}" "${base_url}/${asset_name}" \
+        || die "Could not download ${asset_name} from release ${release_tag} of ${REPO}"
 
     if curl -fsSL --retry 2 -o "${sums_path}" "${base_url}/SHA256SUMS.txt" 2>/dev/null; then
         local expected
