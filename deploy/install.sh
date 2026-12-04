@@ -732,9 +732,10 @@ DISALLOW_FILE_MODS = true
 WP_DEBUG = false
 WP_DEBUG_LOG = false
 WP_DEBUG_DISPLAY = false
-SCRIPT_DEBUG = false
-WP_POST_REVISIONS = 10
-EMPTY_TRASH_DAYS = 30
+# SCRIPT_DEBUG, WP_POST_REVISIONS and EMPTY_TRASH_DAYS are left out, so they
+# take WordPress's defaults: no script debugging, keep every revision, empty
+# the trash after 30 days. wprs does not limit revisions yet: with a
+# WP_POST_REVISIONS count, saving a post answers 501.
 ${multisite_block}
 
 [cache]

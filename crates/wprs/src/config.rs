@@ -417,6 +417,80 @@ impl Config {
     pub fn constant(&self, name: &str) -> Option<&Constant> {
         self.wordpress.get(name)
     }
+
+    /// The first of `names` that is configured with a value whose behaviour
+    /// wprs has not ported. A constant left out, or set to a value that makes
+    /// WordPress behave as it does when wp-config.php leaves it out, needs
+    /// nothing unported (see [`Self::constant_value_is_ported`]).
+    pub fn first_unported_constant(&self, names: &[&'static str]) -> Option<&'static str> {
+        names.iter().copied().find(|name| {
+            self.constant(name)
+                .is_some_and(|value| !Self::constant_value_is_ported(name, value))
+        })
+    }
+
+    /// Whether WordPress, with `name` defined as `value`, behaves as wprs
+    /// already does. Mostly that is the value WordPress itself defines when
+    /// wp-config.php leaves the constant out (wp-includes/default-constants.php
+    /// for 7.1.4). Every other value of these constants needs behaviour wprs
+    /// has not ported, so its requests keep answering 501.
+    fn constant_value_is_ported(name: &str, value: &Constant) -> bool {
+        match (name, value) {
+            // wp_initial_constants() (default-constants.php:121-128) defines
+            // it as false for a release version. Every use is a truthiness
+            // check, and Site Health prints a bool false as WordPress does.
+            ("SCRIPT_DEBUG", Constant::Bool(false)) => true,
+            // script_concat_settings() (script-loader.php:2478-2497) treats an
+            // undefined constant as true, which is what wprs does for any
+            // truthy value; Site Health already shows a defined one as
+            // WordPress does. A falsy value turns concatenation or
+            // compression off, which is not ported.
+            ("CONCATENATE_SCRIPTS" | "COMPRESS_SCRIPTS" | "COMPRESS_CSS", value) => value.to_bool(),
+            // Every use is `defined( 'ENFORCE_GZIP' ) && ENFORCE_GZIP`
+            // (script-loader.php:2239,2426; ajax-actions.php:205).
+            ("ENFORCE_GZIP", value) => !value.to_bool(),
+            // Its only use is `defined( 'RELOCATE' ) && RELOCATE`
+            // (wp-login.php:511); WordPress never defines it.
+            ("RELOCATE", value) => !value.to_bool(),
+            // default-constants.php:332-334 defines '' (false before 6.6,
+            // which setcookie() reads the same way): cookies with no Domain
+            // attribute, which is all wprs sends, also on a subdomain network.
+            ("COOKIE_DOMAIN", Constant::Bool(false)) => true,
+            ("COOKIE_DOMAIN", Constant::String(domain)) => domain.is_empty(),
+            // default-constants.php:296-298, the name wprs uses.
+            ("TEST_COOKIE", Constant::String(name)) => name == "wordpress_test_cookie",
+            // get_locale() (l10n.php) reads it only without a WPLANG option,
+            // and an empty locale is en_US, as for an undefined constant;
+            // options-general.php:337,363 skip an empty one. Any other value
+            // can change the locale or that screen.
+            ("WPLANG", Constant::String(locale)) => locale.is_empty(),
+            // default-constants.php:134-135 defines it as false, and every use
+            // is a truthiness check.
+            ("MEDIA_TRASH", value) => !value.to_bool(),
+            // default-constants.php:387-388. Its number is used as is
+            // (wp_scheduled_delete(), Site Health), so only 30 matches. PHP
+            // reads the string "30" as that number in every use (`> 0`,
+            // `DAY_IN_SECONDS * EMPTY_TRASH_DAYS`), and Site Health prints
+            // both as 30.
+            ("EMPTY_TRASH_DAYS", Constant::Integer(30)) => true,
+            ("EMPTY_TRASH_DAYS", Constant::String(days)) => days == "30",
+            // default-constants.php:391-392 defines true, which
+            // wp_revisions_to_keep() (revision.php:813-819) turns into -1:
+            // keep every revision. Any other number goes through `(int)`, and
+            // its only readers test `!== 0` (revision.php:796) and `< 0`
+            // (revision.php:225), so every negative number keeps every
+            // revision too. wprs refuses a hooked wp_revisions_to_keep filter,
+            // the one place that sees the number itself. 0 or false turns
+            // revisions off and a positive limit needs revision pruning;
+            // neither is ported.
+            ("WP_POST_REVISIONS", Constant::Bool(true)) => true,
+            ("WP_POST_REVISIONS", Constant::Integer(keep)) => *keep < 0,
+            ("WP_POST_REVISIONS", Constant::String(keep)) => {
+                keep.parse::<i64>().is_ok_and(|keep| keep < 0)
+            }
+            _ => false,
+        }
+    }
 }
 
 #[cfg(test)]
@@ -542,6 +616,137 @@ mod tests {
         assert_eq!(cfg.server.max_body_bytes, 8 * 1024 * 1024);
         assert_eq!(cfg.server.request_timeout_secs, 30);
         assert!(!cfg.server.compression);
+    }
+
+    /// Each login and write constant, set to WordPress's own value for an
+    /// undefined constant, needs nothing unported; a value that changes what
+    /// WordPress does, or whose default depends on the site address, does.
+    #[test]
+    fn unported_constants_ignore_values_wordpress_defines_itself() {
+        // (constant, TOML value, extra constants, ported)
+        const CASES: &[(&str, &str, &str, bool)] = &[
+            ("SCRIPT_DEBUG", "false", "", true),
+            ("SCRIPT_DEBUG", "true", "", false),
+            ("SCRIPT_DEBUG", "0", "", false),
+            ("SCRIPT_DEBUG", "''", "", false),
+            ("CONCATENATE_SCRIPTS", "true", "", true),
+            ("CONCATENATE_SCRIPTS", "1", "", true),
+            ("CONCATENATE_SCRIPTS", "false", "", false),
+            ("COMPRESS_SCRIPTS", "true", "", true),
+            ("COMPRESS_SCRIPTS", "false", "", false),
+            ("COMPRESS_CSS", "true", "", true),
+            ("COMPRESS_CSS", "0", "", false),
+            ("ENFORCE_GZIP", "false", "", true),
+            ("ENFORCE_GZIP", "'0'", "", true),
+            ("ENFORCE_GZIP", "true", "", false),
+            ("RELOCATE", "false", "", true),
+            ("RELOCATE", "true", "", false),
+            ("COOKIE_DOMAIN", "''", "", true),
+            ("COOKIE_DOMAIN", "false", "", true),
+            ("COOKIE_DOMAIN", "'.example.test'", "", false),
+            ("COOKIE_DOMAIN", "0", "", false),
+            (
+                "COOKIE_DOMAIN",
+                "''",
+                "MULTISITE=true\nSUBDOMAIN_INSTALL=true\n",
+                true,
+            ),
+            (
+                "COOKIE_DOMAIN",
+                "''",
+                "MULTISITE=true\nSUBDOMAIN_INSTALL=false\n",
+                true,
+            ),
+            ("TEST_COOKIE", "'wordpress_test_cookie'", "", true),
+            ("TEST_COOKIE", "'wp_test'", "", false),
+            // Defaults built from the site address or its hash at runtime.
+            ("COOKIEPATH", "'/'", "", false),
+            ("SITECOOKIEPATH", "'/'", "", false),
+            ("ADMIN_COOKIE_PATH", "'/wp-admin'", "", false),
+            ("PLUGINS_COOKIE_PATH", "'/wp-content/plugins'", "", false),
+            ("COOKIEHASH", "''", "", false),
+            ("AUTH_COOKIE", "'wordpress_example'", "", false),
+            ("SECURE_AUTH_COOKIE", "'wordpress_sec_example'", "", false),
+            (
+                "LOGGED_IN_COOKIE",
+                "'wordpress_logged_in_example'",
+                "",
+                false,
+            ),
+            ("USER_COOKIE", "'wordpressuser_example'", "", false),
+            ("PASS_COOKIE", "'wordpresspass_example'", "", false),
+            (
+                "WP_PLUGIN_URL",
+                "'https://example.test/wp-content/plugins'",
+                "",
+                false,
+            ),
+            (
+                "WP_CONTENT_URL",
+                "'https://example.test/wp-content'",
+                "",
+                false,
+            ),
+            ("WP_LANG_DIR", "'/srv/wprs/wp-content/languages'", "", false),
+            ("WPLANG", "''", "", true),
+            ("WPLANG", "'en_US'", "", false),
+            ("WPLANG", "'de_DE'", "", false),
+            ("EMPTY_TRASH_DAYS", "30", "", true),
+            ("EMPTY_TRASH_DAYS", "'30'", "", true),
+            ("EMPTY_TRASH_DAYS", "'7'", "", false),
+            ("EMPTY_TRASH_DAYS", "true", "", false),
+            ("EMPTY_TRASH_DAYS", "7", "", false),
+            ("EMPTY_TRASH_DAYS", "0", "", false),
+            ("WP_POST_REVISIONS", "true", "", true),
+            ("WP_POST_REVISIONS", "-1", "", true),
+            ("WP_POST_REVISIONS", "-5", "", true),
+            ("WP_POST_REVISIONS", "'-1'", "", true),
+            ("WP_POST_REVISIONS", "'10'", "", false),
+            ("WP_POST_REVISIONS", "'true'", "", false),
+            ("WP_POST_REVISIONS", "10", "", false),
+            ("WP_POST_REVISIONS", "false", "", false),
+            ("WP_POST_REVISIONS", "0", "", false),
+            ("MEDIA_TRASH", "false", "", true),
+            ("MEDIA_TRASH", "0", "", true),
+            ("MEDIA_TRASH", "true", "", false),
+        ];
+        for list in [crate::LOGIN_CONSTANTS, crate::WRITE_CONSTANTS] {
+            assert!(
+                Config::parse(&valid())
+                    .unwrap()
+                    .first_unported_constant(list)
+                    .is_none()
+            );
+            for name in list {
+                assert!(
+                    CASES.iter().any(|(case, ..)| case == name),
+                    "{name} needs a case"
+                );
+            }
+        }
+        for &(name, value, extra, ported) in CASES {
+            let list = if crate::WRITE_CONSTANTS.contains(&name) {
+                crate::WRITE_CONSTANTS
+            } else {
+                crate::LOGIN_CONSTANTS
+            };
+            let config = Config::parse(&format!("{}{extra}{name}={value}\n", valid())).unwrap();
+            assert_eq!(
+                config.first_unported_constant(list),
+                (!ported).then_some(name),
+                "{name} = {value} {extra:?}"
+            );
+        }
+        // The first unported one is named, after any ported ones.
+        let config = Config::parse(&format!(
+            "{}SCRIPT_DEBUG=false\nWPLANG='de_DE'\nCOOKIEPATH='/'\n",
+            valid()
+        ))
+        .unwrap();
+        assert_eq!(
+            config.first_unported_constant(crate::LOGIN_CONSTANTS),
+            Some("COOKIEPATH")
+        );
     }
 
     #[test]
