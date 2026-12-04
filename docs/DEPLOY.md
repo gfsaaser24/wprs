@@ -23,25 +23,37 @@ WPRS (`wprs`) compiles a native Rust rewrite of WordPress 7.1.4 core, block & cl
 
 ## 1. Zero-Docker Linux VPS Install (`install.sh`)
 
-Works out of the box on Ubuntu, Debian, Rocky/AlmaLinux, Alpine, and macOS—no Rust toolchain and no Docker required on the server when installing from a prebuilt release tarball.
+Works out of the box on Ubuntu, Debian, Rocky/AlmaLinux, Alpine, and macOS, with no Docker required.
+
+### Where the `wprs` Binary Comes From
+
+`install.sh` installs one of three things:
+
+- **This checkout (the default when you run it from a git clone of this repository):** it installs what the checkout builds, so the server runs exactly the code you cloned. Build the bundle first, as the user who owns the checkout, with `./deploy/dist.sh --slim`; then `sudo ./deploy/install.sh` installs `dist/wprs-<version>-<os>-<arch>.tar.gz`. It uses that bundle as long as it is newer than the source, so rebuild after you pull or change code. If the bundle is missing or older than the source, it stops and says so, unless the user running it owns the checkout and has `cargo` on the `PATH` (for example root, logged in as root rather than through `sudo`, in a checkout root owns); then it runs `deploy/dist.sh --slim` itself first. `sudo` usually hides a rustup install of `cargo`, and the installer never runs `cargo` as root in someone else's checkout.
+- **A local bundle:** `--tarball dist/wprs-<version>-<os>-<arch>.tar.gz`, for example one built with `deploy/dist.sh` on another machine that runs the same Linux distribution and release as the server (see the build notes below). No Rust toolchain needed on the server.
+- **A GitHub Release of this repository:** `--version <tag>`, or when the script is piped from GitHub rather than run from a checkout. Downloads are SHA-256 verified. This fork publishes no releases yet, so use one of the first two for now.
 
 ### Prerequisites on the VPS
 
-- **MySQL 8.0+** or **MariaDB 10.6+**
+- **MySQL 8.0+** or **MariaDB 10.6+** (or use `--sqlite` / `--postgres-url`)
 - **Caddy** (recommended for automatic Let's Encrypt HTTPS) or **Nginx**
 - `curl`, `tar`, `openssl`, and `sha256sum`
+- To build on the server: `git`, a stable Rust toolchain ([rustup](https://rustup.rs/)), and a C compiler
+- Room to build: `deploy/dist.sh` makes a full release build (fat LTO, one codegen unit). A clean build on a 4-core machine took about 10 minutes, used about 3.5 GB of memory at its peak, and left about 1 GB in `target/`. On a server with less than 4 GB of memory, add swap first, or build the bundle on another machine and install it with `--tarball`. That machine needs the same CPU type and the same Linux distribution and release as the server: the binary links against the build machine's C library, so it will not start on a server whose glibc is older (compare `ldd --version` on both), nor on Alpine (musl) unless it was built on Alpine. `CARGO_PROFILE_RELEASE_LTO=thin CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 ./deploy/dist.sh --slim` is a lighter build, the one the Dockerfiles use; its binary may run a little slower.
 
 ### Option A: Brand-New Blank Linux VPS (Zero Manual DB Setup)
 
-Pass `--install-mariadb` to let `install.sh` automatically install & start MariaDB, generate a strong random database password (unless you pass `--db-pass`), create the UTF8MB4 database & user, write `/srv/wprs/wprs.toml` (`0600`), initialize WordPress, enable `systemd`, and configure Caddy auto-HTTPS in one command:
+Pass `--install-mariadb` to let `install.sh` automatically install & start MariaDB, generate a strong random database password (unless you pass `--db-pass`), create the UTF8MB4 database & user, write `/srv/wprs/wprs.toml` (`0600`), initialize WordPress, enable `systemd`, and configure Caddy auto-HTTPS:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/cullenwebber/wprs/main/deploy/install.sh \
-  | sudo bash -s -- \
-      --domain example.com \
-      --email you@example.com \
-      --install-mariadb \
-      --enable-caddy
+git clone https://github.com/gfsaaser24/wprs.git
+cd wprs
+./deploy/dist.sh --slim    # build the bundle from this checkout
+sudo ./deploy/install.sh \
+  --domain example.com \
+  --email you@example.com \
+  --install-mariadb \
+  --enable-caddy
 ```
 
 ### Option B: Bring Your Own MySQL 8.0+ / MariaDB 10.6+
@@ -57,29 +69,43 @@ FLUSH PRIVILEGES;
 
 #### Step 2: Run the Installer
 
-**From the latest GitHub Release (SHA-256 verified automatically):**
+**From a checkout of this repository (builds from source):**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/cullenwebber/wprs/main/deploy/install.sh \
-  | sudo bash -s -- \
-      --domain example.com \
-      --email you@example.com \
-      --db-host 127.0.0.1 \
-      --db-name wprs \
-      --db-user wprs \
-      --db-pass 'CHANGE_ME_STRONG_DB_PASSWORD' \
-      --enable-caddy
+git clone https://github.com/gfsaaser24/wprs.git
+cd wprs
+./deploy/dist.sh --slim
+sudo ./deploy/install.sh \
+  --domain example.com \
+  --email you@example.com \
+  --db-host 127.0.0.1 \
+  --db-name wprs \
+  --db-user wprs \
+  --db-pass 'CHANGE_ME_STRONG_DB_PASSWORD' \
+  --enable-caddy
 ```
 
 **Or from a local tarball built with `deploy/dist.sh`:**
 
 ```bash
 sudo ./deploy/install.sh \
-  --tarball ./dist/wprs-0.1.0-linux-x86_64.tar.gz \
+  --tarball ./dist/wprs-1.0.0-linux-x86_64.tar.gz \
   --domain example.com \
   --email you@example.com \
   --db-pass 'CHANGE_ME_STRONG_DB_PASSWORD' \
   --enable-caddy
+```
+
+**Or from a GitHub Release of this repository, once it publishes one (SHA-256 verified automatically):**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/gfsaaser24/wprs/main/deploy/install.sh \
+  | sudo bash -s -- \
+      --version v1.0.0 \
+      --domain example.com \
+      --email you@example.com \
+      --db-pass 'CHANGE_ME_STRONG_DB_PASSWORD' \
+      --enable-caddy
 ```
 
 **Preview every step safely with `--dry-run`:**
@@ -90,7 +116,7 @@ sudo ./deploy/install.sh \
 
 ### What `install.sh` Does
 
-1. Downloads (or reads) `wprs-<version>-<os>-<arch>.tar.gz` and verifies its SHA-256 checksum.
+1. Builds this checkout into `wprs-<version>-<os>-<arch>.tar.gz` (or reads a local one, or downloads one from a GitHub Release of this repository) and verifies its SHA-256 checksum.
 2. Creates the unprivileged `wprs` system user and group.
 3. Installs `/usr/local/bin/wprs` (`0755`) and static web assets into `/srv/wprs/` (`wp-admin/`, `wp-includes/`, `wp-content/themes/`, `wp-content/plugins/`).
 4. Creates writable runtime directories owned by `wprs:wprs`:
@@ -222,6 +248,8 @@ Keep `client_max_body_size` in sync with `[server].max_body_bytes` in `wprs.toml
 
 Docker is completely optional, and cleanly supported via [deploy/Dockerfile](../deploy/Dockerfile) and [deploy/docker-compose.yml](../deploy/docker-compose.yml).
 
+Both Dockerfiles (this one and the root [Dockerfile](../Dockerfile)) compile `wprs` from the source in your checkout by default, so the image runs this repository's own code, custom Rust plugins and themes included. To install a prebuilt binary from a GitHub Release instead (the image then runs that release's code, not your checkout's), pass `--build-arg WPRS_PREBUILT_VERSION=<version>` (the release is looked up in this fork, `gfsaaser24/wprs`, unless you also pass `--build-arg WPRS_RELEASE_REPO=<owner/repo>`). The download is checked against the release's `.sha256` file; if it is missing or does not match, the build compiles from source.
+
 ```bash
 # 1. Create your production wprs.toml from the template
 cp deploy/wprs.toml.prod.example wprs.toml
@@ -263,7 +291,7 @@ The container runs as the unprivileged `wprs` user (UID 1000), exposes port `808
 
 ### Deploying 100% on Cloudflare (Containers + SQLite + Litestream -> R2, Zero External DB)
 
-The root [Dockerfile](../Dockerfile) bundles `wprs` + [Litestream](https://litestream.io/) (`v0.5.19`) in a Debian slim image listening on `0.0.0.0:${PORT:-8080}` with `GET /__wprs/health`. When `DATABASE_URL` is left unset and Cloudflare R2 credentials are provided, [deploy/entrypoint.sh](../deploy/entrypoint.sh) automatically:
+The root [Dockerfile](../Dockerfile) compiles `wprs` from this repository's source and bundles it with [Litestream](https://litestream.io/) (`v0.5.19`) in an Ubuntu 24.04 image listening on `0.0.0.0:${PORT:-8080}` with `GET /__wprs/health`. When `DATABASE_URL` is left unset and Cloudflare R2 credentials are provided, [deploy/entrypoint.sh](../deploy/entrypoint.sh) automatically:
 
 1. Restores `site.sqlite` from `s3://<R2_BUCKET>/db/site.sqlite` on container wake (`litestream restore -if-replica-exists`).
 2. Runs `wprs` against local embedded SQLite (microsecond SQL latency, full in-memory caching enabled) while Litestream continuously streams every WAL write to R2 (`sync-interval: 1s`) and flushes cleanly on container sleep/shutdown.
@@ -295,7 +323,7 @@ On first visit to an empty database, `wprs` serves WordPress's standard web inst
 
 ### Deploying to Vercel (Container Runtime + Neon Postgres + Vercel Blob)
 
-The repository includes a root [Dockerfile](../Dockerfile), [.dockerignore](../.dockerignore), and [vercel.json](../vercel.json) (`{ "framework": "container" }`) ready for Vercel's Container Runtime on Fluid Compute:
+The repository includes a root [Dockerfile](../Dockerfile), [.dockerignore](../.dockerignore), and [vercel.json](../vercel.json) (`{ "framework": "container" }`) ready for Vercel's Container Runtime on Fluid Compute. Vercel builds that Dockerfile, which compiles `wprs` from this repository's source, so each build takes several minutes:
 
 1. Import the repository in Vercel (or click **Deploy with Vercel** in the README).
 2. Attach **Neon Postgres** (`DATABASE_URL` / `POSTGRES_URL`) and **Vercel Blob** (`BLOB_READ_WRITE_TOKEN`) in the Storage tab (or during the Deploy button wizard). Auth salts are derived automatically from those secrets (`WPRS_SECRET_SEED` is optional).

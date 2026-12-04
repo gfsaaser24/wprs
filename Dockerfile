@@ -5,16 +5,24 @@
 #   - Cloudflare Containers (deploy/cloudflare/wrangler.jsonc)
 #   - Fly.io, Railway, Render, and standard Docker (`docker build -t wprs .`)
 #
-# Fast path: when `BUILD_FROM_SOURCE=0` (default) and the matching GitHub
-# Release tarball is publicly downloadable, installs the prebuilt `wprs`
-# binary in seconds; otherwise falls back automatically to compiling from
-# source with BuildKit cargo caches (`--build-arg BUILD_FROM_SOURCE=1` forces
-# a source build for custom Rust plugins/themes).
+# By default the image compiles `wprs` from the source in this checkout (with
+# BuildKit cargo caches), so it always runs this repository's own code,
+# including custom Rust plugins and themes.
+#
+# Optional fast path: `--build-arg WPRS_PREBUILT_VERSION=<version>` installs
+# the prebuilt binary from that GitHub Release of WPRS_RELEASE_REPO (default:
+# this fork, gfsaaser24/wprs) after checking it against the release's .sha256
+# file. If the download or the check fails, the build compiles from source.
 
 FROM rust:1-bookworm AS builder
 
 ARG TARGETARCH
-ARG WPRS_PREBUILT_VERSION=1.0.0
+# Empty (default): compile wprs from the source in this checkout.
+# Set to a release version (e.g. 1.2.3) to install that GitHub Release's
+# prebuilt binary from WPRS_RELEASE_REPO instead.
+ARG WPRS_PREBUILT_VERSION=
+ARG WPRS_RELEASE_REPO=gfsaaser24/wprs
+# 1 always compiles from source, even when WPRS_PREBUILT_VERSION is set.
 ARG BUILD_FROM_SOURCE=0
 
 WORKDIR /src
@@ -42,14 +50,21 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     mkdir -p /srv/bin /srv/stage/wp-content; \
     used_prebuilt=0; \
     if [ "${BUILD_FROM_SOURCE}" != "1" ] && [ -n "${WPRS_PREBUILT_VERSION}" ] && [ -n "${rel_arch}" ]; then \
-      url="https://github.com/cullenwebber/wprs/releases/download/v${WPRS_PREBUILT_VERSION}/wprs-${WPRS_PREBUILT_VERSION}-linux-${rel_arch}.tar.gz"; \
-      if curl -fsSL --retry 2 --max-time 60 "${url}" -o /tmp/wprs-prebuilt.tar.gz 2>/dev/null; then \
+      ver="${WPRS_PREBUILT_VERSION#v}"; \
+      url="https://github.com/${WPRS_RELEASE_REPO}/releases/download/v${ver}/wprs-${ver}-linux-${rel_arch}.tar.gz"; \
+      echo "Fetching prebuilt wprs ${ver} from ${WPRS_RELEASE_REPO} ..."; \
+      if curl -fsSL --retry 2 --max-time 120 "${url}" -o /tmp/wprs-prebuilt.tar.gz \
+         && curl -fsSL --retry 2 --max-time 30 "${url}.sha256" -o /tmp/wprs-prebuilt.tar.gz.sha256 \
+         && [ "$(awk '{print $1; exit}' /tmp/wprs-prebuilt.tar.gz.sha256)" = "$(sha256sum /tmp/wprs-prebuilt.tar.gz | awk '{print $1}')" ]; then \
         mkdir -p /tmp/wprs-prebuilt \
         && tar -xzf /tmp/wprs-prebuilt.tar.gz --strip-components=1 -C /tmp/wprs-prebuilt \
         && cp /tmp/wprs-prebuilt/bin/wprs /srv/bin/wprs \
         && chmod 0755 /srv/bin/wprs \
-        && rm -rf /tmp/wprs-prebuilt /tmp/wprs-prebuilt.tar.gz \
         && used_prebuilt=1; \
+      fi; \
+      rm -rf /tmp/wprs-prebuilt /tmp/wprs-prebuilt.tar.gz /tmp/wprs-prebuilt.tar.gz.sha256; \
+      if [ "${used_prebuilt}" != "1" ]; then \
+        echo "Prebuilt wprs ${ver} not found in ${WPRS_RELEASE_REPO}, or its SHA-256 did not match; compiling from source." >&2; \
       fi; \
     fi; \
     if [ "${used_prebuilt}" != "1" ]; then \

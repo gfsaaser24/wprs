@@ -37,7 +37,7 @@ Options:
   --target <triple>   Rust target triple (e.g. x86_64-unknown-linux-gnu,
                       aarch64-unknown-linux-gnu, aarch64-apple-darwin)
   --binary <path>     Use a prebuilt wprs binary instead of running cargo build
-  --no-build          Skip cargo build (expects binary in target/[<target>/]release/wprs)
+  --no-build          Skip cargo build (expects the binary in cargo's target dir, target/[<target>/]release/wprs by default)
   --slim              Strip .map files and unminified .js/.css where a .min.* sibling
                       exists (~43% smaller assets, 100% of production assets kept)
   --out-dir <dir>     Output directory (default: ./dist)
@@ -104,6 +104,12 @@ while [[ $# -gt 0 ]]; do
             ;;
     esac
 done
+
+# Cargo reads CARGO_BUILD_TARGET as if --target were given; do the same, so the
+# binary path and the bundle's platform name follow it.
+if [[ -z "${TARGET}" && -n "${CARGO_BUILD_TARGET:-}" ]]; then
+    TARGET="${CARGO_BUILD_TARGET}"
+fi
 
 detect_version() {
     if [[ -n "${VERSION}" ]]; then
@@ -226,11 +232,29 @@ TARBALL_NAME="${BUNDLE_NAME}.tar.gz"
 TARBALL_PATH="${OUT_DIR}/${TARBALL_NAME}"
 CHECKSUM_PATH="${TARBALL_PATH}.sha256"
 
+DERIVED_BINARY=0
 if [[ -z "${BINARY_PATH}" ]]; then
-    if [[ -n "${TARGET}" ]]; then
-        BINARY_PATH="${REPO_ROOT}/target/${TARGET}/release/wprs"
+    DERIVED_BINARY=1
+    # Where cargo writes its output: target/, unless CARGO_TARGET_DIR or a cargo
+    # config's build.target-dir moves it. Ask cargo, so that a stale binary left
+    # in target/ is not packaged in place of the one just built. If cargo is
+    # there but cannot answer, stop rather than guess.
+    if command -v cargo >/dev/null 2>&1; then
+        TARGET_ROOT="$(cd "${REPO_ROOT}" && cargo metadata --format-version 1 --no-deps \
+            | sed -n 's/.*"target_directory":"\([^"]*\)".*/\1/p' | head -n 1)" \
+            || die "cargo metadata failed, so the build's target directory is unknown (see the error above).
+    Fix that, or pass --binary <path> to package a binary you name."
+        [[ -n "${TARGET_ROOT}" ]] \
+            || die "cargo metadata did not report a target directory. Pass --binary <path> to package a binary you name."
     else
-        BINARY_PATH="${REPO_ROOT}/target/release/wprs"
+        # No cargo here (only possible with --no-build): CARGO_TARGET_DIR, else target/.
+        # A cargo config's build.target-dir cannot be read without cargo.
+        TARGET_ROOT="${CARGO_TARGET_DIR:-${REPO_ROOT}/target}"
+    fi
+    if [[ -n "${TARGET}" ]]; then
+        BINARY_PATH="${TARGET_ROOT}/${TARGET}/release/wprs"
+    else
+        BINARY_PATH="${TARGET_ROOT}/release/wprs"
     fi
 fi
 
@@ -268,10 +292,22 @@ fi
 if [[ "${NO_BUILD}" -eq 0 ]]; then
     command -v cargo >/dev/null 2>&1 || die "cargo not found in PATH (or pass --binary <path>)"
     log "Building production release binary..."
-    (
+    BUILD_JSON="$(mktemp "${TMPDIR:-/tmp}/wprs-build.XXXXXX")"
+    # Cargo's JSON messages name the binary it wrote; progress and errors still
+    # print as usual.
+    if ! (
         cd "${REPO_ROOT}"
-        CARGO_INCREMENTAL=0 "${BUILD_CMD[@]}"
-    )
+        CARGO_INCREMENTAL=0 "${BUILD_CMD[@]}" --message-format=json-render-diagnostics >"${BUILD_JSON}"
+    ); then
+        rm -f "${BUILD_JSON}"
+        die "cargo build failed (see the errors above)"
+    fi
+    BUILT_BINARY="$(sed -n 's/.*"executable":"\([^"]*\)".*/\1/p' "${BUILD_JSON}" | grep '/wprs$' | tail -n 1 || true)"
+    rm -f "${BUILD_JSON}"
+    if [[ "${DERIVED_BINARY}" -eq 1 && -n "${BUILT_BINARY}" && "${BUILT_BINARY}" != "${BINARY_PATH}" ]]; then
+        die "cargo wrote ${BUILT_BINARY}, not ${BINARY_PATH}.
+    A cargo config probably sets build.target; pass --target <triple> to match it."
+    fi
 fi
 
 [[ -f "${BINARY_PATH}" ]] || die "Binary not found at ${BINARY_PATH}"
@@ -308,10 +344,12 @@ if [[ -d "${REPO_ROOT}/wp-content" ]]; then
     find "${STAGE_DIR}/assets/wp-content" \( -name 'Cargo.toml' -o -name 'Cargo.lock' -o -name '*.rs' \) -delete
     find "${STAGE_DIR}/assets/wp-content" -type d \( -name 'src' -o -name 'target' -o -name 'tests' \) -prune -exec rm -rf {} +
 fi
-# Never ship local uploads or cache inside a release bundle.
+# Never ship local uploads, cache or a local database inside a release bundle.
+# (deploy/wprs.toml.sqlite.example puts a checkout's SQLite file in wp-content/database.)
 rm -rf "${STAGE_DIR}/assets/wp-content/uploads" \
        "${STAGE_DIR}/assets/wp-content/cache" \
-       "${STAGE_DIR}/assets/wp-content/languages"
+       "${STAGE_DIR}/assets/wp-content/languages" \
+       "${STAGE_DIR}/assets/wp-content/database"
 
 if [[ "${SLIM}" -eq 1 ]]; then
     slim_assets "${STAGE_DIR}/assets"

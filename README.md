@@ -1,5 +1,7 @@
 <p align="center"><img src="docs/logo.png" width="440" alt="WPRS Logo"></p>
 
+> **This is a fork.** This repository, [gfsaaser24/wprs](https://github.com/gfsaaser24/wprs), is a fork of [cullenwebber/wprs](https://github.com/cullenwebber/wprs), the original WPRS project. Credit for WPRS goes to its authors, and to the WordPress contributors whose work it ports. Their copyright notices and the GPL licence are kept as they are; this fork's own changes are in its commit history. Everything below builds, installs and deploys from this fork's own source.
+
 ## About
 
 WPRS (`wprs`) is a native Rust rewrite of WordPress 7.1.4. One binary, no PHP or PHP-FPM.
@@ -52,7 +54,7 @@ Apple M1 Pro (10 cores, 16 GiB RAM), 10,000 posts, 50,000 comments, MySQL 8.0, T
 Requires stable Rust (uses embedded SQLite by default, no database server needed):
 
 ```bash
-git clone https://github.com/cullenwebber/wprs.git
+git clone https://github.com/gfsaaser24/wprs.git
 cd wprs
 cargo build --release --no-default-features --locked -p wprs --bin wprs
 
@@ -75,22 +77,26 @@ npx wrangler r2 bucket create wprs-site
 npm run deploy
 ```
 
-See [Deployment](docs/DEPLOY.md) for GitHub Actions deploys (no local Docker) and region pinning.
+The container image compiles `wprs` from this repository's source. See [Deployment](docs/DEPLOY.md) for GitHub Actions deploys (no local Docker) and region pinning.
 
 ## Vercel
 
-Click below to auto-provision Neon Postgres and Vercel Blob with zero manual environment variables.
+Click below to auto-provision Neon Postgres and Vercel Blob with zero manual environment variables. Vercel builds the root `Dockerfile`, which compiles `wprs` from this repository's source.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fcullenwebber%2Fwprs&stores=%5B%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22public%22%7D%2C%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%5D)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgfsaaser24%2Fwprs&stores=%5B%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22public%22%7D%2C%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%5D)
 
 ## Linux VPS
 
-Installs `wprs`, `systemd`, and automatic HTTPS via Caddy (swap `--sqlite` for `--install-mariadb` or `--postgres-url`):
+Builds `wprs` from a checkout of this repository, then installs it with `systemd` and automatic HTTPS via Caddy (swap `--sqlite` for `--install-mariadb` or `--postgres-url`):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/cullenwebber/wprs/main/deploy/install.sh \
-  | sudo bash -s -- --domain example.com --email you@example.com --sqlite --enable-caddy
+git clone https://github.com/gfsaaser24/wprs.git
+cd wprs
+./deploy/dist.sh --slim    # build the release bundle (needs stable Rust and a C compiler)
+sudo ./deploy/install.sh --domain example.com --email you@example.com --sqlite --enable-caddy
 ```
+
+Run from a checkout, `install.sh` installs what that checkout builds. The build needs about 4 GB of memory and 10 minutes on 4 cores. See [Deployment](docs/DEPLOY.md) for smaller servers, installing a bundle built elsewhere (`--tarball`), or a GitHub Release (`--version`).
 
 ## Trade-offs
 
@@ -121,5 +127,7 @@ bundle_admin_scripts = true
 ## License
 
 GPLv2-or-later. See [LICENSE](LICENSE).
+
+This fork, [gfsaaser24/wprs](https://github.com/gfsaaser24/wprs), is based on [cullenwebber/wprs](https://github.com/cullenwebber/wprs) and is distributed under the same licence, with upstream's copyright and licence notices unchanged.
 
 WPRS (`wprs`) is an independent open-source project and is not affiliated with, endorsed by, or sponsored by the WordPress Foundation or Automattic. WordPress is a registered trademark of the WordPress Foundation.
