@@ -92,7 +92,7 @@ Builds `wprs` from a checkout of this repository, then installs it with `systemd
 ```bash
 git clone https://github.com/gfsaaser24/wprs.git
 cd wprs
-./deploy/dist.sh --slim    # build the release bundle from this checkout (needs stable Rust)
+./deploy/dist.sh --slim    # build the release bundle (needs stable Rust and a C compiler)
 sudo ./deploy/install.sh --domain example.com --email you@example.com --sqlite --enable-caddy
 ```
 

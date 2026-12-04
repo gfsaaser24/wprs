@@ -8,19 +8,22 @@
 #
 # Where the wprs binary comes from:
 #   - Run from a git checkout (the default): installs what that checkout
-#     builds. If the user running it owns the checkout and has cargo, it runs
-#     deploy/dist.sh first; under sudo it installs the bundle that the owner
-#     built with ./deploy/dist.sh --slim, if that is newer than the source.
+#     builds, the bundle dist/wprs-<version>-<os>-<arch>.tar.gz that its owner
+#     built with ./deploy/dist.sh --slim. If that bundle is missing or older
+#     than the source, it rebuilds it only when the user running it owns the
+#     checkout and has cargo; otherwise (as under sudo) it stops and says so.
 #   - --tarball <path>: installs a bundle built earlier with deploy/dist.sh.
 #   - --version <tag>, --repo <owner/repo>, or run outside a checkout (piped
-#     from curl): downloads a GitHub Release of this fork, gfsaaser24/wprs.
+#     from curl): downloads a GitHub Release, by default of this fork,
+#     gfsaaser24/wprs (which publishes none yet).
 #
 # Examples:
 #   sudo ./deploy/install.sh --domain example.com --db-pass 's3cr3t' --enable-caddy
 #   sudo ./deploy/install.sh --tarball ./dist/wprs-1.0.0-linux-x86_64.tar.gz \
 #       --domain example.com --db-pass 's3cr3t' --enable-caddy
 #   curl -fsSL https://raw.githubusercontent.com/gfsaaser24/wprs/main/deploy/install.sh \
-#       | sudo bash -s -- --version v1.0.0 --domain example.com --db-pass 's3cr3t' --enable-caddy
+#       | sudo bash -s -- --version vX.Y.Z --domain example.com --db-pass 's3cr3t' --enable-caddy
+#     (once the fork publishes release vX.Y.Z)
 #   ./deploy/install.sh --dry-run --domain example.com --db-pass testpass
 
 set -euo pipefail
@@ -76,10 +79,11 @@ Usage: deploy/install.sh [OPTIONS]
 Install and configure WPRS (wprs) on Linux or macOS without Docker.
 
 Source options:
-  (default)              From a git checkout: install what that checkout builds. If you own
-                         the checkout and have cargo, it builds it with deploy/dist.sh --slim.
-                         Otherwise (as under sudo) it installs dist/wprs-<version>-<os>-<arch>.tar.gz,
-                         which the checkout's owner builds first with ./deploy/dist.sh --slim.
+  (default)              From a git checkout: install what that checkout builds, the bundle
+                         dist/wprs-<version>-<os>-<arch>.tar.gz that the checkout's owner builds
+                         first with ./deploy/dist.sh --slim. If it is missing or older than the
+                         source, it is rebuilt only when you own the checkout and have cargo on
+                         the PATH (often not so under sudo); otherwise the installer stops.
                          Outside a checkout: download a GitHub Release from --repo.
   --tarball <path>       Install from a local wprs-*.tar.gz release bundle
   --checksum <path>      SHA-256 checksum file for --tarball (auto-detected if <tarball>.sha256 exists)
@@ -505,12 +509,13 @@ cleanup() {
 trap cleanup EXIT
 
 # Point TARBALL at this checkout's bundle, dist/wprs-<version>-<os>-<arch>.tar.gz.
-# When the user running this script owns the checkout and has cargo, build the
-# bundle first with deploy/dist.sh. Otherwise (as under sudo, where cargo would
-# run as root in someone else's checkout) install the bundle that the checkout's
-# owner built with ./deploy/dist.sh --slim, if it is newer than the source.
+# A bundle that is newer than the source is installed as it is. A missing or
+# stale bundle is rebuilt with deploy/dist.sh only when the user running this
+# script owns the checkout and has cargo; otherwise (as under sudo, where cargo
+# would run as root in someone else's checkout) the script stops and says how
+# to build it.
 build_from_checkout() {
-    local cargo_ver bundle newer can_build=0
+    local cargo_ver bundle newer="" state problem stale_hint="" can_build=0
     cargo_ver="$(awk '
         /^\[workspace\.package\]/ { in_pkg=1; next }
         /^\[/ { in_pkg=0 }
@@ -528,39 +533,70 @@ build_from_checkout() {
         can_build=1
     fi
 
-    if [[ "${DRY_RUN}" -eq 1 ]]; then
-        if [[ "${can_build}" -eq 1 ]]; then
-            log "[dry-run] Would build this checkout (${SOURCE_ROOT}) with deploy/dist.sh --slim into ${bundle}"
+    if [[ ! -f "${bundle}" ]]; then
+        state="missing"
+        problem="There is no bundle at ${bundle} yet."
+    else
+        # Files and directories both count: a directory's time changes when a file in
+        # it is removed, so a deletion since the build also marks the bundle stale.
+        # Skipped: build output, the runtime folders that dist.sh leaves out, and
+        # wp-content itself, whose time changes when a site first creates them.
+        newer="$(find "${SOURCE_ROOT}/Cargo.toml" "${SOURCE_ROOT}/Cargo.lock" "${SOURCE_ROOT}/crates" \
+            "${SOURCE_ROOT}/wp-content" "${SOURCE_ROOT}/assets" \
+            \( -name target -o -path "${SOURCE_ROOT}/wp-content/uploads" \
+               -o -path "${SOURCE_ROOT}/wp-content/cache" -o -path "${SOURCE_ROOT}/wp-content/languages" \
+               -o -path "${SOURCE_ROOT}/wp-content/database" \) -prune -o \
+            ! -path "${SOURCE_ROOT}/wp-content" -newer "${bundle}" -print 2>/dev/null | head -n 1 || true)"
+        if [[ -n "${newer}" ]]; then
+            state="stale"
+            problem="The bundle ${bundle} is older than this checkout's source (for example ${newer#"${SOURCE_ROOT}/"})."
+            stale_hint="
+    To install that bundle anyway, pass --tarball ${bundle}"
         else
-            log "[dry-run] Would install ${bundle}, built earlier by the checkout's owner with ./deploy/dist.sh --slim"
-            log "[dry-run]   (it builds here only when the user running it owns the checkout and has cargo on the PATH)"
+            state="fresh"
         fi
+    fi
+
+    if [[ "${state}" == "fresh" ]]; then
+        if [[ "${DRY_RUN}" -eq 1 ]]; then
+            log "[dry-run] Would install ${bundle}, built earlier from this checkout (it is newer than the source)"
+        else
+            log "Installing the bundle built earlier from this checkout: ${bundle}"
+        fi
+    elif [[ "${can_build}" -eq 1 ]]; then
+        if [[ "${DRY_RUN}" -eq 1 ]]; then
+            log "[dry-run] ${problem}"
+            log "[dry-run] Would build this checkout (${SOURCE_ROOT}) with deploy/dist.sh --slim into ${bundle}"
+            if [[ "$(id -u)" -ne 0 ]]; then
+                log "[dry-run]   Under sudo, cargo is often not on the PATH and then it stops instead:"
+                log "[dry-run]   build first with ./deploy/dist.sh --slim to be sure."
+            fi
+        else
+            log "${problem} Building wprs from this checkout with deploy/dist.sh --slim ..."
+            bash "${SOURCE_ROOT}/deploy/dist.sh" --slim \
+                || die "Building from source failed (see the cargo output above).
+    wprs needs a current stable Rust (it uses edition 2024) and a C compiler; a distro's packaged
+    cargo is often too old, so install Rust with rustup. A small server may also run out of memory
+    (see docs/DEPLOY.md for swap, a lighter build, or a bundle built elsewhere with --tarball)."
+        fi
+    else
+        local how="This installer builds the checkout only when the user running it owns the checkout and has
+    cargo on the PATH, so that cargo never runs as root in someone else's checkout.
+    Build the bundle as the checkout's owner:   ./deploy/dist.sh --slim
+    then run this installer again. Or pass --tarball <bundle>, or --version <tag> to download a release."
+        if [[ "${DRY_RUN}" -eq 1 ]]; then
+            log "[dry-run] ${problem}"
+            log "[dry-run] The real run would stop here. ${how}"
+        else
+            die "${problem}
+    ${how}${stale_hint}"
+        fi
+    fi
+
+    if [[ "${DRY_RUN}" -eq 1 ]]; then
         log "[dry-run] Would verify SHA-256 against ${bundle}.sha256"
         return
     fi
-
-    if [[ "${can_build}" -eq 1 ]]; then
-        log "Building wprs from this checkout (${SOURCE_ROOT}) with deploy/dist.sh --slim ..."
-        bash "${SOURCE_ROOT}/deploy/dist.sh" --slim \
-            || die "Building from source failed (see the cargo output above).
-    wprs needs a current stable Rust (it uses edition 2024); a distro's packaged cargo is often
-    too old, so install Rust with rustup.
-    Or build the bundle on another machine and pass --tarball <bundle> (see docs/DEPLOY.md)."
-    else
-        [[ -f "${bundle}" ]] || die "No bundle at ${bundle}.
-    This installer builds the checkout only when the user running it owns the checkout and has
-    cargo on the PATH, so that cargo never runs as root in someone else's checkout.
-    Build the bundle first as the checkout's owner:   ./deploy/dist.sh --slim
-    then run this installer again. Or pass --tarball <bundle>, or --version <tag> to download a release."
-        newer="$(find "${SOURCE_ROOT}/Cargo.toml" "${SOURCE_ROOT}/Cargo.lock" "${SOURCE_ROOT}/crates" \
-            "${SOURCE_ROOT}/wp-content" "${SOURCE_ROOT}/assets" -name target -prune -o \
-            -type f -newer "${bundle}" -print 2>/dev/null | head -n 1 || true)"
-        [[ -z "${newer}" ]] || die "The bundle ${bundle} is older than this checkout's source
-    (for example ${newer#"${SOURCE_ROOT}/"}). Rebuild it as the checkout's owner:   ./deploy/dist.sh --slim
-    then run this installer again. To install that bundle anyway, pass --tarball ${bundle}"
-        log "Installing the bundle built earlier from this checkout: ${bundle}"
-    fi
-
     [[ -f "${bundle}" ]] || die "Expected bundle not found after build: ${bundle}"
     TARBALL="${bundle}"
 }
