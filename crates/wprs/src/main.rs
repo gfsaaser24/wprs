@@ -84,6 +84,9 @@ mod layout;
 mod link_template;
 #[path = "entry_points/wp_login/mod.rs"]
 mod login;
+#[cfg(test)]
+#[path = "checks/login_constants.rs"]
+mod login_constants;
 #[path = "entry_points/wp_login/post.rs"]
 mod login_post;
 #[path = "../../wprs-model/src/server/media_widget_helpers.rs"]
@@ -788,11 +791,14 @@ fn log_request_sql(path: &str, query: &str, status: u16, queries: &[String]) {
 }
 
 /// Constants whose REST post-write effects (trash lifetime, revision limits,
-/// media trash) are not ported; their defaults are.
+/// media trash) are not ported; their defaults are, so only a configured
+/// value other than the default refuses (`Config::first_unported_constant`).
 const WRITE_CONSTANTS: &[&str] = &["EMPTY_TRASH_DAYS", "WP_POST_REVISIONS", "MEDIA_TRASH"];
 
 /// Constants whose wp-login.php effects (cookie paths/names, relocation,
-/// script concatenation and compression, locale) are not ported.
+/// script concatenation and compression, locale) are not ported beyond their
+/// defaults, so only a configured value that changes them refuses
+/// (`Config::first_unported_constant`).
 const LOGIN_CONSTANTS: &[&str] = &[
     "RELOCATE",
     "COOKIEPATH",
@@ -2382,10 +2388,7 @@ fn boot(
     // user_register's wp_maybe_update_user_counts (registration).
     wprs_model::user::register_defaults(&mut hooks);
     let secrets = Arc::new(config.secrets());
-    let unported_login_constant = LOGIN_CONSTANTS
-        .iter()
-        .copied()
-        .find(|name| config.constant(name).is_some());
+    let unported_login_constant = config.first_unported_constant(LOGIN_CONSTANTS);
     let shared_cache: Option<Arc<dyn wprs_cache::PersistentCache>> = if config.cache.shared {
         let cache = Arc::new(wprs_cache::SharedObjectCache::new(
             wprs_cache::SharedCacheConfig {
@@ -2442,10 +2445,7 @@ fn boot(
         js_bundles: Arc::new(js_bundle::JsBundleCache::new()),
         secrets,
         unported_login_constant,
-        unported_write_constant: WRITE_CONSTANTS
-            .iter()
-            .copied()
-            .find(|name| config.constant(name).is_some()),
+        unported_write_constant: config.first_unported_constant(WRITE_CONSTANTS),
         disable_wp_cron: disable_cron,
         wp_constants: Arc::new(config.wordpress.clone()),
         block_external_http: config
